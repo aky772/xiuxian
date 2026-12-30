@@ -24,7 +24,7 @@ public final class CombatSkills {
          .consumerMainThread((m, c) -> {
             ServerPlayer p = c.get().getSender();
             if (p != null) {
-               cast(p, m.id);
+               // Legacy clients cannot bypass the equipped slots.
             }
 
             c.get().setPacketHandled(true);
@@ -43,7 +43,8 @@ public final class CombatSkills {
    static boolean cast(ServerPlayer p, String id) {
       CombatSkills.Skill skill = BY_ID.get(id);
       ManualDefinition manual = CultivationFoundation.active(p);
-      if (skill == null || !p.isAlive() || p.isSpectator() || !skill.activeFor(manual)) {
+      if (skill!=null && TrainingBar.basic(skill) && p.isAlive() && !p.isSpectator()) return TrainingBar.cast(p,skill);
+      if (QiTraining.active(p) || skill == null || !p.isAlive() || p.isSpectator() || !skill.activeFor(manual)) {
          return false;
       } else if (skill.legacy()) {
          return SwordCombat.cast(p, skill.art);

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public record ManualDefinition(String id, String name, boolean sword, List<String> elements, int coverage, double speed) {
-   public static final List<String> ELEMENTS = List.of("金", "木", "水", "火", "土", "冰", "雷", "风");
+   public static final List<String> ELEMENTS = List.of("金", "木", "水", "火", "土");
    public static final List<ManualDefinition> BASE = List.of(
       sword("basic_sword", "基础养剑诀", 9, 1.25),
       sword("breeze_sword", "清风剑经", 9, 1.35),
@@ -19,15 +19,10 @@ public record ManualDefinition(String id, String name, boolean sword, List<Strin
       spell("dark_water", "玄水诀", 1.25, "水"),
       spell("scarlet_fire", "赤火诀", 1.25, "火"),
       spell("thick_earth", "厚土诀", 1.25, "土"),
-      spell("frost", "凝霜诀", 1.25, "冰"),
-      spell("thunder", "引雷诀", 1.25, "雷"),
-      spell("wind", "御风诀", 1.25, "风"),
       spell("water_fire", "水火相济经", 1.5, "水", "火"),
       spell("metal_wood", "金木交生经", 1.5, "金", "木"),
       spell("wood_fire", "木火生息经", 1.5, "木", "火"),
-      spell("earth_metal", "土金凝元经", 1.5, "土", "金"),
-      spell("wind_thunder", "风雷引", 1.75, "风", "雷"),
-      spell("ice_water", "冰水归流经", 1.75, "冰", "水")
+      spell("earth_metal", "土金凝元经", 1.5, "土", "金")
    );
    public static final List<ManualDefinition> ALL = expand();
 

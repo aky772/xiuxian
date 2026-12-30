@@ -18,8 +18,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 public final class SkillLoadout {
-   public static final int SLOTS = 9;
-   public static final int[] DEFAULT_SLOT_KEYS = new int[]{82, 71, 86, -1, -1, -1, -1, -1, -1};
+   public static final int SLOTS = 7;
+   public static final int[] DEFAULT_SLOT_KEYS = new int[]{49, 50, 51, 52, 53, 54, 55};
    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
    private final Path file;
    private final Map<String, String[]> layouts = new LinkedHashMap<>();
@@ -39,7 +39,7 @@ public final class SkillLoadout {
    }
 
    public static String[] defaults(String family) {
-      String[] out = new String[9];
+      String[] out = new String[SLOTS];
       Arrays.fill(out, "");
       if (family != null && ManualDefinition.find(family) != null) {
          out[0] = "manual:" + family + ":0";
@@ -55,7 +55,7 @@ public final class SkillLoadout {
    }
 
    public static String[] sanitize(String family, String[] raw) {
-      String[] out = new String[9];
+      String[] out = new String[SLOTS];
       Arrays.fill(out, "");
       if (family == null || ManualDefinition.find(family) == null) {
          return out;
@@ -64,7 +64,7 @@ public final class SkillLoadout {
       } else {
          HashSet<String> seen = new HashSet<>();
 
-         for (int i = 0; i < 9 && i < raw.length; i++) {
+         for (int i = 0; i < SLOTS && i < raw.length; i++) {
             String id = raw[i];
             if (id != null && !id.isEmpty() && seen.add(id)) {
                CombatSkills.Skill skill = CombatSkills.byId(id);
@@ -90,7 +90,7 @@ public final class SkillLoadout {
    public int slotOf(String family, String skillId) {
       String[] current = this.layout(family);
 
-      for (int i = 0; i < 9; i++) {
+      for (int i = 0; i < SLOTS; i++) {
          if (current[i].equals(skillId)) {
             return i;
          }
@@ -100,12 +100,12 @@ public final class SkillLoadout {
    }
 
    public boolean assign(String family, int slot, String skillId) {
-      if (slot >= 0 && slot < 9 && family != null && ManualDefinition.find(family) != null) {
+      if (slot >= 0 && slot < SLOTS && family != null && ManualDefinition.find(family) != null) {
          CombatSkills.Skill skill = CombatSkills.byId(skillId);
          if (skill != null && compatible(skill, family)) {
             String[] current = this.layout(family);
 
-            for (int i = 0; i < 9; i++) {
+            for (int i = 0; i < SLOTS; i++) {
                if (current[i].equals(skillId)) {
                   current[i] = "";
                }
@@ -124,7 +124,7 @@ public final class SkillLoadout {
    }
 
    public boolean clear(String family, int slot) {
-      if (slot >= 0 && slot < 9 && family != null && ManualDefinition.find(family) != null) {
+      if (slot >= 0 && slot < SLOTS && family != null && ManualDefinition.find(family) != null) {
          String[] current = this.layout(family);
          current[slot] = "";
          this.layouts.put(family, current);
@@ -154,10 +154,10 @@ public final class SkillLoadout {
                      for (Entry<String, JsonElement> entry : saved.entrySet()) {
                         if (ManualDefinition.find(entry.getKey()) != null && entry.getValue().isJsonArray()) {
                            JsonArray array = entry.getValue().getAsJsonArray();
-                           String[] raw = new String[9];
+                           String[] raw = new String[SLOTS];
                            Arrays.fill(raw, "");
 
-                           for (int i = 0; i < 9 && i < array.size(); i++) {
+                           for (int i = 0; i < SLOTS && i < array.size(); i++) {
                               if (array.get(i).isJsonPrimitive()) {
                                  raw[i] = array.get(i).getAsString();
                               }

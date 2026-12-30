@@ -10,10 +10,11 @@ import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.fml.loading.FMLPaths;
 
 public final class CombatSkillKeys {
-   private static final KeyMapping[] SLOT_KEYS = new KeyMapping[9];
+   private static final KeyMapping[] SLOT_KEYS = new KeyMapping[7];
    private static SkillLoadout loadout;
 
    static void register(RegisterKeyMappingsEvent event) {
+      event.register(TOGGLE);
       for (KeyMapping key : SLOT_KEYS) {
          event.register(key);
       }
@@ -35,11 +36,12 @@ public final class CombatSkillKeys {
 
    static String skillAt(int slot) {
       String family = activeFamily();
-      return family == null ? "" : loadout().layout(family)[slot];
+      return TrainingBar.client.getString(TrainingBar.slot(slot));
    }
 
    static int slotFor(String family, String skillId) {
-      return family != null && skillId != null && !skillId.isEmpty() ? loadout().slotOf(family, skillId) : -1;
+      for(int i=0;i<count();i++)if(skillAt(i).equals(skillId))return i;
+      return -1;
    }
 
    static int slotFor(ManualDefinition manual, int page) {
@@ -77,17 +79,35 @@ public final class CombatSkillKeys {
       return slot < 0 ? notEquipped() : slotKey(slot);
    }
 
-   static void tick() {
-      Minecraft mc = Minecraft.getInstance();
-
-      for (int slot = 0; slot < 9; slot++) {
-         while (SLOT_KEYS[slot].consumeClick()) {
-            if (mc.player != null && mc.screen == null && mc.player.isAlive() && !mc.player.isSpectator()) {
-               String id = skillAt(slot);
-               if (!id.isEmpty() && CombatSkills.byId(id) != null) {
-                  Cultivation.CHANNEL.sendToServer(new CombatSkills.CastSkill(id));
-               }
-            }
+   static boolean enabled;
+   static final KeyMapping TOGGLE=new KeyMapping("key.xiuxian.training_toggle",Type.KEYSYM,86,"key.categories.xiuxian.skill_bar");
+   static int count(){return TrainingBar.size(RealmView.realm());}
+   static String[] layout(){
+      String[] out=new String[7];
+      for(int i=0;i<7;i++)out[i]=skillAt(i);
+      return out;
+   }
+   static void send(int action,int i,String id){
+      Cultivation.CHANNEL.sendToServer(new TrainingBar.Request(action,i,id));
+   }
+   static void tick(){
+      var mc=Minecraft.getInstance();
+      if(mc.player==null){
+         enabled=false;
+         TrainingBar.client=new net.minecraft.nbt.CompoundTag();
+         return;
+      }
+      if(mc.screen==null && mc.player.isAlive() && TrainingBar.client.contains("Option0"))
+         mc.setScreen(new RootChoiceScreen());
+      boolean ready=mc.screen==null&&mc.player.isAlive()&&!mc.player.isSpectator();
+      while(TOGGLE.consumeClick())if(ready && ClientState.level>0)enabled=!enabled;
+      for(int i=0;i<7;i++){
+         if(enabled&&ready&&i<count()&&slotBound(i)){
+            for(var key:mc.options.keyHotbarSlots)
+               if(key.getKey().equals(SLOT_KEYS[i].getKey()))while(key.consumeClick()){}
+         }
+         while(SLOT_KEYS[i].consumeClick()){
+            if(enabled&&ready&&i<count()&&!skillAt(i).isEmpty())send(3,i,skillAt(i));
          }
       }
    }
@@ -96,8 +116,8 @@ public final class CombatSkillKeys {
    }
 
    static {
-      for (int i = 0; i < 9; i++) {
-         SLOT_KEYS[i] = new KeyMapping("key.xiuxian.skill_slot." + (i + 1), Type.KEYSYM, SkillLoadout.DEFAULT_SLOT_KEYS[i], "key.categories.xiuxian.skill_bar");
+      for (int i = 0; i < 7; i++) {
+         SLOT_KEYS[i] = new KeyMapping("key.xiuxian.training_slot." + (i + 1), Type.KEYSYM, SkillLoadout.DEFAULT_SLOT_KEYS[i], "key.categories.xiuxian.skill_bar");
       }
    }
 }

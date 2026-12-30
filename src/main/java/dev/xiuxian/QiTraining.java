@@ -60,22 +60,25 @@ final class QiTraining {
     }
 
     static double multiplier(Player p,String skill) {
-        return active(p)?factor(CultivationFoundation.data(p).getInt("Practice_"+skill)/4):1;
+        return Cultivation.initiated(p)?factor(CultivationFoundation.data(p).getInt("Practice_"+skill)/4):1;
     }
 
     // One cast grants one quarter immediately, the remaining three quarters on first hit.
     static void gain(ServerPlayer p,String skill,int cost,int quarters) {
-        if (!active(p) || cost<=0 || quarters<=0) return;
+        if (!Cultivation.initiated(p) || cost<=0 || quarters<=0) return;
         var data=CultivationFoundation.data(p);
         String key="Practice_"+skill;
-        int before=data.getInt(key), after=Math.min(400,before+quarters);
+        int before=data.getInt(key);
+        int halves=quarters*(SpiritRoots.roots(p).length()==1 && skill.startsWith(SpiritRoots.roots(p))?3:2)+data.getInt(key+"Half");
+        data.putInt(key+"Half",halves%2);
+        int after=Math.min(400,before+halves/2);
         data.putInt(key,after);
         double amount=data.getDouble("SkillFraction")+cost*quarters/8.0*CultivationFoundation.aptitude(p);
         data.putDouble("SkillFraction",amount-Math.floor(amount));
         CultivationFoundation.save(p,data);
         if (factor(before/4)!=factor(after/4))
             p.sendSystemMessage(Component.literal("技能熟练度 "+after/4+"%  伤害 ×"+factor(after/4)));
-        if (amount>=1) Cultivation.addProgress(p,(int)amount);
+        if (active(p) && amount>=1) Cultivation.addProgress(p,(int)amount);
     }
 
     static void discover(ServerPlayer p) {

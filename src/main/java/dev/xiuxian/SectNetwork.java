@@ -149,7 +149,7 @@ public final class SectNetwork {
                   data.putInt("X", sect.context.startX() * 16);
                   data.putInt("Z", sect.context.startZ() * 16);
                   ManualDefinition manual = ManualDefinition.find(sect.manual);
-                  data.putBoolean("Compatible", manual.sword() || CultivationFoundation.roots(player).containsAll(manual.elements()));
+                  data.putBoolean("Compatible", !manual.foundation() || manual.sword() || CultivationFoundation.roots(player).containsAll(manual.elements()));
                   data.putString("Roots", String.join("、", manual.elements()));
                   if (SectMembership.current(player) != null) {
                      SectMembership.current(player);

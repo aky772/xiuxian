@@ -1211,5 +1211,17 @@
   "realm.xiuxian.protected": "Foundation Pill active. Success guaranteed",
   "realm.xiuxian.core_train": "Train with a complete manual to fill Core IX",
   "core.xiuxian.layer_up": "Advanced to Core layer %s.",
-  "core.xiuxian.pill_progress": "Gained %s cultivation. Core %s, %s."
+  "core.xiuxian.pill_progress": "Gained %s cultivation. Core %s, %s.",
+  "key.xiuxian.training_toggle": "Toggle skill bar",
+  "roots.xiuxian.grade_3": "Supreme",
+  "key.xiuxian.training_slot.1": "Skill slot 1",
+  "key.xiuxian.training_slot.2": "Skill slot 2",
+  "key.xiuxian.training_slot.3": "Skill slot 3",
+  "key.xiuxian.training_slot.4": "Skill slot 4",
+  "key.xiuxian.training_slot.5": "Skill slot 5",
+  "key.xiuxian.training_slot.6": "Skill slot 6",
+  "key.xiuxian.training_slot.7": "Skill slot 7",
+  "item.xiuxian.root_pill_0": "Root upgrade 1",
+  "item.xiuxian.root_pill_1": "Root upgrade 2",
+  "item.xiuxian.root_pill_2": "Root upgrade 3"
 }

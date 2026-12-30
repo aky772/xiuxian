@@ -74,7 +74,7 @@ public class Cultivation {
    public static final BooleanValue GIVE_GUIDE_ON_FIRST_JOIN;
    public static final BooleanValue AUTO_CULTIVATION;
    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-      new ResourceLocation("xiuxian", "state"), () -> "29", "29"::equals, "29"::equals
+      new ResourceLocation("xiuxian", "state"), () -> "30", "30"::equals, "30"::equals
    );
 
    private static CompoundTag data(Player player) {
@@ -137,7 +137,7 @@ public class Cultivation {
             default -> 1.0;
          };
          ManualDefinition manual = CultivationFoundation.active(player);
-         if (manual != null) {
+         if (manual != null && FoundationBreakthrough.founded(player)) {
             multiplier = manual.cultivationMultiplier();
          }
 
@@ -218,6 +218,7 @@ public class Cultivation {
 
    public static void initiate(ServerPlayer player) {
       if (!initiated(player)) {
+         SpiritRoots.ensure(player);
          save(player, new CultivationProgress(1, 0));
          float oldMaximum = player.getMaxHealth();
          applyAttributes(player);
@@ -282,6 +283,7 @@ public class Cultivation {
    }
 
    public static void registerNetwork() {
+      TrainingBar.network();
       CultivationFoundation.registerNetwork();
       SectNetwork.register();
       FoundationBreakthrough.network();
@@ -320,6 +322,7 @@ public class Cultivation {
 
    public static void sync(ServerPlayer player) {
       CultivationFoundation.sync(player);
+      TrainingBar.sync(player);
       SectNetwork.sync(player);
       FoundationBreakthrough.sync(player);
       GoldenCore.sync(player);
@@ -365,6 +368,7 @@ public class Cultivation {
       if (event.getEntity() instanceof ServerPlayer player) {
          CultivationFoundation.ensure(player);
          save(player, progress(player));
+         TrainingBar.update(player,false);
          applyAttributes(player);
          sync(player);
       }

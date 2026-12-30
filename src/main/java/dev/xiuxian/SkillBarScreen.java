@@ -20,6 +20,12 @@ public class SkillBarScreen extends JadeScreen {
    private int left;
    private int top;
    private int selected;
+   private int version;
+   @Override public void tick(){
+      super.tick();
+      int next=TrainingBar.client.hashCode();
+      if(version!=next){version=next;populate();}
+   }
 
    public SkillBarScreen() {
       super(Component.translatable("screen.xiuxian.skill_bar"));
@@ -48,26 +54,26 @@ public class SkillBarScreen extends JadeScreen {
       this.top = (int)(((float)this.height - 348.0F * this.scale) / 2.0F);
       String family = this.family();
       List<CombatSkills.Skill> known = ClientSkillState.knownSkills();
-      int columns = known.size() <= 4 ? 1 : 2;
+      int columns = known.size() <= 4 ? 1 : known.size()>16?3:2;
       int gap = 8;
       int columnWidth = (340 - (columns - 1) * gap) / columns;
 
-      for (int i = 0; i < known.size() && i < 16; i++) {
+      for (int i = 0; i < known.size() && i < 24; i++) {
          CombatSkills.Skill skill = known.get(i);
          int row = i / columns;
          int column = i % columns;
          int x = 20 + column * (columnWidth + gap);
          int y = 134 + row * 22;
-         int assigned = family == null ? -1 : CombatSkillKeys.loadout().slotOf(family, skill.id());
-         String label = ClientSkillState.name(skill);
+         int assigned = family == null ? -1 : CombatSkillKeys.slotFor(family,skill.id());
+         String label = ClientSkillState.name(skill)+" "+TrainingBar.client.getInt(skill.id())+"%";
          if (assigned >= 0) {
             label = label + "  [" + Component.translatable("skillbar.xiuxian.assigned", assigned + 1).getString() + "]";
          }
 
          action(Component.literal(label),left+(int)(x*scale),top+(int)(y*scale),
             (int)(columnWidth*scale),(int)(18*scale),()->{
-               if(this.family()!=null) {
-                  CombatSkillKeys.loadout().assign(this.family(),this.selected,skill.id());
+               if(ClientSkillState.usable(skill)) {
+                  CombatSkillKeys.send(1,this.selected,skill.id());
                   populate();
                }
             });
@@ -76,7 +82,7 @@ public class SkillBarScreen extends JadeScreen {
           (int)(165*scale),(int)(20*scale),()->{
              String current=family();
              if(current!=null) {
-                CombatSkillKeys.loadout().reset(current);
+                CombatSkillKeys.send(2,0,"");
                 populate();
              }
           }).active=family!=null;
@@ -94,15 +100,15 @@ public class SkillBarScreen extends JadeScreen {
       g.pose().scale(this.scale, this.scale, 1.0F);
       ui.frame(0,0,380,348);
       g.drawCenteredString(this.font, this.title, 190, 8, ui.ink(JadeUi.JADE));
-      if (manual == null) {
+      if (manual == null && ClientSkillState.knownSkills().isEmpty()) {
          g.drawCenteredString(this.font, Component.translatable("skillbar.xiuxian.no_manual"), 190, 160, ui.ink(JadeUi.GOLD));
       } else {
-         g.drawString(this.font, Component.translatable("skillbar.xiuxian.active_manual", manual.name()), 20, 22, ui.ink(JadeUi.IVORY), false);
+         g.drawString(this.font, Component.translatable("skillbar.xiuxian.active_manual", manual==null?"—":manual.name()), 20, 22, ui.ink(JadeUi.IVORY), false);
          g.drawString(this.font, Component.translatable("skillbar.xiuxian.instruction"), 20, 34, ui.ink(JadeUi.MUTED), false);
-         String[] layout = CombatSkillKeys.loadout().layout(family);
+         String[] layout = CombatSkillKeys.layout();
 
-         for (int i = 0; i < 9; i++) {
-            int x = 23 + i * 37;
+         for (int i = 0; i < CombatSkillKeys.count(); i++) {
+            int x = 190-CombatSkillKeys.count()*37/2 + i*37;
             boolean active = i == this.selected;
             g.fill(x - 1, 46, x + 35, 90, active ? ui.ink(JadeUi.GOLD) : ui.ink(0x47675f));
             g.fill(x, 47, x + 34, 89, ui.ink(0x102122));
@@ -164,13 +170,13 @@ public class SkillBarScreen extends JadeScreen {
          int x = (int)((mouseX - (double)this.left) / (double)this.scale);
          int y = (int)((mouseY - (double)this.top) / (double)this.scale);
          if (y >= 47 && y <= 89) {
-            for (int i = 0; i < 9; i++) {
-               int sx = 23 + i * 37;
+            for (int i = 0; i < CombatSkillKeys.count(); i++) {
+               int sx = 190-CombatSkillKeys.count()*37/2 + i*37;
                if (x >= sx && x <= sx + 34) {
                   this.selected = i;
                   String family = this.family();
-                  if (button == 1 && family != null) {
-                     CombatSkillKeys.loadout().clear(family, i);
+                  if (button == 1) {
+                     CombatSkillKeys.send(1,i,"");
                      populate();
                   }
 

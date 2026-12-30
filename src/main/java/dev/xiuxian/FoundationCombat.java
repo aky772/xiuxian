@@ -171,7 +171,7 @@ public final class FoundationCombat {
    static float magicDamage(ServerPlayer p, FoundationSkills.Definition def) {
       ManualDefinition m = CultivationFoundation.active(p);
       return (float)(
-         ((double)def.value() + (double)RealmProgression.layer(p) * 0.8)
+         ((double)def.value() + (double)RealmProgression.layer(p) * 0.8) * SpiritRoots.damage(p,element(def))
             * ManualPractice.power(p)
             * (m == null ? 1.0 : 1.0 + (double)m.qualityTier() * 0.1)
             * FoundationBreakthrough.power(p)

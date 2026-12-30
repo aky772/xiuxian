@@ -68,7 +68,7 @@ public final class SectMembership {
          if (!a.welcomed) {
             a.welcomed = true;
             a.relation = Math.max(20, a.relation);
-            give(player, new ItemStack(FoundationItems.MANUALS.get(sect.manual).get()));
+            give(player, new ItemStack(FoundationItems.MANUALS.get(TrainingBar.BOOKS.contains(sect.manual)?sect.manual:"basic_sword").get()));
             a.contribution += 10;
          }
 

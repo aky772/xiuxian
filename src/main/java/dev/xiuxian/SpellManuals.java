@@ -31,6 +31,8 @@ public final class SpellManuals {
          FoundationSkills.Definition def = FoundationSkills.find(m.family(), page);
          return def == null ? "" : def.name();
       } else if (m.sword()) {
+         if(m.family().equals("basic_sword"))return page==0?"刺剑":"扫斩";
+         if(m.family().equals("piercing_sword"))return "突刺";
          return SwordArt.find(SwordPages.art(m, page)).name();
       } else {
          String def = element(m, page);
@@ -112,7 +114,7 @@ public final class SpellManuals {
                if (m.cycle) {
                   cycle(p);
                } else {
-                  cast(p);
+                  if(FoundationBreakthrough.founded(p))cast(p);
                }
             }
 
@@ -150,7 +152,7 @@ public final class SpellManuals {
                   active != null && active.id().equals(id),
                   Cultivation.initiated(p)
                      && (!m.foundation() || FoundationBreakthrough.founded(p))
-                     && (m.sword() || CultivationFoundation.roots(p).containsAll(m.elements())),
+                     && (!m.foundation() || m.sword() || CultivationFoundation.roots(p).containsAll(m.elements())),
                   Cultivation.progress(p).level(),
                   learned(p, id),
                   ManualPractice.rank(p),
@@ -213,17 +215,19 @@ public final class SpellManuals {
       return cast(p, CultivationFoundation.data(p).getInt("SelectedSpell") & 1);
    }
 
-   static boolean cast(ServerPlayer p, int page) {
+   static boolean cast(ServerPlayer p,int page) {
+      return castBook(p,page,CultivationFoundation.active(p));
+   }
+   static boolean castBook(ServerPlayer p,int page,ManualDefinition m) {
       if (page >= 2) {
          return FoundationCombat.cast(p, page);
       } else if (page < 0) {
          return false;
       } else {
-         ManualDefinition m = CultivationFoundation.active(p);
          if (m != null && !m.sword() && p.isAlive() && !p.isSpectator()) {
             CompoundTag tag = CultivationFoundation.data(p);
-            int required = page == 0 ? 1 : 6;
-            if (m.coverage() >= required && Cultivation.progress(p).level() >= required && (learned(p, m.id()) & 1 << page) != 0) {
+            int required = TrainingBar.BOOKS.contains(m.family()) || page==0 ? 1 : 6;
+            if (m.coverage() >= required && Cultivation.progress(p).level() >= required && ((learned(p, m.id()) & 1 << page) != 0 || (TrainingBar.BOOKS.contains(m.family()) && TrainingBar.allowed(p,CombatSkills.page(m,page))))) {
                long now = p.level().getGameTime();
                String element = element(m, page);
                String cooldown = "SpellUntil_" + element + "_" + page;
@@ -240,6 +244,7 @@ public final class SpellManuals {
                      tag = CultivationFoundation.data(p);
                      tag.putLong(cooldown, now + (long)(page == 0 ? 25 : 100));
                      tag.putLong("SpellGlobalUntil", now + 10L);
+                     tag.putLong("Untilmanual:"+m.family()+":"+page,tag.getLong(cooldown));
                      CultivationFoundation.save(p, tag);
                      double power = ManualPractice.power(p);
                      boolean effective=false;
@@ -254,7 +259,7 @@ public final class SpellManuals {
                      } else if (target == null) {
                         SpellEffects.hit(p.serverLevel(),p.getEyePosition(),p.getEyePosition().add(p.getLookAngle().scale(6)),element);
                      } else if (page == 0) {
-                        effective=hit(p, target, element, damage(p, 0));
+                        effective=hit(p, target, element, damageFor(p,0,m));
                      } else {
                         int count = 0;
 
@@ -268,7 +273,7 @@ public final class SpellManuals {
                               break;
                            }
 
-                           effective |= hit(p, e, element, damage(p, 1));
+                           effective |= hit(p, e, element, damageFor(p,1,m));
                         }
                      }
 
@@ -292,11 +297,13 @@ public final class SpellManuals {
    }
 
    static float damage(ServerPlayer player, int page) {
-      ManualDefinition manual = CultivationFoundation.active(player);
+      return damageFor(player,page,CultivationFoundation.active(player));
+   }
+   static float damageFor(ServerPlayer player,int page,ManualDefinition manual){
       double quality = manual == null ? 1.0 : 1.0 + (double)manual.qualityTier() * 0.1;
       double base = (page == 0 ? Cultivation.SPELL_PRIMARY_DAMAGE.get() : Cultivation.SPELL_SECONDARY_DAMAGE.get())
          + Cultivation.progress(player).level() * (page == 0 ? 0.6 : 0.9);
-      return (float)(base * (manual==null?1:QiTraining.multiplier(player,element(manual,page)+page)) * ManualPractice.power(player) * quality * FoundationBreakthrough.power(player));
+      return (float)(base * (manual==null?1:SpiritRoots.damage(player,element(manual,page))) * (manual==null?1:QiTraining.multiplier(player,element(manual,page)+page)) * (QiTraining.active(player)?1:ManualPractice.power(player)) * quality * FoundationBreakthrough.power(player));
    }
 
    static boolean hit(ServerPlayer p, LivingEntity target, String element, float damage) {

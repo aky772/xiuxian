@@ -51,7 +51,7 @@ public final class SwordCombat {
                if (m.action.equals("cycle")) {
                   cycle(p);
                } else if (m.action.equals("cast")) {
-                  cast(p);
+                  if(FoundationBreakthrough.founded(p))cast(p);
                } else if (m.action.equals("recall")) {
                   recall(p, false);
                }

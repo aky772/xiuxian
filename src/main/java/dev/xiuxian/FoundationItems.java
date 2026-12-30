@@ -47,6 +47,20 @@ public final class FoundationItems {
    }
 
    static {
+      for(int i=0;i<3;i++){
+         final int grade=i;
+         Xiuxian.ITEMS.register("root_pill_"+i,()->new Item(new Item.Properties()){
+            @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
+               var stack=player.getItemInHand(hand);
+               if(player instanceof ServerPlayer p){
+                  if(SpiritRoots.upgrade(p,grade)){
+                     if(!p.getAbilities().instabuild)stack.shrink(1);
+                  }else p.sendSystemMessage(Component.literal("仅限炼气期 · 需要"+SpiritRoots.GRADES[grade]+"灵根"));
+               }
+               return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);
+            }
+         });
+      }
       for (ManualDefinition definition : ManualDefinition.ALL) {
          MANUALS.put(definition.id(), Xiuxian.ITEMS.register(definition.id(), () -> new FoundationItems.ManualItem(definition)));
       }
@@ -69,7 +83,12 @@ public final class FoundationItems {
       public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
          ItemStack stack = player.getItemInHand(hand);
          if (player instanceof ServerPlayer server) {
-            SpellManuals.open(server, this.manual.id(), hand);
+            if(TrainingBar.BOOKS.contains(manual.id())){
+               if(CultivationFoundation.learn(server,manual.id()))
+                  server.sendSystemMessage(Component.literal("已激活《"+manual.name()+"》 · 按 K 配招，V 切换技能栏"));
+               else server.sendSystemMessage(Component.literal("请先引气并确认灵根"));
+            } else if(QiTraining.active(player))server.sendSystemMessage(Component.literal("筑基后可用"));
+            else SpellManuals.open(server, this.manual.id(), hand);
          }
 
          return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

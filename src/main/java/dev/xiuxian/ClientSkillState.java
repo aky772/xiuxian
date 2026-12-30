@@ -24,112 +24,16 @@ public final class ClientSkillState {
    }
 
    public static List<CombatSkills.Skill> knownSkills() {
-      ManualDefinition manual = activeManual();
-      if (manual == null) {
-         return List.of();
-      } else {
-         ArrayList<CombatSkills.Skill> out = new ArrayList<>();
-         int learned = SpellManuals.client == null ? 0 : SpellManuals.client.learned();
-
-         for (int page = 0; page < 4; page++) {
-            if ((learned & 1 << page) != 0) {
-               CombatSkills.Skill skill = CombatSkills.page(manual, page);
-               if (skill != null) {
-                  out.add(skill);
-               }
-            }
-         }
-
-         if (manual.sword()) {
-            Set<String> arts = learnedSwordArts();
-            CombatSkills.Skill recall = CombatSkills.byId("legacy:recall");
-            if (recall != null) {
-               out.add(recall);
-            }
-
-            for (SwordArt art : SwordArt.ALL) {
-               if (!art.id().equals("recall") && arts.contains(art.id())) {
-                  CombatSkills.Skill skill = CombatSkills.byId("legacy:" + art.id());
-                  if (skill != null) {
-                     out.add(skill);
-                  }
-               }
-            }
-         }
-
-         return List.copyOf(out);
-      }
+      return CombatSkills.ALL.stream().filter(ClientSkillState::usable).toList();
    }
-
-   public static boolean usable(CombatSkills.Skill skill) {
-      ManualDefinition manual = activeManual();
-      if (skill == null || manual == null || !skill.activeFor(manual) || ClientState.foundation == null) {
-         return false;
-      } else if (!skill.legacy()) {
-         int page = skill.page();
-         int learned = SpellManuals.client == null ? 0 : SpellManuals.client.learned();
-         if ((learned & 1 << page) == 0) {
-            return false;
-         } else {
-            ManualSkillPages.Page definition = ManualSkillPages.find(manual, page);
-            if (definition == null) {
-               return false;
-            } else {
-               return definition.foundation()
-                  ? manual.foundation() && FoundationBreakthrough.client.founded() && FoundationBreakthrough.client.layer() >= definition.layer()
-                  : manual.coverage() >= definition.layer() && ClientState.level >= definition.layer();
-            }
-         }
-      } else {
-         return !manual.sword() ? false : skill.art().equals("recall") || learnedSwordArts().contains(skill.art());
-      }
+   public static boolean usable(CombatSkills.Skill s){
+      return s!=null && TrainingBar.client.contains(s.id());
    }
-
-   public static Component status(CombatSkills.Skill skill) {
-      ManualDefinition manual = activeManual();
-      if (skill == null) {
-         return Component.empty();
-      } else if (manual == null) {
-         return Component.translatable("skillbar.xiuxian.status.no_manual");
-      } else if (skill.legacy()) {
-         if (!manual.sword()) {
-            return Component.translatable("skillbar.xiuxian.status.need_sword");
-         } else {
-            return !skill.art().equals("recall") && !learnedSwordArts().contains(skill.art())
-               ? Component.translatable("skillbar.xiuxian.status.need_art")
-               : Component.translatable("skillbar.xiuxian.status.ready");
-         }
-      } else if (!manual.family().equals(skill.family())) {
-         return Component.translatable("skillbar.xiuxian.status.inactive");
-      } else {
-         ManualSkillPages.Page definition = ManualSkillPages.find(manual, skill.page());
-         if (definition == null) {
-            return Component.empty();
-         } else {
-            if (definition.foundation()) {
-               if (!manual.foundation()) {
-                  return Component.translatable("skillbar.xiuxian.status.need_foundation_book");
-               }
-
-               if (!FoundationBreakthrough.client.founded()) {
-                  return Component.translatable("skillbar.xiuxian.status.need_foundation");
-               }
-
-               if (FoundationBreakthrough.client.layer() < definition.layer()) {
-                  return Component.translatable("skillbar.xiuxian.status.need_layer", definition.layer());
-               }
-            } else if (manual.coverage() < definition.layer() || ClientState.level < definition.layer()) {
-               return Component.translatable("skillbar.xiuxian.status.need_layer", definition.layer());
-            }
-
-            int learned = SpellManuals.client == null ? 0 : SpellManuals.client.learned();
-            return (learned & 1 << skill.page()) == 0
-               ? Component.translatable("skillbar.xiuxian.status.need_learn")
-               : Component.translatable("skillbar.xiuxian.status.ready");
-         }
-      }
+   public static Component status(CombatSkills.Skill s){
+      if(!usable(s))return Component.literal("未激活");
+      int progress=TrainingBar.client.getInt(s.id());
+      return Component.literal((progress>=80?"已习得":"练习中")+" · "+progress+"%");
    }
-
    public static String name(CombatSkills.Skill skill) {
       if (skill == null) {
          return "";
@@ -145,6 +49,7 @@ public final class ClientSkillState {
    }
 
    public static int manaCost(CombatSkills.Skill skill) {
+      if(TrainingBar.basic(skill)&&skill.sword())return skill.family().equals("piercing_sword")?18:skill.page()==0?5:10;
       if (skill == null) {
          return 0;
       } else if (skill.legacy()) {
@@ -163,6 +68,7 @@ public final class ClientSkillState {
    }
 
    public static double cooldownSeconds(CombatSkills.Skill skill) {
+      if(TrainingBar.basic(skill)&&skill.sword())return skill.family().equals("piercing_sword")?6:skill.page()==0?1.5:3;
       if (skill == null) {
          return 0.0;
       } else if (skill.legacy()) {

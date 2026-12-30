@@ -39,9 +39,10 @@ public class ManualScreen extends JadeScreen {
         ui.label(title,x,y-100,276,JadeUi.GOLD,true);
         var state=ClientState.foundation;
         if(state!=null) {
-            ui.label(Component.translatable("message.xiuxian.roots",state.roots(),Component.translatable("roots.xiuxian.grade_"+state.grade())),x,y-82,276,JadeUi.JADE,true);
+            ui.label(Component.translatable("message.xiuxian.roots",state.roots(),Component.translatable("roots.xiuxian.grade_"+state.grade())),x,y-88,276,JadeUi.JADE,true);
+            ui.label(Component.literal(SpiritRoots.description(state.roots().replace("、",""))),x,y-76,276,JadeUi.MUTED,true);
             var manual=ManualDefinition.find(state.active());
-            ui.label(Component.translatable("message.xiuxian.manual_active",manual==null?Component.translatable("manual.xiuxian.tier_"+ClientState.technique):Component.literal(manual.name())),x,y-66,276,JadeUi.IVORY,true);
+            ui.label(Component.translatable("message.xiuxian.manual_active",manual==null?Component.translatable("manual.xiuxian.tier_"+ClientState.technique):Component.literal(manual.name())),x,y-63,276,JadeUi.IVORY,true);
         }
         ui.rect(x-138,y-51,276,1,0x35534f);
         if(learned().isEmpty()) ui.label(Component.translatable("screen.xiuxian.no_manuals"),x,y+10,276,JadeUi.MUTED,true);

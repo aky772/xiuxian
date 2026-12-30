@@ -28,22 +28,7 @@ public final class CultivationFoundation {
    }
 
    public static void ensure(ServerPlayer player) {
-      if (!data(player).contains("Roots")) {
-         CompoundTag tag = new CompoundTag();
-         List<String> elements = new ArrayList<>(ManualDefinition.ELEMENTS);
-         Collections.shuffle(elements, new Random(player.getUUID().getMostSignificantBits() ^ player.getUUID().getLeastSignificantBits()));
-         int count = 1 + player.getRandom().nextInt(5);
-         ListTag roots = new ListTag();
-
-         for (String element : elements.subList(0, count)) {
-            roots.add(StringTag.valueOf(element));
-         }
-
-         tag.put("Roots", roots);
-         tag.putInt("Grade", player.getRandom().nextInt(3));
-         tag.putDouble("Mana", 0.0);
-         save(player, tag);
-      }
+      SpiritRoots.ensure(player);
    }
 
    public static List<String> roots(Player player) {
@@ -59,36 +44,25 @@ public final class CultivationFoundation {
    }
 
    public static double aptitude(Player player) {
-      int count = roots(player).size();
-      if (count == 0) {
-         return 1.0;
-      } else {
-         double number = switch (count) {
-            case 1 -> 1.0;
-            case 2 -> 1.2;
-            case 3 -> 0.85;
-            case 4 -> 0.7;
-            default -> 0.55;
-         };
-         return number * Cultivation.ROOT_GRADE_SPEEDS.get(Math.max(0, Math.min(2, data(player).getInt("Grade")))).get();
-      }
+      return SpiritRoots.speed(player);
    }
 
    public static int coverage(Player player) {
+      if (QiTraining.active(player)) return 9;
       ManualDefinition manual = active(player);
       return manual != null ? manual.coverage() : (Cultivation.technique(player) > 0 ? 9 : 1);
    }
 
    public static boolean blocked(Player player) {
       CultivationProgress progress = Cultivation.currentProgress(player);
-      if (QiTraining.gate(player)) return true;
+      if (SpiritRoots.pending(player) || QiTraining.gate(player)) return true;
       if (GoldenCore.active(player) && coverage(player) < 9) return true;
       return progress.full(Cultivation.currentProgressBase(player)) && (progress.level() == 9 || progress.level() >= coverage(player));
    }
 
    public static boolean select(ServerPlayer player, String id) {
       ManualDefinition manual = ManualDefinition.find(id);
-      if (SwordTrials.running(player)) {
+      if (SpiritRoots.pending(player) || (QiTraining.active(player) && !TrainingBar.BOOKS.contains(id)) || SwordTrials.running(player)) {
          return false;
       } else if (manual == null || !known(player).contains(id) || !Cultivation.initiated(player)) {
          return false;
@@ -103,6 +77,7 @@ public final class CultivationFoundation {
          }
 
          tag.putString("Active", id);
+         if(TrainingBar.BOOKS.contains(id))tag.putInt("SpellPages_"+id,tag.getInt("SpellPages_"+id)|(id.equals("piercing_sword")?1:3));
          if (manual.sword()) {
             String selected = tag.getString("SwordArt");
             boolean usable = SwordCombat.known(player).contains(selected) || selected.equals("recall");
@@ -124,6 +99,7 @@ public final class CultivationFoundation {
          }
 
          save(player, tag);
+         TrainingBar.update(player,false);
          Cultivation.reconcileManual(player);
          Cultivation.sync(player);
          return true;
@@ -138,7 +114,7 @@ public final class CultivationFoundation {
       } else if (manual.foundation() && !FoundationBreakthrough.founded(player)) {
          player.displayClientMessage(Component.translatable("foundation_manual.xiuxian.need_foundation"), true);
          return false;
-      } else if (!manual.sword() && !roots(player).containsAll(manual.elements())) {
+      } else if (SpiritRoots.pending(player) || (QiTraining.active(player) && !TrainingBar.BOOKS.contains(id)) || (manual.foundation() && !manual.sword() && !roots(player).containsAll(manual.elements()))) {
          return false;
       } else {
          CompoundTag tag = data(player);
@@ -196,7 +172,7 @@ public final class CultivationFoundation {
       if (Cultivation.initiated(player) && !player.isSpectator() && player.isAlive()) {
          boolean combat = player.tickCount - Math.max(player.getLastHurtByMobTimestamp(), player.getLastHurtMobTimestamp()) < 200;
          ManualDefinition manual = active(player);
-         double recovery = (combat ? 0.5 : 2.0) * (manual == null ? 1.0 : manual.cultivationMultiplier()) * RealmProgression.recovery(player);
+         double recovery = (combat ? 0.5 : 2.0) * SpiritRoots.regen(player) * (manual == null || QiTraining.active(player) ? 1.0 : manual.cultivationMultiplier()) * RealmProgression.recovery(player);
          CompoundTag tag = data(player);
          tag.putDouble("Mana", Math.min(maxMana(player), mana(player) + recovery));
          save(player, tag);

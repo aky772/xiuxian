@@ -51,7 +51,7 @@ public final class SectData extends SavedData {
    }
 
    static List<ManualDefinition> fullManuals() {
-      return ManualDefinition.ALL.stream().filter(m -> m.coverage() == 9 && !m.foundation()).toList();
+      return ManualDefinition.ALL.stream().filter(m -> TrainingBar.BOOKS.contains(m.id()) || m.id().equals("lone_sword")).toList();
    }
 
    public SectData.Sect touch(SectContext context) {
@@ -329,7 +329,7 @@ public final class SectData extends SavedData {
       Sect(SectContext context, String name, String manual) {
          this.context = context;
          this.name = name;
-         this.manual = manual;
+         this.manual = ManualDefinition.find(manual)==null?"metal_origin":manual;
       }
 
       public SectData.Account account(UUID player) {

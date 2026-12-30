@@ -164,9 +164,9 @@ public class ClientSetup {
 
       @SubscribeEvent
       public static void tick(ClientTickEvent event) {
+         if(event.phase==Phase.START)CombatSkillKeys.tick();
          if (event.phase == Phase.END) {
             Minecraft mc = Minecraft.getInstance();
-            CombatSkillKeys.tick();
 
             while (ClientSetup.STATUS.consumeClick()) {
                if (mc.player != null && mc.screen == null) {
@@ -255,7 +255,8 @@ public class ClientSetup {
             Component name=manual==null?Component.translatable("manual.xiuxian.tier_"+ClientState.technique):Component.literal(manual.name());
             stat("technique",left,y,274,JadeUi.IVORY,name);
             var practice=SpellManuals.client;
-            if(manual!=null && practice!=null)
+            if(RealmView.realm()==0 && state!=null && ClientState.level>0) ui.label(Component.literal(SpiritRoots.gradeText(state.grade())),left,y+15,274,JadeUi.GOLD,false);
+            else if(manual!=null && practice!=null)
                 ui.label(Component.translatable(practice.required()==0?"spell.xiuxian.rank_full":"spell.xiuxian.rank",
                     practice.rank(),(int)practice.points(),practice.required()),left,y+15,274,JadeUi.GOLD,false);
             if(ClientState.level>0 && !full) stat(ClientState.rate>0?"breathing":"breathing_paused",left,y+30,274,JadeUi.MUTED,

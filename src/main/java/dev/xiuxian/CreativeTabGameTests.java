@@ -26,8 +26,10 @@ public final class CreativeTabGameTests {
       Xiuxian.TAB.get().buildContents(new ItemDisplayParameters(FeatureFlags.REGISTRY.allFlags(), true, h.getLevel().registryAccess()));
       h.assertTrue(tabs.contains(Xiuxian.CREATURE_TAB.get()), "Creature catalogue is registered");
 
+      for(var tab:List.of(Xiuxian.BOOK_TAB.get(),Xiuxian.GEAR_TAB.get()))tab.buildContents(new ItemDisplayParameters(FeatureFlags.REGISTRY.allFlags(),true,h.getLevel().registryAccess()));
       for (RegistryObject<Item> entry : Xiuxian.ITEMS.getEntries()) {
-         h.assertTrue(Xiuxian.TAB.get().contains(new ItemStack(entry.get())), "Registered mod item is present: " + entry.getId());
+         var target=List.of(Xiuxian.TAB.get(),Xiuxian.BOOK_TAB.get(),Xiuxian.GEAR_TAB.get()).get(Xiuxian.group(entry.get()));
+         h.assertTrue(target.contains(new ItemStack(entry.get())), "Registered mod item is present: " + entry.getId());
       }
 
       h.succeed();

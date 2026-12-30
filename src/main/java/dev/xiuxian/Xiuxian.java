@@ -56,7 +56,7 @@ public class Xiuxian {
             .withTabsAfter(CreativeModeTabs.BUILDING_BLOCKS)
             .icon(() -> new ItemStack(CultivationResources.STONE.get()))
             .displayItems((parameters, output) -> {
-               ITEMS.getEntries().stream().sorted(Comparator.comparing(entry -> entry.getId().getPath())).forEach(entry -> output.accept(entry.get()));
+               ITEMS.getEntries().stream().filter(e->group(e.get())==0).sorted(Comparator.comparing(entry -> entry.getId().getPath())).forEach(entry -> output.accept(entry.get()));
 
                for (TalismanKind kindx : TalismanKind.values()) {
                   output.accept(kindx.output(true));
@@ -74,6 +74,18 @@ public class Xiuxian {
    public static final RegistryObject<Item> FURNACE_ITEM;
    public static final RegistryObject<BlockEntityType<FurnaceEntity>> FURNACE_ENTITY;
    public static final RegistryObject<MenuType<FurnaceMenu>> FURNACE_MENU;
+
+   static int group(Item item){
+      if(item instanceof FoundationItems.ManualItem || item instanceof SwordItems.ArtBook || item instanceof TechniqueItem || item==FoundationItems.BLANK.get())return 1;
+      if(item instanceof net.minecraft.world.item.ArmorItem||item instanceof net.minecraft.world.item.SwordItem||item instanceof net.minecraft.world.item.DiggerItem||item instanceof net.minecraft.world.item.BowItem||item instanceof net.minecraft.world.item.ShieldItem)return 2;
+      return 0;
+   }
+   static final RegistryObject<CreativeModeTab> BOOK_TAB=TABS.register("manuals",()->CreativeModeTab.builder()
+      .title(Component.literal("修仙 · 功法")).icon(()->new ItemStack(FoundationItems.MANUALS.get("basic_sword").get()))
+      .displayItems((a,o)->ITEMS.getEntries().stream().filter(e->group(e.get())==1).forEach(e->o.accept(e.get()))).build());
+   static final RegistryObject<CreativeModeTab> GEAR_TAB=TABS.register("equipment",()->CreativeModeTab.builder()
+      .title(Component.literal("修仙 · 装备")).icon(()->new ItemStack(ForgingContent.SWORDS.values().iterator().next().get()))
+      .displayItems((a,o)->ITEMS.getEntries().stream().filter(e->group(e.get())==2).forEach(e->o.accept(e.get()))).build());
 
    public Xiuxian() {
       IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();

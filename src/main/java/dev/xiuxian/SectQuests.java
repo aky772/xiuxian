@@ -159,6 +159,7 @@ public final class SectQuests {
          SectData.get(player.getServer()).setDirty();
          SectNetwork.sync(player);
          QiTraining.quest(player);
+         if(player.getRandom().nextFloat()<.15f) player.getInventory().placeItemBackInInventory(new net.minecraft.world.item.ItemStack(FoundationItems.MANUALS.get("piercing_sword").get()));
          player.displayClientMessage(Component.translatable("sect.xiuxian.quest.reward_msg", title(def), def.contribution()), true);
          open(player, npc, sect);
       }
