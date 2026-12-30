@@ -15,8 +15,18 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 )
 public class ManualLoot {
    @SubscribeEvent public static void remap(net.minecraftforge.registries.MissingMappingsEvent event){
+      for(var e:event.getMappings(net.minecraftforge.registries.ForgeRegistries.Keys.ENTITY_TYPES,"xiuxian"))
+         if(e.getKey().getPath().startsWith("demonic_"))e.ignore();
       for(var mapping:event.getMappings(net.minecraftforge.registries.ForgeRegistries.Keys.ITEMS,"xiuxian")){
          String id=mapping.getKey().getPath();
+         if(id.startsWith("demonic_")){mapping.ignore();continue;}
+         if(id.startsWith("radiant_sword_fragment")){
+            mapping.remap(FoundationItems.MANUALS.get(id.endsWith("_foundation")?"radiant_sword_foundation":"radiant_sword").get());continue;
+         }
+         if(id.matches(".*_fragment_[36]")){
+            var book=FoundationItems.MANUALS.get(id.replaceFirst("_fragment_[36]$",""));
+            mapping.remap(book==null?FoundationItems.BLANK.get():book.get());continue;
+         }
          if(id.matches("(wind|thunder|frost|wind_thunder|ice_water)(_fragment_[36]|_foundation)?"))
             mapping.remap(FoundationItems.BLANK.get());
       }
@@ -62,7 +72,7 @@ public class ManualLoot {
          if (TrainingBar.BOOKS.contains(manual.id()) && !manual.sword()) {
             pool.add(
                LootItem.lootTableItem(FoundationItems.MANUALS.get(manual.id()).get())
-                  .setWeight((manual.speed() <= 1.25 ? 4 : (manual.speed() < 1.75 ? 2 : 1)) * (manual.coverage() == 3 ? 6 : (manual.coverage() == 6 ? 3 : 1)))
+                  .setWeight((manual.speed() <= 1.25 ? 4 : (manual.speed() < 1.75 ? 2 : 1)))
             );
          }
       }

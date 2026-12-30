@@ -56,11 +56,7 @@ public final class BeastReplacement {
          return beast(level, BeastKind.MIRE_TOAD);
       } else if (type == EntityType.SPIDER || type == EntityType.CAVE_SPIDER) {
          return beast(level, BeastKind.SPIDER);
-      } else if (type == EntityType.PILLAGER || type == EntityType.VINDICATOR) {
-         return new DemonicCultivator(DemonicCultivators.CULTIVATOR.get(), level, false);
-      } else {
-         return type != EntityType.EVOKER && type != EntityType.ILLUSIONER ? null : new DemonicCultivator(DemonicCultivators.ELDER.get(), level, true);
-      }
+      } else return null;
    }
 
    private BeastReplacement() {

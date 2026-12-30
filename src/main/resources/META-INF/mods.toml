@@ -17,7 +17,7 @@ license="All Rights Reserved"
 # The modid of the mod
 modId="xiuxian" #mandatory
 # The version number of the mod
-version="1.0.0-beta.7-qi.2" #mandatory
+version="1.0.0-beta.7-qi.4" #mandatory
 # A display name for the mod
 displayName="Xiuxian - Qi Refining" #mandatory
 # A URL to query for updates for this mod. See the JSON update specification https://docs.minecraftforge.net/en/latest/misc/updatechecker/
@@ -68,3 +68,4 @@ description='''Explore spiritual veins, brew medicine, practice sword and spell 
 # stop your mod loading on the server for example.
 #[features.xiuxian]
 #openGLVersion="[3.2,)"
+

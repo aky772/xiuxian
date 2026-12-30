@@ -75,7 +75,13 @@ public class Xiuxian {
    public static final RegistryObject<BlockEntityType<FurnaceEntity>> FURNACE_ENTITY;
    public static final RegistryObject<MenuType<FurnaceMenu>> FURNACE_MENU;
 
+   static final RegistryObject<MenuType<GateMenu>> GATE_MENU=MENUS.register("qi_gate",()->IForgeMenuType.create(GateMenu::new));
+   static final RegistryObject<CreativeModeTab> DROP_TAB=TABS.register("drops",()->CreativeModeTab.builder()
+      .title(Component.literal("修仙 · 掉落物")).icon(()->new ItemStack(Beasts.material("jade_scale")))
+      .displayItems((a,o)->ITEMS.getEntries().stream().filter(e->group(e.get())==3).forEach(e->o.accept(e.get()))).build());
    static int group(Item item){
+      if(item instanceof SpawnEggItem)return 4;
+      if(item==FoundationContent.MARROW.get() || Beasts.MATERIALS.values().stream().anyMatch(v->v.get()==item))return 3;
       if(item instanceof FoundationItems.ManualItem || item instanceof SwordItems.ArtBook || item instanceof TechniqueItem || item==FoundationItems.BLANK.get())return 1;
       if(item instanceof net.minecraft.world.item.ArmorItem||item instanceof net.minecraft.world.item.SwordItem||item instanceof net.minecraft.world.item.DiggerItem||item instanceof net.minecraft.world.item.BowItem||item instanceof net.minecraft.world.item.ShieldItem)return 2;
       return 0;
@@ -109,7 +115,6 @@ public class Xiuxian {
       ModLoadingContext.get().registerConfig(Type.SERVER, FoundationBreakthrough.SPEC, "xiuxian-foundation.toml");
       SectContent.register(bus);
       ModLoadingContext.get().registerConfig(Type.SERVER, SectConfig.SPEC, "xiuxian-sects.toml");
-      DemonicCultivators.register(bus);
       SpiritMerchants.register(bus);
       CultivationResources.register(bus);
       BLOCKS.register(bus);

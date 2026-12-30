@@ -62,7 +62,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "xiuxian:radiant_sword_fragment_foundation",
+          "name": "xiuxian:radiant_sword_foundation",
           "weight": 1
         }
       ]

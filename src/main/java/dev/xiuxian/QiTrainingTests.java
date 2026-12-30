@@ -12,6 +12,43 @@ public class QiTrainingTests {
     @GameTest(template="empty")
     public static void tabs(GameTestHelper h){CreativeTabGameTests.tabIsVisibleOnFirstPageAndContainsModItems(h);}
     @GameTest(template="empty")
+    public static void materials(GameTestHelper h){
+        for(int n=1;n<=5;n++){
+            var p=FakePlayerFactory.get(h.getLevel(),new GameProfile(UUID.randomUUID(),"RootTest"+n));
+            Cultivation.initiate(p);
+            SpiritRoots.choose(p,0);
+            var data=CultivationFoundation.data(p);
+            String r="金木水火土".substring(0,n);
+            SpiritRoots.set(data,"1"+r);
+            data.putBoolean("HerbGate3",true);
+            CultivationFoundation.save(p,data);
+            Cultivation.save(p,new CultivationProgress(6,Cultivation.progressBase()*6));
+            GateMenu gate=new GateMenu(1,p.getInventory(),6,r);
+            int need=new int[]{0,10,5,3,2,1}[n];
+            h.assertTrue(gate.count==need&&gate.herbs==n,"cost"+n);
+            p.getInventory().setItem(9,new ItemStack(gate.expected(1),need+1));
+            gate.quickMoveStack(p,n+1);
+            h.assertTrue(gate.materials.getItem(1).getCount()==need && p.getInventory().getItem(9).getCount()==1,"shift limit");
+            gate.removed(p);
+            h.assertTrue(p.getInventory().countItem(gate.expected(1))==need+1,"refund");
+            p.getInventory().clearContent();
+            gate=new GateMenu(2,p.getInventory(),6,r);
+            for(int i=1;i<=n;i++)gate.materials.setItem(i,new ItemStack(gate.expected(i),need));
+            h.assertTrue(!gate.clickMenuButton(p,0)&&gate.materials.getItem(1).getCount()==need,"pill missing");
+            gate.materials.setItem(0,new ItemStack(CultivationResources.PILL.get()));
+            gate.materials.getItem(1).shrink(1);
+            h.assertTrue(!gate.clickMenuButton(p,0)&&!gate.materials.getItem(0).isEmpty(),"short");
+            gate.materials.setItem(1,new ItemStack(gate.expected(1),need));
+            h.assertTrue(gate.clickMenuButton(p,0)&&!gate.clickMenuButton(p,0)&&gate.materials.isEmpty(),"consume once");
+        }
+        for(var m:ManualDefinition.ALL)h.assertTrue(m.coverage()==9 && !m.id().contains("fragment"),"complete");
+        var elements=new java.util.HashSet<String>();
+        for(var type:Beasts.TYPES.values())elements.add(MobAffinity.of(type.get()));
+        h.assertTrue(elements.containsAll(java.util.List.of("金","木","水","火","土","")),"beast types");
+        h.assertTrue(MobAffinity.of(Beasts.TYPES.get(BeastKind.WOLF).get()).isEmpty(),"neutral wolf");
+        h.succeed();
+    }
+    @GameTest(template="empty")
     public static void skills(GameTestHelper h){
         var p=FakePlayerFactory.get(h.getLevel(),new GameProfile(UUID.randomUUID(),"SkillCheck"));
         Cultivation.initiate(p);
@@ -70,14 +107,15 @@ public class QiTrainingTests {
         for(int level:new int[]{3,6}) {
             Cultivation.addProgress(p,Integer.MAX_VALUE);
             h.assertTrue(QiTraining.gate(p)&&Cultivation.progress(p).level()==level,"gate"+level);
-            HerbKind herb=java.util.Arrays.stream(HerbKind.values()).filter(k->CultivationFoundation.roots(p).contains(QiTraining.element(k))).findFirst().orElseThrow();
-            var wrong=java.util.Arrays.stream(HerbKind.values()).filter(k->!CultivationFoundation.roots(p).contains(QiTraining.element(k))).findFirst().orElseThrow();
-            var invalid=new ItemStack(Xiuxian.HERB_ITEMS.get(wrong).get(),5);
-            h.assertTrue(!QiTraining.unlock(p,invalid)&&invalid.getCount()==5,"wrong root");
-            var stack=new ItemStack(Xiuxian.HERB_ITEMS.get(herb).get(),4);
-            h.assertTrue(!QiTraining.unlock(p,stack)&&stack.getCount()==4,"short stack");
-            stack.grow(2);
-            h.assertTrue(QiTraining.unlock(p,stack)&&stack.getCount()==1&&Cultivation.progress(p).level()==level+1,"unlock"+level);
+            GateMenu gate=new GateMenu(1,p.getInventory(),level,saved);
+            h.assertTrue(!gate.ready(),"empty");
+            gate.materials.setItem(0,new ItemStack(CultivationResources.PILL.get()));
+            if(level==6){
+                gate.materials.setItem(1,new ItemStack(Xiuxian.HERB_ITEMS.get(HerbKind.QI).get(),gate.count));
+                h.assertTrue(!gate.ready(),"wrong herb");
+                for(int i=1;i<=gate.herbs;i++)gate.materials.setItem(i,new ItemStack(gate.expected(i),gate.count));
+            }
+            h.assertTrue(gate.ready() && gate.clickMenuButton(p,0) && gate.materials.isEmpty() && Cultivation.progress(p).level()==level+1,"breakthrough");
         }
         Cultivation.addProgress(p,Integer.MAX_VALUE);
         h.assertTrue(!FoundationBreakthrough.attempt(p,0),"pill required");

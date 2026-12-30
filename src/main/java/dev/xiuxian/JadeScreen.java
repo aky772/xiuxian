@@ -36,7 +36,9 @@ abstract class JadeScreen extends Screen {
         g.fill(0,0,width,height,(Math.round(alpha*140)<<24)|0x030c10);
         drawPanel(g);
         super.render(g,mx,my,partial);
+        if(acceptsInput()) drawHover(g,mx,my);
     }
+    void drawHover(GuiGraphics g,int mx,int my) {}
     abstract void drawPanel(GuiGraphics g);
     protected boolean acceptsInput() { return closing==0 && Util.getMillis()-opened>=100; }
     Button action(Component label,int x,int y,int w,int h,Runnable click) {
@@ -56,3 +58,4 @@ abstract class JadeScreen extends Screen {
         });
     }
 }
+

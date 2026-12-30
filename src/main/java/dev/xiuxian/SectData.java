@@ -272,17 +272,17 @@ public final class SectData extends SavedData {
          a.questDay = t.contains("QuestDay") ? t.getLong("QuestDay") : -1L;
 
          for (Tag id : t.getList("QuestOffers", 8)) {
-            a.questOffers.add(id.getAsString());
+            if(!id.getAsString().startsWith("hunt_demonic_"))a.questOffers.add(id.getAsString());
          }
 
          CompoundTag progress = t.getCompound("QuestProgress");
 
          for (String key : progress.getAllKeys()) {
-            a.questProgress.put(key, Math.max(0, progress.getInt(key)));
+            if(!key.startsWith("hunt_demonic_"))a.questProgress.put(key, Math.max(0, progress.getInt(key)));
          }
 
          for (Tag id : t.getList("QuestClaimed", 8)) {
-            a.questClaimed.add(id.getAsString());
+            if(!id.getAsString().startsWith("hunt_demonic_"))a.questClaimed.add(id.getAsString());
          }
 
          for (long tick : t.getLongArray("Attacks")) {
@@ -329,7 +329,7 @@ public final class SectData extends SavedData {
       Sect(SectContext context, String name, String manual) {
          this.context = context;
          this.name = name;
-         this.manual = ManualDefinition.find(manual)==null?"metal_origin":manual;
+         this.manual = ManualDefinition.find(manual)==null?(manual.startsWith("radiant_sword")?"radiant_sword":"metal_origin"):manual;
       }
 
       public SectData.Account account(UUID player) {

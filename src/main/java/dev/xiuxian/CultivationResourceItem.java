@@ -47,6 +47,13 @@ public class CultivationResourceItem extends Item {
    @Override
    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
       ItemStack stack = player.getItemInHand(hand);
+      if (kind==Kind.PILL && player instanceof ServerPlayer server && QiTraining.gate(server)){
+         if(Cultivation.progress(server).level()==3 && !server.isSpectator() && server.isAlive()){
+            stack.shrink(1);
+            QiTraining.promote(server,3);
+         }else GateMenu.open(server);
+         return InteractionResultHolder.success(stack);
+      }
       if (!this.ready(player)) {
          return InteractionResultHolder.fail(stack);
       } else if (this.kind == CultivationResourceItem.Kind.PILL) {

@@ -33,6 +33,11 @@ public class ManualScreen extends JadeScreen {
         action(Component.literal("›"),x+104,y+80,34,20,()->{page++;populate();}).active=(page+1)*5<ids.size();
     }
     @Override public void onClose() { leave(new ClientSetup.StatusScreen()); }
+    @Override void drawHover(GuiGraphics g,int mx,int my){
+        var state=ClientState.foundation;
+        if(state!=null && Math.abs(mx-width/2)<138 && my>=height/2-91 && my<height/2-65)
+            RootLore.show(g,font,width,mx,my,state.roots().replace("、",""),state.grade());
+    }
     @Override void drawPanel(GuiGraphics g) {
         int x=width/2,y=height/2;
         ui.frame(x-151,y-112,302,224);
@@ -48,3 +53,4 @@ public class ManualScreen extends JadeScreen {
         if(learned().isEmpty()) ui.label(Component.translatable("screen.xiuxian.no_manuals"),x,y+10,276,JadeUi.MUTED,true);
     }
 }
+

@@ -21,8 +21,23 @@ final class SpiritRoots {
         t.put("Roots",roots);
         t.putInt("Grade",value.charAt(0)-48);
     }
+    static String whole(String id){
+        return id.replaceFirst("_fragment_[36]$","").replace("radiant_sword_fragment_complete","radiant_sword").replace("radiant_sword_fragment","radiant_sword");
+    }
     static void ensure(ServerPlayer p){
         var t=CultivationFoundation.data(p);
+        if(!t.contains("WholeBooks")){
+            ListTag known=new ListTag();
+            for(Tag id:t.getList("Known",8)){
+                String full=whole(id.getAsString());
+                if(ManualDefinition.find(full)!=null&&!known.contains(StringTag.valueOf(full)))known.add(StringTag.valueOf(full));
+            }
+            t.put("Known",known);
+            t.putString("Active",whole(t.getString("Active")));
+            if(t.contains("SpellPages_radiant_sword_fragment"))t.putInt("SpellPages_radiant_sword",t.getInt("SpellPages_radiant_sword_fragment"));
+            t.putBoolean("WholeBooks",true);
+            CultivationFoundation.save(p,t);
+        }
         if(t.contains("FiveElements"))return;
         if(t.contains("Roots") && Cultivation.initiated(p)){
             String old=String.join("",CultivationFoundation.roots(p)).replace("冰","水").replace("风","木").replace("雷","金");

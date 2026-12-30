@@ -74,7 +74,7 @@ public class Cultivation {
    public static final BooleanValue GIVE_GUIDE_ON_FIRST_JOIN;
    public static final BooleanValue AUTO_CULTIVATION;
    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-      new ResourceLocation("xiuxian", "state"), () -> "30", "30"::equals, "30"::equals
+      new ResourceLocation("xiuxian", "state"), () -> "31", "31"::equals, "31"::equals
    );
 
    private static CompoundTag data(Player player) {

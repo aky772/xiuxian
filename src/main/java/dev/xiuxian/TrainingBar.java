@@ -59,7 +59,8 @@ final class TrainingBar {
         for(int i=0;i<slots(p);i++)out.putString(slot(i),t.getString(slot(i)));
         for(var s:CombatSkills.ALL)if(allowed(p,s)){
             out.putInt(s.id(),basic(s)?practice(p,s)/4:100);
-            out.putInt("cd"+s.id(),(int)Math.max(0,t.getLong("Until"+s.id())-p.level().getGameTime()));
+            String timer=basic(s)?"Until"+s.id():s.page()>=2?"FoundationUntil_"+s.family()+":"+s.page():s.sword()?"SwordUntil_"+s.art():"Until"+s.id();
+            out.putLong("until"+s.id(),t.getLong(timer));
         }
         Cultivation.CHANNEL.send(PacketDistributor.PLAYER.with(()->p),new Snapshot(out));
     }
@@ -76,6 +77,7 @@ final class TrainingBar {
                 var p=c.get().getSender();
                 if(p!=null&&p.isAlive()&&!p.isSpectator()){
                     switch(m.action){
+                        case 4 -> GateMenu.open(p);
                         case 0 -> SpiritRoots.choose(p,m.index);
                         case 1 -> equip(p,m.index,m.id);
                         case 2 -> update(p,true);

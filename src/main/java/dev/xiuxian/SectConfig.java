@@ -38,7 +38,7 @@ public final class SectConfig {
       add(b, "legs_blank", 28, 2);
       add(b, "boots_blank", 16, 2);
       add(b, "food", 6, 8);
-      add(b, "fragment", 12, 1);
+      add(b, "skill_book", 12, 1);
       add(b, "foundation_manual", 48, 1);
       add(b, "herb_purchase", 1, 16);
       add(b, "plant_purchase", 1, 16);

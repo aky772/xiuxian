@@ -85,8 +85,8 @@ public final class SectMarket {
       }
 
       ArrayList<SectMarket.Offer> all = new ArrayList<>(common);
-      add(all,"sect_fragment",SectRole.LIBRARY,FoundationItems.MANUALS.get(TrainingBar.BOOKS.contains(sect.manual)?sect.manual:"basic_sword").get(),1,"fragment",true);
-      add(all,"dash_book",SectRole.LIBRARY,FoundationItems.MANUALS.get("piercing_sword").get(),1,"fragment",true);
+      add(all,"sect_skill_book",SectRole.LIBRARY,FoundationItems.MANUALS.get(TrainingBar.BOOKS.contains(sect.manual)?sect.manual:"basic_sword").get(),1,"skill_book",true);
+      add(all,"dash_book",SectRole.LIBRARY,FoundationItems.MANUALS.get("piercing_sword").get(),1,"skill_book",true);
       ManualDefinition higher = ManualDefinition.find(ManualDefinition.find(sect.manual).family() + "_foundation");
       add(all, "sect_foundation_manual", SectRole.LIBRARY, FoundationItems.MANUALS.get(higher.id()).get(), 1, "foundation_manual", true);
       add(all, "contribution_stone_5", SectRole.SERVICE, CultivationResources.STONE.get(), 5, "contribution_stone_5", true);

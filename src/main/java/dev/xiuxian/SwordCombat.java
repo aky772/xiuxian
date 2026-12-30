@@ -130,7 +130,7 @@ public final class SwordCombat {
    static double flightSpeed(ServerPlayer p, String art) {
       double speed = manual(p).equals("breeze_sword")
          ? 1.35
-         : (manual(p).equals("radiant_sword_fragment") ? 1.6 : (manual(p).equals("stone_sword") ? 0.85 : 1.1));
+         : (manual(p).equals("radiant_sword") ? 1.6 : (manual(p).equals("stone_sword") ? 0.85 : 1.1));
       return (art.equals("pierce") ? speed * 1.5 : speed) * ForgingEffects.flightSpeed(p.getMainHandItem(), art, false, p.isInWater());
    }
 
@@ -232,7 +232,7 @@ public final class SwordCombat {
                      }
                   }
 
-                  double cost = (double)art.cost() * (manual(p).equals("river_sword") ? 0.8 : (manual(p).equals("radiant_sword_fragment") ? 1.2 : 1.0));
+                  double cost = (double)art.cost() * (manual(p).equals("river_sword") ? 0.8 : (manual(p).equals("radiant_sword") ? 1.2 : 1.0));
                   if (!CultivationFoundation.spendMana(p, cost)) {
                      message(p, "not_enough_mana");
                      return false;

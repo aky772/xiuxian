@@ -13,7 +13,7 @@ public record ManualDefinition(String id, String name, boolean sword, List<Strin
       sword("piercing_sword", "破锋剑诀", 9, 1.5),
       sword("returning_sword", "回澜剑经", 9, 1.5),
       sword("lone_sword", "孤锋剑典·炼气篇", 9, 1.75),
-      sword("radiant_sword_fragment", "流光剑典·残篇", 3, 1.75),
+      sword("radiant_sword", "流光剑典·炼气篇", 9, 1.75),
       spell("metal_origin", "金元诀", 1.25, "金"),
       spell("greenwood", "青木诀", 1.25, "木"),
       spell("dark_water", "玄水诀", 1.25, "水"),
@@ -31,14 +31,7 @@ public record ManualDefinition(String id, String name, boolean sword, List<Strin
 
       for (ManualDefinition base : BASE) {
          result.add(base);
-         String title = base.name.replace("·炼气篇", "").replace("·残篇", "");
-         if (base.coverage == 9) {
-            result.add(new ManualDefinition(base.id + "_fragment_3", title + "·一至三层残篇", base.sword, base.elements, 3, base.speed));
-         } else {
-            result.add(new ManualDefinition(base.id + "_complete", title + "·炼气篇", base.sword, base.elements, 9, base.speed));
-         }
-
-         result.add(new ManualDefinition(base.id + "_fragment_6", title + "·一至六层残篇", base.sword, base.elements, 6, base.speed));
+         String title = base.name.replace("·炼气篇", "");
          result.add(new ManualDefinition(base.id + "_foundation", title + "·筑基篇", base.sword, base.elements, 9, base.speed));
       }
 

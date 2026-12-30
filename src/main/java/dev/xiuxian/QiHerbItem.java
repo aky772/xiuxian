@@ -19,17 +19,17 @@ public class QiHerbItem extends BlockItem {
       this.kind = kind;
    }
 
+   @Override public void appendHoverText(ItemStack stack,Level level,java.util.List<net.minecraft.network.chat.Component> lines,net.minecraft.world.item.TooltipFlag flag){
+      super.appendHoverText(stack,level,lines,flag);
+      lines.add(net.minecraft.network.chat.Component.literal("一阶灵草 · "+QiTraining.element(kind)+"属性").withStyle(net.minecraft.ChatFormatting.AQUA));
+   }
+
    public HerbKind kind() {
       return this.kind;
    }
 
    @Override
    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-      if (QiTraining.gate(player)) {
-         if (player instanceof net.minecraft.server.level.ServerPlayer server)
-            QiTraining.unlock(server,player.getItemInHand(hand));
-         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand),level.isClientSide);
-      }
       return InitiationItem.beginUse(level, player, hand);
    }
 

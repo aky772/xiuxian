@@ -267,7 +267,7 @@
       "description_en": "Focus your sword intent: Strength I and Resistance I for six seconds."
     },
     {
-      "family": "radiant_sword_fragment",
+      "family": "radiant_sword",
       "page": 2,
       "name": "流光三叠",
       "name_en": "Threefold Radiance",
@@ -286,7 +286,7 @@
       "description_en": "Launch a radiant multi-hit projection at the aimed enemy."
     },
     {
-      "family": "radiant_sword_fragment",
+      "family": "radiant_sword",
       "page": 3,
       "name": "星河剑雨",
       "name_en": "Starfall Blade Sweep",

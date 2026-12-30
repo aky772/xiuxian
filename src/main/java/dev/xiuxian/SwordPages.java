@@ -14,7 +14,7 @@ public final class SwordPages {
             case "piercing_sword" -> "armor_break";
             case "returning_sword" -> "return_strike";
             case "lone_sword" -> "charge";
-            case "radiant_sword_fragment" -> "shadows";
+            case "radiant_sword" -> "shadows";
             default -> "sweep";
          };
       }

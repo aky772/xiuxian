@@ -108,8 +108,6 @@ public class ClientSetup {
       event.registerEntityRenderer(SwordTrials.OPPONENT.get(), SectHumanoidRenderer::new);
       event.registerEntityRenderer(SectContent.DISCIPLE.get(), SectHumanoidRenderer::new);
       event.registerEntityRenderer(SectContent.CULTIVATOR.get(), SectHumanoidRenderer::new);
-      event.registerEntityRenderer(DemonicCultivators.CULTIVATOR.get(), SectHumanoidRenderer::new);
-      event.registerEntityRenderer(DemonicCultivators.ELDER.get(), SectHumanoidRenderer::new);
       event.registerEntityRenderer(SpiritMerchants.MERCHANT.get(), SectHumanoidRenderer::new);
 
       for (BeastKind kind : BeastKind.values()) {
@@ -135,6 +133,7 @@ public class ClientSetup {
          MenuScreens.register(Alchemy.MENU.get(), AlchemyScreen::new);
          MenuScreens.register(ForgingContent.MENU.get(), ForgingScreen::new);
          MenuScreens.register(SpiritualFarming.MENU.get(), SpiritKitchenScreen::new);
+         MenuScreens.register(Xiuxian.GATE_MENU.get(),GateScreen::new);
          MenuScreens.register(Talismans.MENU.get(), TalismanScreen::new);
          MenuScreens.register(Formations.MENU.get(), FormationScreen::new);
 

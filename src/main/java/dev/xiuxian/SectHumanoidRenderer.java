@@ -21,9 +21,7 @@ public final class SectHumanoidRenderer<T extends Mob> extends HumanoidMobRender
    }
 
    public ResourceLocation getTextureLocation(T entity) {
-      String role = entity instanceof DemonicCultivator evil
-         ? (evil.elder() ? "demonic_elder" : "demonic_cultivator")
-         : (
+      String role = (
             entity instanceof SpiritMerchant
                ? "spirit_merchant"
                : (

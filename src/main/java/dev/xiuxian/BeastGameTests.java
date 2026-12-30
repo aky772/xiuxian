@@ -205,31 +205,8 @@ public class BeastGameTests {
          var10001 = false;
       }
 
-      Mob pillager;
-      label66: {
-         h.assertTrue(var10001, "Spider becomes a frostback spider");
-         pillager = BeastReplacement.replacement(EntityType.PILLAGER, h.getLevel());
-         if (pillager instanceof DemonicCultivator base && !base.elder()) {
-            var10001 = true;
-            break label66;
-         }
-
-         var10001 = false;
-      }
-
-      Mob evoker;
-      label61: {
-         h.assertTrue(var10001, "Pillager becomes a demonic cultivator");
-         evoker = BeastReplacement.replacement(EntityType.EVOKER, h.getLevel());
-         if (evoker instanceof DemonicCultivator elder && elder.elder()) {
-            var10001 = true;
-            break label61;
-         }
-
-         var10001 = false;
-      }
-
-      h.assertTrue(var10001, "Evoker becomes a demonic elder");
+      h.assertTrue(var10001,"spider");
+      h.assertTrue(BeastReplacement.replacement(EntityType.PILLAGER,h.getLevel())==null && BeastReplacement.replacement(EntityType.EVOKER,h.getLevel())==null,"vanilla illagers");
       h.assertTrue(BeastReplacement.replacement(EntityType.DROWNED, h.getLevel()) == null, "Drowned stay for tridents, copper and nautilus shells");
       h.assertTrue(BeastReplacement.replacement(EntityType.WITCH, h.getLevel()) == null, "Witches stay for potion brewing drops");
       h.assertTrue(BeastReplacement.replacement(EntityType.ENDER_DRAGON, h.getLevel()) == null, "Bosses are excluded");
@@ -241,8 +218,8 @@ public class BeastGameTests {
       creeper.discard();
       slime.discard();
       spider.discard();
-      pillager.discard();
-      evoker.discard();
+
+
       h.succeed();
    }
 }

@@ -38,10 +38,21 @@ public final class SkillBarHud {
             if(a<1)g.fill(x+4,y+1,x+22,y+19,color(0x102421,1-a));
             String name=ClientSkillState.name(s);
             if(!name.isEmpty())g.drawString(mc.font,name.substring(0,1),x+2,y+2,color(0xf6eace,a));
-            int cd=TrainingBar.client.getInt("cd"+id);
-            if(cd>0){
-               g.fill(x+1,y+1,x+25,y+25,color(0x04131b,a*.78f));
-               g.drawCenteredString(mc.font,""+((cd+19)/20),x+13,y+5,color(0xffd796,a));
+            long end=TrainingBar.client.getLong("until"+id);
+            double remaining=end-mc.player.level().getGameTime()-mc.getFrameTime();
+            if(remaining>0){
+               double ticks=Math.max(1,ClientSkillState.cooldownSeconds(s)*20);
+               float charge=(float)Math.max(0,1-remaining/ticks);
+               int edge=y+25-Math.round(24*charge);
+               g.fill(x+1,y+1,x+25,edge,color(0x020912,a*(.96f-.32f*charge)));
+               g.fill(x+1,edge-1,x+25,edge,color(0x94ffe1,a));
+               g.fill(x+2,y+23,x+24,y+25,color(0x12202c,a));
+               g.fill(x+2,y+23,x+2+Math.round(22*charge),y+25,color(0x71ffcc,a));
+               g.drawCenteredString(mc.font,""+(int)Math.ceil(remaining/20),x+13,y+6,color(0xffdf92,a));
+            }else if(end>0&&remaining> -8){
+               float flash=a*(1+(float)remaining/8);
+               g.fill(x,y,x+26,y+26,color(0xffed9c,flash*.42f));
+               g.renderOutline(x-1,y-1,28,28,color(0xffdc71,flash));
             }
          }
          g.pose().pushPose();

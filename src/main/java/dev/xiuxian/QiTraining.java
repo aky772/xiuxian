@@ -30,29 +30,19 @@ final class QiTraining {
             case TIDE -> "水";
             case SUN -> "火";
             case MARSH -> "土";
-            case FROST -> "冰";
+            case FROST -> "寒";
             case MOSS -> "雷";
-            case QI -> "风";
+            case QI -> "无";
         };
     }
 
-    static boolean unlock(ServerPlayer p, ItemStack stack) {
-        if (!gate(p) || !p.isAlive() || p.isSpectator() || !(stack.getItem() instanceof QiHerbItem herb)) return false;
-        int level = Cultivation.progress(p).level();
-        if (CultivationFoundation.coverage(p) <= level) {
-            p.sendSystemMessage(Component.literal("请先装备覆盖下一层的功法"));
-        } else if (stack.getCount()<5 || !CultivationFoundation.roots(p).contains(element(herb.kind()))) {
-            p.sendSystemMessage(Component.literal("请手持同种一阶灵草 ×5，属性须匹配任一灵根。当前药草属"+element(herb.kind())));
-        } else {
-            var data = CultivationFoundation.data(p);
-            data.putBoolean("HerbGate"+level,true);
-            CultivationFoundation.save(p,data);
-            stack.shrink(5);
-            Cultivation.reconcileManual(p);
-            Cultivation.sync(p);
-            return true;
-        }
-        return false;
+    static void promote(ServerPlayer p,int level){
+        if(!gate(p)||Cultivation.progress(p).level()!=level)return;
+        var t=CultivationFoundation.data(p);
+        t.putBoolean("HerbGate"+level,true);
+        CultivationFoundation.save(p,t);
+        Cultivation.reconcileManual(p);
+        Cultivation.sync(p);
     }
 
     static double factor(int value) {
