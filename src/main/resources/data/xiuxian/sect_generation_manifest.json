@@ -1,0 +1,44 @@
+{
+  "desert": [
+    "xiuxian:sect_village/desert/town_centers/desert_meeting_point_1",
+    "xiuxian:sect_village/desert/town_centers/desert_meeting_point_2",
+    "xiuxian:sect_village/desert/town_centers/desert_meeting_point_3",
+    "xiuxian:sect_village/desert/zombie/town_centers/desert_meeting_point_1",
+    "xiuxian:sect_village/desert/zombie/town_centers/desert_meeting_point_2",
+    "xiuxian:sect_village/desert/zombie/town_centers/desert_meeting_point_3"
+  ],
+  "plains": [
+    "xiuxian:sect_village/plains/town_centers/plains_fountain_01",
+    "xiuxian:sect_village/plains/town_centers/plains_meeting_point_1",
+    "xiuxian:sect_village/plains/town_centers/plains_meeting_point_2",
+    "xiuxian:sect_village/plains/town_centers/plains_meeting_point_3",
+    "xiuxian:sect_village/plains/zombie/town_centers/plains_fountain_01",
+    "xiuxian:sect_village/plains/zombie/town_centers/plains_meeting_point_1",
+    "xiuxian:sect_village/plains/zombie/town_centers/plains_meeting_point_2",
+    "xiuxian:sect_village/plains/zombie/town_centers/plains_meeting_point_3"
+  ],
+  "savanna": [
+    "xiuxian:sect_village/savanna/town_centers/savanna_meeting_point_1",
+    "xiuxian:sect_village/savanna/town_centers/savanna_meeting_point_2",
+    "xiuxian:sect_village/savanna/town_centers/savanna_meeting_point_3",
+    "xiuxian:sect_village/savanna/town_centers/savanna_meeting_point_4",
+    "xiuxian:sect_village/savanna/zombie/town_centers/savanna_meeting_point_1",
+    "xiuxian:sect_village/savanna/zombie/town_centers/savanna_meeting_point_2",
+    "xiuxian:sect_village/savanna/zombie/town_centers/savanna_meeting_point_3",
+    "xiuxian:sect_village/savanna/zombie/town_centers/savanna_meeting_point_4"
+  ],
+  "snowy": [
+    "xiuxian:sect_village/snowy/town_centers/snowy_meeting_point_1",
+    "xiuxian:sect_village/snowy/town_centers/snowy_meeting_point_2",
+    "xiuxian:sect_village/snowy/town_centers/snowy_meeting_point_3",
+    "xiuxian:sect_village/snowy/zombie/town_centers/snowy_meeting_point_1",
+    "xiuxian:sect_village/snowy/zombie/town_centers/snowy_meeting_point_2",
+    "xiuxian:sect_village/snowy/zombie/town_centers/snowy_meeting_point_3"
+  ],
+  "taiga": [
+    "xiuxian:sect_village/taiga/town_centers/taiga_meeting_point_1",
+    "xiuxian:sect_village/taiga/town_centers/taiga_meeting_point_2",
+    "xiuxian:sect_village/taiga/zombie/town_centers/taiga_meeting_point_1",
+    "xiuxian:sect_village/taiga/zombie/town_centers/taiga_meeting_point_2"
+  ]
+}

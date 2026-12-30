@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:meadow",
+    "minecraft:old_growth_birch_forest"
+  ],
+  "features": [
+    "xiuxian:condensing_fruit"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "T  ",
+    "TT ",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "xiuxian:grey_roof_tiles"
+    }
+  },
+  "result": {
+    "item": "xiuxian:grey_tile_stairs",
+    "count": 4
+  }
+}

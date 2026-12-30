@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "xiuxian:xuanyue_gateway",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:concentric_rings",
+    "distance": 18,
+    "spread": 1,
+    "count": 1,
+    "salt": 731666,
+    "preferred_biomes": "#xiuxian:xuanyue_preferred"
+  }
+}

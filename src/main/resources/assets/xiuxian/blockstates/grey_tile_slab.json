@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "xiuxian:block/grey_tile_slab"
+    },
+    "type=double": {
+      "model": "xiuxian:block/grey_roof_tiles"
+    },
+    "type=top": {
+      "model": "xiuxian:block/grey_tile_slab_top"
+    }
+  }
+}

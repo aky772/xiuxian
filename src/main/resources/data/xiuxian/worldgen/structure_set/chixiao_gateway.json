@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "xiuxian:chixiao_gateway",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:concentric_rings",
+    "distance": 26,
+    "spread": 1,
+    "count": 1,
+    "salt": 731671,
+    "preferred_biomes": "#xiuxian:chixiao_preferred"
+  }
+}

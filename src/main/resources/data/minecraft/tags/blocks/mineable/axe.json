@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "xiuxian:talisman_table",
-    "xiuxian:formation_flag"
+    "xiuxian:formation_flag",
+    "xiuxian:vermilion_pillar",
+    "xiuxian:lattice_window"
   ]
 }

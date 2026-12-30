@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "xiuxian:block/condensing_fruit_2"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "branch=0": {
+      "model": "xiuxian:block/wanjian_vault_switch"
+    },
+    "branch=1": {
+      "model": "xiuxian:block/wanjian_vault_switch"
+    },
+    "branch=2": {
+      "model": "xiuxian:block/wanjian_vault_switch"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "xiuxian:sect_start",
+        "location": "xiuxian:sect_village/snowy/town_centers/snowy_meeting_point_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "xiuxian:sect_village"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 100
+    },
+    {
+      "element": {
+        "element_type": "xiuxian:sect_start",
+        "location": "xiuxian:sect_village/snowy/town_centers/snowy_meeting_point_2",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "xiuxian:sect_village"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 50
+    },
+    {
+      "element": {
+        "element_type": "xiuxian:sect_start",
+        "location": "xiuxian:sect_village/snowy/town_centers/snowy_meeting_point_3",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "xiuxian:sect_village"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 150
+    },
+    {
+      "element": {
+        "element_type": "xiuxian:sect_start",
+        "location": "xiuxian:sect_village/snowy/zombie/town_centers/snowy_meeting_point_1",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "xiuxian:sect_village"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "xiuxian:sect_start",
+        "location": "xiuxian:sect_village/snowy/zombie/town_centers/snowy_meeting_point_2",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "xiuxian:sect_village"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "xiuxian:sect_start",
+        "location": "xiuxian:sect_village/snowy/zombie/town_centers/snowy_meeting_point_3",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "xiuxian:sect_village"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 3
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

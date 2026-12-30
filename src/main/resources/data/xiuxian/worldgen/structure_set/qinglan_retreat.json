@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "xiuxian:qinglan_retreat",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:concentric_rings",
+    "distance": 24,
+    "spread": 1,
+    "count": 1,
+    "preferred_biomes": "#xiuxian:qinglan_preferred",
+    "salt": 731665
+  }
+}

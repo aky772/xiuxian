@@ -83,11 +83,11 @@ minecraft {
 
         client {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
-            property 'forge.enabledGameTestNamespaces', mod_id
+            property 'forge.enabledGameTestNamespaces', 'xiuxian,xiuxian_core,xiuxian_architecture,xiuxian_creative_tab,xiuxian_dungeon_bosses,xiuxian_elemental,xiuxian_exploration,xiuxian_foundation_arts,xiuxian_fx,xiuxian_immortal,xiuxian_progression,xiuxian_qinglan_samples,xiuxian_qinglan_worldgen,xiuxian_skill_keys,xiuxian_souls,xiuxian_test_pill,xiuxian_trial_entry,xiuxian_xuanyue'
         }
 
         server {
-            property 'forge.enabledGameTestNamespaces', mod_id
+            property 'forge.enabledGameTestNamespaces', 'xiuxian,xiuxian_core,xiuxian_architecture,xiuxian_creative_tab,xiuxian_dungeon_bosses,xiuxian_elemental,xiuxian_exploration,xiuxian_foundation_arts,xiuxian_fx,xiuxian_immortal,xiuxian_progression,xiuxian_qinglan_samples,xiuxian_qinglan_worldgen,xiuxian_skill_keys,xiuxian_souls,xiuxian_test_pill,xiuxian_trial_entry,xiuxian_xuanyue'
             args '--nogui'
         }
 
@@ -95,7 +95,7 @@ minecraft {
         // By default, the server will crash when no gametests are provided.
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
+            property 'forge.enabledGameTestNamespaces', 'xiuxian,xiuxian_core,xiuxian_architecture,xiuxian_creative_tab,xiuxian_dungeon_bosses,xiuxian_elemental,xiuxian_exploration,xiuxian_foundation_arts,xiuxian_fx,xiuxian_immortal,xiuxian_progression,xiuxian_qinglan_samples,xiuxian_qinglan_worldgen,xiuxian_skill_keys,xiuxian_souls,xiuxian_test_pill,xiuxian_trial_entry,xiuxian_xuanyue'
         }
 
         data {
@@ -153,24 +153,8 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 }
 
-// This block of code expands all declared replace properties in the specified resource targets.
-// A missing property will result in an error. Properties are expanded using ${} Groovy notation.
-// When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
-// See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
-tasks.named('processResources', ProcessResources).configure {
-    var replaceProperties = [
-            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
-            forge_version: forge_version, forge_version_range: forge_version_range,
-            loader_version_range: loader_version_range,
-            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-            mod_authors: mod_authors, mod_description: mod_description,
-    ]
-    inputs.properties replaceProperties
-
-    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties + [project: project]
-    }
-}
+// The recovered mod metadata and pack.mcmeta are already expanded.
+tasks.named('processResources') { exclude 'META-INF/MANIFEST.MF' }
 
 // Example for how to get properties into the manifest for reading at runtime.
 tasks.named('jar', Jar).configure {

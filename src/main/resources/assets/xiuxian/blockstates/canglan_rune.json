@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "branch=0": {
+      "model": "xiuxian:block/canglan_rune"
+    },
+    "branch=1": {
+      "model": "xiuxian:block/canglan_rune"
+    },
+    "branch=2": {
+      "model": "xiuxian:block/canglan_rune"
+    }
+  }
+}

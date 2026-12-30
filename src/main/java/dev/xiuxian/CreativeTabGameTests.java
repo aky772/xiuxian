@@ -1,0 +1,35 @@
+package dev.xiuxian;
+
+import java.util.List;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters;
+import net.minecraftforge.common.CreativeModeTabRegistry;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.RegistryObject;
+
+@GameTestHolder("xiuxian_creative_tab")
+@PrefixGameTestTemplate(false)
+public final class CreativeTabGameTests {
+   @GameTest(
+      template = "empty"
+   )
+   public static void tabIsVisibleOnFirstPageAndContainsModItems(GameTestHelper h) {
+      List<CreativeModeTab> tabs = CreativeModeTabRegistry.getSortedCreativeModeTabs();
+      h.assertTrue(tabs.contains(Xiuxian.TAB.get()), "Mod tab is registered in sorted tabs");
+      h.assertTrue(tabs.indexOf(Xiuxian.TAB.get()) == 0, "Mod category is on first page, actual index=" + tabs.indexOf(Xiuxian.TAB.get()));
+      Xiuxian.TAB.get().buildContents(new ItemDisplayParameters(FeatureFlags.REGISTRY.allFlags(), true, h.getLevel().registryAccess()));
+      h.assertTrue(tabs.contains(Xiuxian.CREATURE_TAB.get()), "Creature catalogue is registered");
+
+      for (RegistryObject<Item> entry : Xiuxian.ITEMS.getEntries()) {
+         h.assertTrue(Xiuxian.TAB.get().contains(new ItemStack(entry.get())), "Registered mod item is present: " + entry.getId());
+      }
+
+      h.succeed();
+   }
+}

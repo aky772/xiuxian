@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "xiuxian:wanjian_gateway",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:concentric_rings",
+    "distance": 32,
+    "spread": 1,
+    "count": 1,
+    "salt": 731672,
+    "preferred_biomes": "#xiuxian:wanjian_preferred"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "id": "xiuxian:qinglan/exploration",
+  "size": [
+    83,
+    30,
+    125
+  ],
+  "entry": [
+    41,
+    3,
+    3
+  ],
+  "goal": [
+    41,
+    5,
+    110
+  ],
+  "non_air_blocks": 37676,
+  "rooms": [],
+  "encounters": [
+    {
+      "name": "山门巡守",
+      "pos": [
+        24,
+        3,
+        22
+      ],
+      "kind": 0,
+      "realm": 3,
+      "count": 2
+    },
+    {
+      "name": "药圃灵狼",
+      "pos": [
+        13,
+        3,
+        48
+      ],
+      "kind": 0,
+      "realm": 3,
+      "count": 2
+    },
+    {
+      "name": "院内石傀",
+      "pos": [
+        39,
+        3,
+        38
+      ],
+      "kind": 1,
+      "realm": 4,
+      "count": 1
+    },
+    {
+      "name": "矿洞石傀",
+      "pos": [
+        14,
+        3,
+        99
+      ],
+      "kind": 1,
+      "realm": 4,
+      "count": 1
+    },
+    {
+      "name": "丹房执符",
+      "pos": [
+        24,
+        3,
+        54
+      ],
+      "kind": 2,
+      "realm": 5,
+      "count": 1
+    },
+    {
+      "name": "藏经御剑",
+      "pos": [
+        56,
+        3,
+        54
+      ],
+      "kind": 3,
+      "realm": 6,
+      "count": 1
+    },
+    {
+      "name": "殿前御剑",
+      "pos": [
+        37,
+        3,
+        80
+      ],
+      "kind": 3,
+      "realm": 6,
+      "count": 1
+    }
+  ],
+  "caches": [
+    {
+      "name": "药圃物资",
+      "pos": [
+        8,
+        3,
+        58
+      ],
+      "loot": "xiuxian:chests/qinglan/herbal_cache"
+    },
+    {
+      "name": "洞府遗物",
+      "pos": [
+        30,
+        3,
+        68
+      ],
+      "loot": "xiuxian:chests/qinglan/study_cache"
+    },
+    {
+      "name": "矿洞物资",
+      "pos": [
+        5,
+        3,
+        99
+      ],
+      "loot": "xiuxian:chests/qinglan/mining_cache"
+    },
+    {
+      "name": "殿侧储物",
+      "pos": [
+        54,
+        5,
+        114
+      ],
+      "loot": "xiuxian:chests/qinglan/study_cache"
+    }
+  ],
+  "ore_points": [
+    [
+      5,
+      3,
+      94
+    ],
+    [
+      7,
+      4,
+      94
+    ],
+    [
+      10,
+      3,
+      94
+    ],
+    [
+      5,
+      3,
+      103
+    ],
+    [
+      7,
+      4,
+      103
+    ],
+    [
+      10,
+      3,
+      103
+    ],
+    [
+      4,
+      5,
+      98
+    ],
+    [
+      4,
+      4,
+      100
+    ],
+    [
+      7,
+      6,
+      98
+    ],
+    [
+      9,
+      6,
+      100
+    ],
+    [
+      11,
+      6,
+      99
+    ],
+    [
+      6,
+      3,
+      104
+    ]
+  ],
+  "boss": {
+    "enabled": true,
+    "entity": "xiuxian:qinglan_sword_immortal",
+    "seal": [
+      41,
+      5,
+      114
+    ],
+    "spawn": [
+      41,
+      5,
+      106
+    ],
+    "realm_min": 7,
+    "realm_max": 8,
+    "arena": [
+      31,
+      5,
+      99,
+      51,
+      13,
+      113
+    ]
+  }
+}

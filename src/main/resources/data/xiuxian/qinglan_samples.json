@@ -1,0 +1,128 @@
+{
+  "gate": {
+    "id": "xiuxian:qinglan/gate",
+    "size": [
+      25,
+      18,
+      17
+    ],
+    "entry": [
+      12,
+      3,
+      2
+    ],
+    "goal": [
+      12,
+      3,
+      15
+    ],
+    "non_air_blocks": 1407,
+    "rooms": []
+  },
+  "courtyard": {
+    "id": "xiuxian:qinglan/courtyard",
+    "size": [
+      51,
+      24,
+      49
+    ],
+    "entry": [
+      25,
+      3,
+      2
+    ],
+    "goal": [
+      25,
+      3,
+      40
+    ],
+    "non_air_blocks": 9552,
+    "rooms": [
+      {
+        "name": "丹房",
+        "interior": [
+          5,
+          3,
+          18,
+          15,
+          6,
+          30
+        ]
+      },
+      {
+        "name": "藏经阁",
+        "interior": [
+          35,
+          3,
+          18,
+          45,
+          6,
+          30
+        ]
+      },
+      {
+        "name": "清修堂",
+        "interior": [
+          16,
+          3,
+          35,
+          34,
+          6,
+          44
+        ]
+      }
+    ]
+  },
+  "main_hall": {
+    "id": "xiuxian:qinglan/main_hall",
+    "size": [
+      45,
+      29,
+      41
+    ],
+    "entry": [
+      22,
+      3,
+      2
+    ],
+    "goal": [
+      22,
+      5,
+      28
+    ],
+    "non_air_blocks": 9147,
+    "rooms": [
+      {
+        "name": "青岚殿",
+        "interior": [
+          9,
+          5,
+          14,
+          35,
+          10,
+          34
+        ]
+      }
+    ]
+  },
+  "showcase": {
+    "id": "xiuxian:qinglan/showcase",
+    "size": [
+      83,
+      30,
+      125
+    ],
+    "entry": [
+      41,
+      3,
+      3
+    ],
+    "goal": [
+      41,
+      5,
+      110
+    ],
+    "non_air_blocks": 37126,
+    "rooms": []
+  }
+}

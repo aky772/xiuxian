@@ -1,0 +1,7 @@
+{
+  "source": "art/boss_sword_immortal/layout_v6/sword_immortal.bbmodel",
+  "cubes": 116,
+  "model_sha256": "3b8cc7c407da8b1a098f12a6e28a3dd65a5e170c7988ad05f3b9e8b1ba8ba9be",
+  "texture_sha256": "ddf18a2f5263ac1d88f2bdea2461a22c1d6a46440c360329afd2210c422cdd9a",
+  "animations": "procedural; source has no animation clips"
+}

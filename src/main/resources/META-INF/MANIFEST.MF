@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Specification-Title: xiuxian
+Specification-Vendor: Xiuxian Team
+Specification-Version: 1
+Implementation-Title: xiuxian-dev
+Implementation-Version: 1.0.0-beta.7-dev
+Implementation-Vendor: Xiuxian Team
+Implementation-Timestamp: 2026-12-27T13:25:12+0800
+

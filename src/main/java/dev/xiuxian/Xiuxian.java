@@ -1,68 +1,130 @@
 package dev.xiuxian;
 
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.inventory.MenuType;
-import net.minecraftforge.registries.*;
-import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.config.ModConfig;
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.Map;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.Item.Properties;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityType.Builder;
+import net.minecraftforge.common.extensions.IForgeMenuType;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig.Type;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
-@Mod(Xiuxian.ID)
+@Mod("xiuxian")
 public class Xiuxian {
-    public static final String ID = "xiuxian";
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, ID);
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
-    public static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ID);
-    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, ID);
-    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
-    public static final RegistryObject<CreativeModeTab> TAB = TABS.register("xiuxian", () -> CreativeModeTab.builder()
-        .title(Component.translatable("itemGroup.xiuxian"))
-        .icon(() -> new ItemStack(CultivationResources.STONE.get()))
-        .displayItems((parameters, output) -> {
-            ITEMS.getEntries().stream()
-                .sorted(java.util.Comparator.comparing(entry -> entry.getId().getPath()))
-                .forEach(entry -> output.accept(entry.get()));
-            for(var kind:TalismanKind.values())output.accept(kind.output(true));
-        }).build());
-    public static final Map<HerbKind, RegistryObject<Block>> HERBS = new EnumMap<>(HerbKind.class);
-    public static final Map<HerbKind, RegistryObject<Item>> HERB_ITEMS = new EnumMap<>(HerbKind.class);
-    public static final Map<HerbKind, RegistryObject<Item>> ELIXIRS = new EnumMap<>(HerbKind.class);
-    static {
-        for (HerbKind kind : HerbKind.values()) {
-            RegistryObject<Block> block = BLOCKS.register(kind.id, () -> new QiHerb(kind));
-            HERBS.put(kind, block);
-            HERB_ITEMS.put(kind, ITEMS.register(kind.id, () -> new QiHerbItem(kind, block.get())));
-            ELIXIRS.put(kind, ITEMS.register(kind.elixirId, () -> new InitiationItem(true)));
-        }
-    }
-    // Keep original IDs and references compatible with existing saves and integrations.
-    public static final RegistryObject<Block> HERB = HERBS.get(HerbKind.QI);
-    public static final RegistryObject<Item> HERB_ITEM = HERB_ITEMS.get(HerbKind.QI);
-    public static final RegistryObject<Item> LIQUID = ELIXIRS.get(HerbKind.QI);
-    public static final RegistryObject<Block> FURNACE = BLOCKS.register("herbal_furnace", HerbalFurnace::new);
-    public static final RegistryObject<Item> FURNACE_ITEM = ITEMS.register("herbal_furnace", () -> new BlockItem(FURNACE.get(), new Item.Properties()));
-    public static final RegistryObject<BlockEntityType<FurnaceEntity>> FURNACE_ENTITY = ENTITIES.register("herbal_furnace", () -> BlockEntityType.Builder.of(FurnaceEntity::new, FURNACE.get()).build(null));
-    public static final RegistryObject<MenuType<FurnaceMenu>> FURNACE_MENU = MENUS.register("herbal_furnace", () -> IForgeMenuType.create(FurnaceMenu::new));
-    public Xiuxian() {
-        var bus = FMLJavaModLoadingContext.get().getModEventBus();
-        ForgingContent.register();
-        SpiritualFarming.register();
-        Talismans.register();
-        Formations.register();
-        CultivationResources.register(bus);
-        BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); MENUS.register(bus);
-        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, Cultivation.CONFIG);
-        Cultivation.registerNetwork();
-        TABS.register(bus);
-    }
+   public static final String ID = "xiuxian";
+   public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, "xiuxian");
+   public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, "xiuxian");
+   public static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "xiuxian");
+   public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, "xiuxian");
+   public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "xiuxian");
+   public static final RegistryObject<CreativeModeTab> CREATURE_TAB = TABS.register(
+      "creatures",
+      () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.xiuxian.creatures"))
+            .icon(() -> new ItemStack(SwordImmortalEncounter.EGG.get()))
+            .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
+            .displayItems(
+               (parameters, output) -> ITEMS.getEntries()
+                     .stream()
+                     .filter(entry -> entry.get() instanceof SpawnEggItem)
+                     .sorted(Comparator.comparing(entry -> entry.getId().getPath()))
+                     .forEach(entry -> output.accept(entry.get()))
+            )
+            .build()
+   );
+   public static final RegistryObject<CreativeModeTab> TAB = TABS.register(
+      "xiuxian",
+      () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.xiuxian"))
+            .withTabsAfter(CreativeModeTabs.BUILDING_BLOCKS)
+            .icon(() -> new ItemStack(CultivationResources.STONE.get()))
+            .displayItems((parameters, output) -> {
+               ITEMS.getEntries().stream().sorted(Comparator.comparing(entry -> entry.getId().getPath())).forEach(entry -> output.accept(entry.get()));
+
+               for (TalismanKind kindx : TalismanKind.values()) {
+                  output.accept(kindx.output(true));
+               }
+            })
+            .build()
+   );
+   public static final Map<HerbKind, RegistryObject<Block>> HERBS = new EnumMap<>(HerbKind.class);
+   public static final Map<HerbKind, RegistryObject<Item>> HERB_ITEMS = new EnumMap<>(HerbKind.class);
+   public static final Map<HerbKind, RegistryObject<Item>> ELIXIRS = new EnumMap<>(HerbKind.class);
+   public static final RegistryObject<Block> HERB;
+   public static final RegistryObject<Item> HERB_ITEM;
+   public static final RegistryObject<Item> LIQUID;
+   public static final RegistryObject<Block> FURNACE;
+   public static final RegistryObject<Item> FURNACE_ITEM;
+   public static final RegistryObject<BlockEntityType<FurnaceEntity>> FURNACE_ENTITY;
+   public static final RegistryObject<MenuType<FurnaceMenu>> FURNACE_MENU;
+
+   public Xiuxian() {
+      IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+      FxParticles.TYPES.register(bus);
+      ChineseArchitecture.register(bus);
+      QinglanWorldgen.register(bus);
+      XuanYueContent.register(bus);
+      DungeonExtensions.register(bus);
+      DungeonBosses.register(bus);
+      QinglanEncounters.register(bus);
+      SwordImmortalEncounter.register(bus);
+      ModLoadingContext.get().registerConfig(Type.SERVER, QinglanEncounters.SPEC, "xiuxian-qinglan-patrols.toml");
+      RuinBosses.register(bus);
+      ModLoadingContext.get().registerConfig(Type.SERVER, RuinBosses.SPEC, "xiuxian-ruin-bosses.toml");
+      ForgingContent.register();
+      SpiritualFarming.register();
+      Talismans.register();
+      Formations.register();
+      FoundationContent.register();
+      SwordTrials.register(bus);
+      ModLoadingContext.get().registerConfig(Type.SERVER, FoundationBreakthrough.SPEC, "xiuxian-foundation.toml");
+      SectContent.register(bus);
+      ModLoadingContext.get().registerConfig(Type.SERVER, SectConfig.SPEC, "xiuxian-sects.toml");
+      DemonicCultivators.register(bus);
+      SpiritMerchants.register(bus);
+      CultivationResources.register(bus);
+      BLOCKS.register(bus);
+      ITEMS.register(bus);
+      ENTITIES.register(bus);
+      MENUS.register(bus);
+      ModLoadingContext.get().registerConfig(Type.SERVER, Cultivation.CONFIG);
+      Cultivation.registerNetwork();
+      CombatSkills.network();
+      XuanYueContent.network();
+      TABS.register(bus);
+   }
+
+   static {
+      for (HerbKind kind : HerbKind.values()) {
+         RegistryObject<Block> block = BLOCKS.register(kind.id, () -> new QiHerb(kind));
+         HERBS.put(kind, block);
+         HERB_ITEMS.put(kind, ITEMS.register(kind.id, () -> new QiHerbItem(kind, block.get())));
+         ELIXIRS.put(kind, ITEMS.register(kind.elixirId, () -> new InitiationItem(true)));
+      }
+
+      HERB = HERBS.get(HerbKind.QI);
+      HERB_ITEM = HERB_ITEMS.get(HerbKind.QI);
+      LIQUID = ELIXIRS.get(HerbKind.QI);
+      FURNACE = BLOCKS.register("herbal_furnace", HerbalFurnace::new);
+      FURNACE_ITEM = ITEMS.register("herbal_furnace", () -> new BlockItem(FURNACE.get(), new Properties()));
+      FURNACE_ENTITY = ENTITIES.register("herbal_furnace", () -> Builder.of(FurnaceEntity::new, FURNACE.get()).build(null));
+      FURNACE_MENU = MENUS.register("herbal_furnace", () -> IForgeMenuType.create(FurnaceMenu::new));
+   }
 }
-
-

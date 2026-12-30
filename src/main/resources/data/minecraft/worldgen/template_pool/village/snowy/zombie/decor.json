@@ -1,0 +1,698 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/snowy/snowy_lamp_post_01",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "predicate_type": "minecraft:tag_match",
+                    "tag": "minecraft:doors"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:torch",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wall_torch",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:lantern",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:spruce_planks",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.2
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:spruce_slab",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.4
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:stripped_spruce_log",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.05
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:stripped_spruce_wood",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.05
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:glass_pane",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.5
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block_state": {
+                      "Name": "minecraft:glass_pane",
+                      "Properties": {
+                        "east": "false",
+                        "north": "true",
+                        "south": "true",
+                        "waterlogged": "false",
+                        "west": "false"
+                      }
+                    },
+                    "predicate_type": "minecraft:blockstate_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:brown_stained_glass_pane",
+                    "Properties": {
+                      "east": "false",
+                      "north": "true",
+                      "south": "true",
+                      "waterlogged": "false",
+                      "west": "false"
+                    }
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block_state": {
+                      "Name": "minecraft:glass_pane",
+                      "Properties": {
+                        "east": "true",
+                        "north": "false",
+                        "south": "false",
+                        "waterlogged": "false",
+                        "west": "true"
+                      }
+                    },
+                    "predicate_type": "minecraft:blockstate_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:brown_stained_glass_pane",
+                    "Properties": {
+                      "east": "true",
+                      "north": "false",
+                      "south": "false",
+                      "waterlogged": "false",
+                      "west": "true"
+                    }
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:carrots",
+                    "Properties": {
+                      "age": "0"
+                    }
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.8
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:potatoes",
+                    "Properties": {
+                      "age": "0"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "processor_type": "xiuxian:sect_village"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/snowy/snowy_lamp_post_02",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "predicate_type": "minecraft:tag_match",
+                    "tag": "minecraft:doors"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:torch",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wall_torch",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:lantern",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:spruce_planks",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.2
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:spruce_slab",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.4
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:stripped_spruce_log",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.05
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:stripped_spruce_wood",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.05
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:glass_pane",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.5
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block_state": {
+                      "Name": "minecraft:glass_pane",
+                      "Properties": {
+                        "east": "false",
+                        "north": "true",
+                        "south": "true",
+                        "waterlogged": "false",
+                        "west": "false"
+                      }
+                    },
+                    "predicate_type": "minecraft:blockstate_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:brown_stained_glass_pane",
+                    "Properties": {
+                      "east": "false",
+                      "north": "true",
+                      "south": "true",
+                      "waterlogged": "false",
+                      "west": "false"
+                    }
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block_state": {
+                      "Name": "minecraft:glass_pane",
+                      "Properties": {
+                        "east": "true",
+                        "north": "false",
+                        "south": "false",
+                        "waterlogged": "false",
+                        "west": "true"
+                      }
+                    },
+                    "predicate_type": "minecraft:blockstate_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:brown_stained_glass_pane",
+                    "Properties": {
+                      "east": "true",
+                      "north": "false",
+                      "south": "false",
+                      "waterlogged": "false",
+                      "west": "true"
+                    }
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:carrots",
+                    "Properties": {
+                      "age": "0"
+                    }
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.8
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:potatoes",
+                    "Properties": {
+                      "age": "0"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "processor_type": "xiuxian:sect_village"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "minecraft:village/snowy/snowy_lamp_post_03",
+        "processors": {
+          "processors": [
+            {
+              "processor_type": "minecraft:rule",
+              "rules": [
+                {
+                  "input_predicate": {
+                    "predicate_type": "minecraft:tag_match",
+                    "tag": "minecraft:doors"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:torch",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wall_torch",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:lantern",
+                    "predicate_type": "minecraft:block_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:air"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:spruce_planks",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.2
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:spruce_slab",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.4
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:stripped_spruce_log",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.05
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:stripped_spruce_wood",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.05
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:glass_pane",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.5
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:cobweb"
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block_state": {
+                      "Name": "minecraft:glass_pane",
+                      "Properties": {
+                        "east": "false",
+                        "north": "true",
+                        "south": "true",
+                        "waterlogged": "false",
+                        "west": "false"
+                      }
+                    },
+                    "predicate_type": "minecraft:blockstate_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:brown_stained_glass_pane",
+                    "Properties": {
+                      "east": "false",
+                      "north": "true",
+                      "south": "true",
+                      "waterlogged": "false",
+                      "west": "false"
+                    }
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block_state": {
+                      "Name": "minecraft:glass_pane",
+                      "Properties": {
+                        "east": "true",
+                        "north": "false",
+                        "south": "false",
+                        "waterlogged": "false",
+                        "west": "true"
+                      }
+                    },
+                    "predicate_type": "minecraft:blockstate_match"
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:brown_stained_glass_pane",
+                    "Properties": {
+                      "east": "true",
+                      "north": "false",
+                      "south": "false",
+                      "waterlogged": "false",
+                      "west": "true"
+                    }
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.1
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:carrots",
+                    "Properties": {
+                      "age": "0"
+                    }
+                  }
+                },
+                {
+                  "input_predicate": {
+                    "block": "minecraft:wheat",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.8
+                  },
+                  "location_predicate": {
+                    "predicate_type": "minecraft:always_true"
+                  },
+                  "output_state": {
+                    "Name": "minecraft:potatoes",
+                    "Properties": {
+                      "age": "0"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "processor_type": "xiuxian:sect_village"
+            }
+          ]
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "feature": "minecraft:spruce",
+        "projection": "rigid"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "feature": "minecraft:pile_snow",
+        "projection": "rigid"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "feature": "minecraft:pile_ice",
+        "projection": "rigid"
+      },
+      "weight": 4
+    },
+    {
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      },
+      "weight": 7
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

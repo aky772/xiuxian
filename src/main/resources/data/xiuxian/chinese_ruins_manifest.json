@@ -1,0 +1,1410 @@
+{
+  "underwater_ruin/big_brick_1": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          5,
+          0,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          6,
+          1,
+          4
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          8,
+          1,
+          11
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": true,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_brick_2": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          9,
+          1,
+          10
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          10,
+          1,
+          8
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": true,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_brick_3": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          2,
+          1,
+          7
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          6,
+          1,
+          9
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          12,
+          2,
+          2
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": true,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_brick_8": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          3,
+          1,
+          8
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          5,
+          0,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          10,
+          1,
+          9
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": true,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_cracked_1": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          5,
+          0,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          12,
+          1,
+          11
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": false,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_cracked_2": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          9,
+          1,
+          7
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          9,
+          1,
+          10
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          12,
+          1,
+          9
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": false,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_cracked_3": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          9,
+          2,
+          2
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          9,
+          2,
+          7
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          12,
+          2,
+          2
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          13,
+          2,
+          6
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": false,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_cracked_8": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          2,
+          1,
+          4
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          5,
+          0,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": false,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_mossy_1": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          5,
+          0,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          6,
+          1,
+          8
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": false,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_mossy_2": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          4,
+          1,
+          5
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          9,
+          1,
+          6
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          9,
+          1,
+          10
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": false,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_mossy_3": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          5,
+          1,
+          9
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          12,
+          2,
+          2
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": false,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_mossy_8": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          5,
+          0,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          7,
+          1,
+          8
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          11,
+          1,
+          10
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": false,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_warm_4": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          3,
+          1,
+          5
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          4,
+          2,
+          6
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          11,
+          0,
+          8
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": true,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_warm_5": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          5,
+          1,
+          5
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          7,
+          0,
+          7
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          7,
+          1,
+          9
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          10,
+          1,
+          12
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          11,
+          1,
+          4
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        14
+      ],
+      "primary": true,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_warm_6": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          5,
+          1,
+          4
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          9,
+          1,
+          9
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          10,
+          0,
+          9
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": true,
+      "style": 2
+    }
+  },
+  "underwater_ruin/big_warm_7": {
+    "size": [
+      16,
+      16,
+      16
+    ],
+    "markers": [
+      {
+        "pos": [
+          4,
+          1,
+          5
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          10,
+          1,
+          8
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          11,
+          0,
+          7
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 4096,
+    "altar": {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "primary": true,
+      "style": 2
+    }
+  },
+  "underwater_ruin/brick_1": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          3,
+          1,
+          5
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/brick_2": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          2,
+          0,
+          1
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          2,
+          1,
+          5
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          3,
+          1,
+          2
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/brick_3": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          0,
+          5
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/brick_4": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          1,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          2,
+          1,
+          5
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          4,
+          1,
+          5
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/brick_5": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          4,
+          0,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/brick_6": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          6,
+          4
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          2,
+          0,
+          2
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          2,
+          1,
+          3
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          3,
+          6,
+          1
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          3,
+          6,
+          4
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/brick_7": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          0,
+          3
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/brick_8": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          2,
+          1,
+          4
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          3,
+          1,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/cracked_1": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          3,
+          1,
+          5
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/cracked_2": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          2,
+          0,
+          1
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/cracked_3": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          0,
+          5
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/cracked_4": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          1,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/cracked_5": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          4,
+          0,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/cracked_6": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          2,
+          0,
+          2
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/cracked_7": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          0,
+          3
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          2,
+          1,
+          3
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/cracked_8": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          3,
+          1,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/mossy_1": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          1,
+          2
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/mossy_2": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          2,
+          0,
+          1
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/mossy_3": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          0,
+          5
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/mossy_4": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          1,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/mossy_5": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          3,
+          1,
+          3
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          4,
+          0,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/mossy_6": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          2,
+          0,
+          2
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          2,
+          6,
+          2
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/mossy_7": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          0,
+          3
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          2,
+          1,
+          2
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/mossy_8": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          3,
+          1,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          4,
+          1,
+          4
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/warm_1": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          3,
+          1,
+          1
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/warm_2": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          2,
+          2,
+          2
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          3,
+          1,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          3,
+          2,
+          2
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/warm_3": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          3,
+          0,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          3,
+          1,
+          2
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/warm_4": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          0,
+          2
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      },
+      {
+        "pos": [
+          2,
+          1,
+          2
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/warm_5": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          2,
+          1,
+          2
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          3,
+          0,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/warm_6": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          4,
+          1,
+          4
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/warm_7": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          3,
+          0,
+          3
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  },
+  "underwater_ruin/warm_8": {
+    "size": [
+      6,
+      7,
+      7
+    ],
+    "markers": [
+      {
+        "pos": [
+          1,
+          2,
+          3
+        ],
+        "hash": "5cbd562f089c260deb2d062306d5a86d289e08ee347ec5533d88a79ec1ced997"
+      },
+      {
+        "pos": [
+          3,
+          0,
+          3
+        ],
+        "hash": "416b48cb5d620b163b2b05f8be21870f95b571d9b7f3a5a4a069ff9b0af06c51"
+      }
+    ],
+    "blocks": 294
+  }
+}

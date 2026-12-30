@@ -1,0 +1,7 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def isolated = project.file("build/game-tests/formations-${System.currentTimeMillis()}")
+    isolated.mkdirs()
+    project.minecraft.runs.gameTestServer.property('forge.enabledGameTestNamespaces','xiuxian_core,xiuxian_fx,xiuxian_test_pill,xiuxian_skill_keys')
+    project.minecraft.runs.gameTestServer.workingDirectory(isolated)
+}

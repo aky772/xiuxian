@@ -1,0 +1,102 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "name": "xiuxian_boss_stones",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiuxian:spirit_stone_tier_2",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "xiuxian_foundation_chapters",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiuxian:metal_origin_foundation",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiuxian:thick_earth_foundation",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiuxian:earth_metal_foundation",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiuxian:metal_wood_foundation",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "xiuxian:stone_sword_foundation",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "name": "xiuxian_boss_theme_supply",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiuxian:earth_vein_marrow",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "xiuxian_boss_bonus_supply",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.5
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiuxian:healing_pill",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

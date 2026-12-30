@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R",
+    "TT"
+  ],
+  "key": {
+    "R": {
+      "item": "xiuxian:grey_roof_ridge"
+    },
+    "T": {
+      "item": "xiuxian:grey_roof_tiles"
+    }
+  },
+  "result": {
+    "item": "xiuxian:upturned_eaves",
+    "count": 2
+  }
+}

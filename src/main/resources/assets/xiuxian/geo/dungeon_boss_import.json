@@ -1,0 +1,30 @@
+{
+  "xuanyue": {
+    "archive_folder": "stone",
+    "cubes": 115,
+    "model_sha256": "060d714f8afe8997197e8d0f76a6f28a8b9316ff22f496980f9414c31d3bbf46",
+    "texture_sha256": "cff40aa94bc52ad7dde19298ba3e64ed889a6ac20fad5789184b897e144e3868",
+    "animations": "procedural; source has no clips"
+  },
+  "canglan": {
+    "archive_folder": "water",
+    "cubes": 124,
+    "model_sha256": "cc30d6242bdcabe4cb7a2ea2b44724cf7a9e5b256915a7932a5fe6d89a867c29",
+    "texture_sha256": "4d2deddf53bbc7bd033885296ce0458e4af42e8e79033d4f7306febf94d4f166",
+    "animations": "procedural; source has no clips"
+  },
+  "chixiao": {
+    "archive_folder": "flame",
+    "cubes": 108,
+    "model_sha256": "9cfd3e22d4a5e18346f38351692e5acb2acae4223104499bc5178f8e23c9d9c4",
+    "texture_sha256": "f16aace79c588f61f5aaaaec1aca4ec042ca92e1cdb549ed04406036d3e056db",
+    "animations": "procedural; source has no clips"
+  },
+  "wanjian": {
+    "archive_folder": "frost",
+    "cubes": 104,
+    "model_sha256": "49e3ef07eb8f997b10dd667268435e485058e4d4555ce5fb1f2a0a30862b9c80",
+    "texture_sha256": "1028d464d7f4ab180d02e89e1635d907f9e03d00602239b6c2249be74ff634d9",
+    "animations": "procedural; source has no clips"
+  }
+}

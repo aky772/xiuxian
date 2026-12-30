@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "branch=0": {
+      "model": "xiuxian:block/canglan_exit"
+    },
+    "branch=1": {
+      "model": "xiuxian:block/canglan_exit"
+    },
+    "branch=2": {
+      "model": "xiuxian:block/canglan_exit"
+    }
+  }
+}
