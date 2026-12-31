@@ -80,6 +80,8 @@ final class TrainingBar {
                 var p=c.get().getSender();
                 if(p!=null&&p.isAlive()&&!p.isSpectator()){
                     switch(m.action){
+                        case 7 -> StarMenu.open(p);
+                        case 8 -> RealmPills.cross(p);
                         case 4 -> GateMenu.open(p);
                         case 5,6 -> {
                             if(m.id.equals("manual:dark_water:0")||m.id.equals("manual:dark_water:1"))

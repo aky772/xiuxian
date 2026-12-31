@@ -52,7 +52,7 @@ public final class FoundationExpedition {
    }
 
    private static long day(ServerLevel level) {
-      return level.getServer().overworld().getDayTime() / 24000L;
+      return java.time.LocalDate.now().toEpochDay();
    }
 
    private static void ensureDay(ServerPlayer player, ServerLevel level) {
@@ -103,11 +103,12 @@ public final class FoundationExpedition {
 
          for (UUID id : List.copyOf(room.members)) {
             ServerPlayer player = realm.getServer().getPlayerList().getPlayer(id);
-            if (player != null && player.isAlive()) {
-               boolean first = dailyFirst(player, realm, room.kind);
-               int points = base + (first ? base / 2 : 0);
-               int stones = 8 + player.getRandom().nextInt(9);
-               int stones2 = first ? 3 : 1;
+            if (player != null && player.isAlive() && !player.isSpectator() && player.serverLevel()==realm) {
+               dailyFirst(player, realm, room.kind);
+               int pct=RealmRewards.clear(player,room.kind.id,base*50);
+               int points = Math.round((base + base/2)*pct/100f);
+               int stones = Math.round((8 + player.getRandom().nextInt(9))*pct/100f);
+               int stones2 = Math.round(3*pct/100f);
                int oldRank = rank(player);
                CompoundTag tag = CultivationFoundation.data(player);
                tag.putInt("ExpeditionPoints", points(player) + points);

@@ -12,14 +12,14 @@ final class GoldenCore {
     record State(int layer, int rest) {}
     record Attempt(boolean pill) {}
     static final int COST = 200;
-    static int chance(boolean pill) { return pill ? 75 : 60; }
+    static int chance(boolean pill) { return pill ? 80 : 0; }
     static boolean active(Player p) {
         return FoundationBreakthrough.founded(p) && CultivationFoundation.data(p).getInt("CoreLayer") > 0;
     }
     static int cumulativeLayer(Player p) {
         return Cultivation.progress(p).level()+RealmProgression.layer(p)+(active(p)?progress(p).level():0);
     }
-    static int base() { return RealmProgression.base(FoundationBreakthrough.CORE_HOURS.get()); }
+    static int base() { return RealmProgression.base(FoundationBreakthrough.CORE_HOURS.get()*3.0); }
     static CultivationProgress progress(Player p) {
         var t=CultivationFoundation.data(p);
         int level=Math.max(1,Math.min(9,t.getInt("CoreLayer")));
@@ -52,11 +52,11 @@ final class GoldenCore {
         return (int)((Math.max(0,Math.min(1200,ticks))+19)/20);
     }
     static ItemStack pill(Player p) {
-        for(var stack:p.getInventory().items) if(stack.is(CultivationResources.PILL.get())) return stack;
-        return p.getOffhandItem().is(CultivationResources.PILL.get())?p.getOffhandItem():ItemStack.EMPTY;
+        for(var stack:p.getInventory().items) if(stack.is(RealmPills.UNITY.item.get())) return stack;
+        return p.getOffhandItem().is(RealmPills.UNITY.item.get())?p.getOffhandItem():ItemStack.EMPTY;
     }
     static boolean attempt(ServerPlayer p,boolean assisted,int roll) {
-        if(!p.isAlive() || p.isSpectator() || !FoundationBreakthrough.founded(p) || active(p)
+        if(!assisted || !p.isAlive() || p.isSpectator() || !FoundationBreakthrough.founded(p) || active(p)
                 || FoundationBreakthrough.weakness(p)>0 || rest(p)>0 || roll<0 || roll>=100
                 || CultivationFoundation.coverage(p)<9) return false;
         var before=RealmProgression.progress(p);

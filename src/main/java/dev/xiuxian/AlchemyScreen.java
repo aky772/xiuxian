@@ -49,6 +49,8 @@ public class AlchemyScreen extends AbstractContainerScreen<AlchemyMenu> {
          g.drawString(this.font, Component.translatable("foundation.xiuxian.recipe_hint"), 8, 113, -11257047, false);
       }
 
+      var special=RealmPills.recipe(this.menu.container);
+      if(special!=null)g.drawString(font,special.title+" ×1 · 主药"+special.main+" "+special.a.block.get().getName().getString()+"/"+special.b.block.get().getName().getString()+"各"+special.count,6,114,0x274435,false);
       Alchemy.Formula f = Alchemy.formulas()
          .stream()
          .filter(v -> this.menu.container.getItem(0).is(Alchemy.item(v.id() + "_formula")))

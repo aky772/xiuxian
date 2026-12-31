@@ -63,6 +63,7 @@ public final class FoundationCombat {
                   tag.putLong(cooldown, now + (long)def.cooldown());
                   tag.putLong(global, now + (long)(manual.sword() ? 8 : 10));
                   CultivationFoundation.save(p, tag);
+                  boolean effective=false;
                   switch (def.kind()) {
                      case SWORD:
                         launch(p, target, def);
@@ -73,13 +74,14 @@ public final class FoundationCombat {
                         sword.returning = true;
                         sword.returnDamage = true;
                         sword.power = sword.power * (double)def.value();
+                        sword.rewarded=false;
                         sword.foundationSkill = def.id();
                         break;
                      case SWORD_AREA:
-                        swordArea(p, def);
+                        effective=swordArea(p, def);
                         break;
                      case MAGIC:
-                        magicHit(p, target, def);
+                        effective=magicHit(p, target, def);
                         break;
                      case AREA:
                      case ROOT:
@@ -88,21 +90,23 @@ public final class FoundationCombat {
                         Vec3 center = target.position();
 
                         for (LivingEntity enemy : enemies(p, center, (double)def.radius(), def.kind() == FoundationSkills.Kind.CHAIN ? 5 : 6)) {
-                           magicHit(p, enemy, def, center);
+                           effective |= magicHit(p, enemy, def, center);
                         }
                         break;
                      case PUSH:
                         for (LivingEntity enemy : enemies(p, p.position(), (double)def.radius(), 6)) {
-                           magicHit(p, enemy, def);
+                           effective |= magicHit(p, enemy, def);
                         }
                         break;
                      case LINE:
-                        line(p, def);
+                        effective=line(p, def);
                         break;
                      case GUARD:
+                        effective=true;
                         guard(p, def);
                         break;
                      case DASH:
+                        effective=true;
                         Vec3 v = new Vec3(p.getLookAngle().x, 0.0, p.getLookAngle().z);
                         if (v.lengthSqr() < 0.001) {
                            v = new Vec3(0.0, 0.0, 1.0);
@@ -115,6 +119,7 @@ public final class FoundationCombat {
                         break;
                      case HEAL:
                      case CLEANSE:
+                        effective=true;
                         for (ServerPlayer ally : allies(p, (double)def.radius())) {
                            if (def.kind() == FoundationSkills.Kind.CLEANSE) {
                               ally.removeEffect(MobEffects.POISON);
@@ -129,6 +134,7 @@ public final class FoundationCombat {
                         }
                         break;
                      case RECOVER:
+                        effective=true;
                         CultivationFoundation.restoreMana(p, (double)(def.value() + (float)(RealmProgression.layer(p) * 2)));
                         if (def.potency() > 0) {
                            p.heal(6.0F);
@@ -137,10 +143,12 @@ public final class FoundationCombat {
                         }
                         break;
                      case SURGE:
+                        effective=true;
                         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, def.duration(), 0));
                         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, def.duration(), 0));
                   }
 
+                  QiTraining.gain(p,def.id(),def.mana(),effective?4:1);
                   SpellEffects.shield(p.serverLevel(), p.position().add(0.0, 0.4, 0.0), element(def));
                   p.displayClientMessage(Component.translatable("spell.xiuxian.cast", def.name()), true);
                   Cultivation.sync(p);
@@ -261,6 +269,7 @@ public final class FoundationCombat {
 
          SwordCombat.strike(p, target, sword.art, power);
          if (target.getHealth() + target.getAbsorptionAmount() < before) {
+            rewardSword(p,sword,def);
             debuff(p, target, def, target.position());
          }
       }
@@ -269,18 +278,28 @@ public final class FoundationCombat {
    static void arrived(ServerPlayer p, FlyingSword sword) {
       FoundationSkills.Definition def = definition(sword);
       if (def != null && def.kind() == FoundationSkills.Kind.RETURN) {
-         swordArea(p, def);
+         if(swordArea(p, def)) rewardSword(p,sword,def);
       }
    }
 
-   private static void swordArea(ServerPlayer p, FoundationSkills.Definition def) {
+   private static void rewardSword(ServerPlayer p,FlyingSword sword,FoundationSkills.Definition def) {
+      if(!sword.rewarded){
+         sword.rewarded=true;
+         QiTraining.gain(p,def.id(),def.mana(),3);
+      }
+   }
+
+   private static boolean swordArea(ServerPlayer p, FoundationSkills.Definition def) {
+      boolean hit=false;
       for (LivingEntity target : enemies(p, p.position(), (double)def.radius(), 6)) {
          float before = target.getHealth() + target.getAbsorptionAmount();
          SwordCombat.strike(p, target, "sweep", (double)def.value());
          if (target.getHealth() + target.getAbsorptionAmount() < before) {
+            hit=true;
             debuff(p, target, def, p.position());
          }
       }
+      return hit;
    }
 
    static boolean magicHit(ServerPlayer p, LivingEntity target, FoundationSkills.Definition def) {
@@ -340,7 +359,8 @@ public final class FoundationCombat {
       }
    }
 
-   private static void line(ServerPlayer p, FoundationSkills.Definition def) {
+   private static boolean line(ServerPlayer p, FoundationSkills.Definition def) {
+      boolean hit=false;
       Vec3 start = p.getEyePosition();
       Vec3 end = start.add(p.getLookAngle().scale(24.0));
       end = p.level().clip(new ClipContext(start, end, Block.COLLIDER, Fluid.NONE, p)).getLocation();
@@ -357,12 +377,13 @@ public final class FoundationCombat {
             Vec3 offset = target.getBoundingBox().getCenter().subtract(start);
             double along = offset.dot(direction);
             if (along >= 0.0 && along <= distance && offset.subtract(direction.scale(along)).length() <= (double)def.radius() && count++ < 6) {
-               magicHit(p, target, def);
+               hit |= magicHit(p, target, def);
             }
          }
 
          SpellEffects.hit(p.serverLevel(), start, end, element(def));
       }
+      return hit;
    }
 
    private static void guard(ServerPlayer p, FoundationSkills.Definition d) {

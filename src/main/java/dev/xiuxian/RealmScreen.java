@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 
 final class RealmScreen extends JadeScreen {
     private final Screen parent;
-    private Button normal, assisted;
+    private Button normal;
     private int lock;
     RealmScreen(Screen parent) { super(text("path")); this.parent = parent; }
     private static Component text(String key, Object... args) {
@@ -18,17 +18,19 @@ final class RealmScreen extends JadeScreen {
     @Override protected void init() {
         super.init();
         int x = width/2, y = height/2;
-        normal = action(text("try"),x-140,y+57,137,20,()->send(false));
-        assisted = action(text("aid"),x+3,y+57,137,20,()->send(true));
+        normal = action(text("try"),x-68,y+57,137,20,()->send());
         action(Component.translatable("gui.back"),x-54,y+83,108,20,this::onClose);
-        normal.active = assisted.active = false;
+        normal.active = false;
     }
-    private void send(boolean pill) {
+    private void send() {
         if (lock > 0) return;
         lock = 20;
         if(RealmView.realm()==0 && (ClientState.level==3||ClientState.level==6)) CombatSkillKeys.send(4,0,"");
         else if (RealmView.realm()==0) Cultivation.CHANNEL.sendToServer(new FoundationBreakthrough.Attempt());
-        else if (RealmView.realm()==1) Cultivation.CHANNEL.sendToServer(new GoldenCore.Attempt(pill));
+        else if (RealmView.realm()==1) {
+            if(RealmView.layer()==9)Cultivation.CHANNEL.sendToServer(new GoldenCore.Attempt(true));
+            else CombatSkillKeys.send(8,0,"");
+        }
     }
     @Override public void tick() { super.tick(); if (lock > 0) lock--; }
 
@@ -44,7 +46,7 @@ final class RealmScreen extends JadeScreen {
         boolean capped = realm == 2;
         boolean full = RealmView.layer() == 9 && ClientState.required > 0 && ClientState.points >= ClientState.required;
         boolean energy = state != null && state.mana() >= GoldenCore.COST;
-        boolean hasPill = !GoldenCore.pill(minecraft.player).isEmpty();
+
         int gold=JadeUi.GOLD, jade=JadeUi.JADE, dim=JadeUi.MUTED;
         ui.frame(x-151,y-112,302,224);
         line(g,title,-102,gold);
@@ -66,9 +68,7 @@ final class RealmScreen extends JadeScreen {
         var foundation=FoundationBreakthrough.client;
         boolean free=lock==0 && !minecraft.player.isSpectator() && foundation.weakness()==0;
         normal.visible=!capped;
-        assisted.visible=realm==1;
-        normal.setX(realm==0?x-68:x-140);
-        normal.active=assisted.active=false;
+        normal.active=false;
         Component hint;
         if(realm==0) {
             line(g,Component.translatable("foundation.xiuxian.chance",(int)Math.round(foundation.chance()*100)),-5,gold);
@@ -84,15 +84,20 @@ final class RealmScreen extends JadeScreen {
                 hint=Component.literal(ClientState.level==3?"聚气丹 ×1":"聚气丹 ×1 · 每种灵根对应草药 ×"+GateMenu.amount(state==null?0:state.roots().replace("、","").length()));
             }
         } else if (!capped) {
-            line(g,text("target",RealmView.name(2),GoldenCore.COST,GoldenCore.chance(false),GoldenCore.chance(true)),-5,gold);
-            line(g,text("risk"),11,dim);
-            hint=ClientState.rest>0?text("rest",ClientState.rest):!complete?text("book"):!full?text("train"):
-                !energy?text("mana"):text(hasPill?"ready":"no_pill");
-            normal.active=free && full && complete && energy && ClientState.rest==0;
-            assisted.active=normal.active && hasPill;
+            int layer=RealmView.layer();
+            boolean mid=layer<=6;
+            var f=layer<=3?RealmPills.YIN:mid?RealmPills.YANG:RealmPills.UNITY;
+            boolean gate=mid && (layer==3||layer==6) && fraction>=1;
+            boolean have=!RealmPills.find(minecraft.player,f).isEmpty();
+            line(g,Component.literal("筑基"+(layer<=3?"三":mid?"六":"九")+"层圆满 · "+f.title+" ×1 · "+(mid?"100%":"80%")),-5,gold);
+            line(g,Component.literal(mid?"突破时自动消耗背包中的丹药":"消耗 200 灵力 · 失败损失本层 10% 修为，调息 60 秒"),11,dim);
+            hint=ClientState.rest>0?text("rest",ClientState.rest):!complete?text("book"):!(gate||full)?text("train"):
+                !mid&&!energy?text("mana"):Component.literal(have?"丹药已备":"缺少"+f.title);
+            normal.setMessage(Component.literal("服用"+f.title+"突破"));
+            normal.active=free && complete && have && (gate || full && energy && ClientState.rest==0);
         } else {
             line(g,text("future"),2,gold);
-            hint=full?text("cap"):!complete?text("book"):text("core_train");
+            hint=full?text("cap"):!complete?text("book"):Component.literal("结丹停止自动吐纳 · 通过招式、丹药、任务和历练修行");
         }
         line(g,hint,33,jade);
     }

@@ -131,6 +131,7 @@ public class ClientSetup {
          MenuScreens.register(Alchemy.MENU.get(), AlchemyScreen::new);
          MenuScreens.register(ForgingContent.MENU.get(), ForgingScreen::new);
          MenuScreens.register(SpiritualFarming.MENU.get(), SpiritKitchenScreen::new);
+         MenuScreens.register(Xiuxian.STAR_MENU.get(),StarScreen::new);
          MenuScreens.register(Xiuxian.GATE_MENU.get(),GateScreen::new);
          MenuScreens.register(Talismans.MENU.get(), TalismanScreen::new);
          MenuScreens.register(Formations.MENU.get(), FormationScreen::new);
@@ -214,9 +215,10 @@ public class ClientSetup {
         @Override protected void init() {
             super.init();
             int x=width/2, y=height/2;
-            action(Component.translatable("screen.xiuxian.manuals"),x-137,y+80,87,21,()->leave(new ManualScreen()));
-            action(Component.translatable("screen.xiuxian.skill_bar"),x-44,y+80,88,21,()->leave(new SkillBarScreen()));
-            action(Component.translatable("realm.xiuxian.path"),x+50,y+80,87,21,()->leave(new RealmScreen(this)));
+            action(Component.translatable("screen.xiuxian.manuals"),x-137,y+80,65,21,()->leave(new ManualScreen()));
+            action(Component.literal("内功"),x-67,y+80,65,21,()->CombatSkillKeys.send(7,0,""));
+            action(Component.translatable("screen.xiuxian.skill_bar"),x+3,y+80,65,21,()->leave(new SkillBarScreen()));
+            action(Component.translatable("realm.xiuxian.path"),x+73,y+80,65,21,()->leave(new RealmScreen(this)));
             Cultivation.CHANNEL.sendToServer(new CultivationFoundation.Refresh());
         }
         private static String decimal(double n) { return String.format(java.util.Locale.ROOT,"%.1f",n); }
@@ -258,7 +260,7 @@ public class ClientSetup {
             if(manual!=null && practice!=null)
                 ui.label(Component.translatable(practice.required()==0?"spell.xiuxian.rank_full":"spell.xiuxian.rank",
                     practice.rank(),(int)practice.points(),practice.required()),left,y+7,w,JadeUi.GOLD,false);
-            if(ClientState.level>0 && !full) stat(ClientState.rate>0?"breathing":"breathing_paused",left,y+20,w,JadeUi.MUTED,
+            if(ClientState.level>0 && !full) stat(RealmView.realm()==2?"core_active":ClientState.rate>0?"breathing":"breathing_paused",left,y+20,w,JadeUi.MUTED,
                 String.format(java.util.Locale.ROOT,"%.2f",ClientState.rate));
             stat("formation",left,y+33,w,JadeUi.WATER,String.format(java.util.Locale.ROOT,"%.3f",ClientState.formation));
             var food=player.getEffect(CultivationResources.NOURISHMENT.get());

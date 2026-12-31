@@ -315,6 +315,7 @@ public final class SwordTrials {
          Cultivation.sync(p);
          p.sendSystemMessage(Component.translatable("trial.xiuxian.passed", s.passed, FoundationBreakthrough.PRACTICE.get()));
          if (s.passed >= FoundationBreakthrough.LAYERS.get()) {
+            RealmRewards.clear(p,"sword_trial",1200);
             finish(p, false);
          } else {
             open(p, SectData.get(p.getServer()).find(s.sect));

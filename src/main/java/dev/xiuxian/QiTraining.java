@@ -68,7 +68,7 @@ final class QiTraining {
         CultivationFoundation.save(p,data);
         if (factor(before/4)!=factor(after/4))
             p.sendSystemMessage(Component.literal("技能熟练度 "+after/4+"%  伤害 ×"+factor(after/4)));
-        if (active(p) && amount>=1) Cultivation.addProgress(p,(int)amount);
+        if (amount>=1) Cultivation.addProgress(p,(int)amount);
     }
 
     static void discover(ServerPlayer p) {
@@ -86,7 +86,7 @@ final class QiTraining {
     }
 
     static void quest(ServerPlayer player) {
-        if (active(player) && Cultivation.addProgress(player,300))
+        if (Cultivation.addProgress(player,GoldenCore.active(player)?1200:FoundationBreakthrough.founded(player)?600:300))
             player.sendSystemMessage(Component.literal("宗门历练 · 获得修为奖励"));
     }
 }

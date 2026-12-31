@@ -1,4 +1,10 @@
 {
+  "item.xiuxian.sword_heart": "剑心诀",
+  "item.xiuxian.spirit_ocean": "沧海诀",
+  "item.xiuxian.yin_pill": "阴丹",
+  "item.xiuxian.yang_pill": "阳丹",
+  "item.xiuxian.unity_pill": "混元丹",
+  "screen.xiuxian.core_active": "结丹 · 主动修炼",
   "block.xiuxian.soul_lotus": "寒魄莲",
   "tooltip.xiuxian.soul_lotus": "三阶灵草 · 水行",
   "block.xiuxian.sky_blossom": "建木心花",

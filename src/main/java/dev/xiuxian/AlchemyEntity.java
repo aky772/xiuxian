@@ -65,6 +65,8 @@ public class AlchemyEntity extends BlockEntity implements Container, MenuProvide
    }
 
    public boolean start(Player p) {
+      var special = RealmPills.recipe(this);
+      if(special!=null)return special.brew(this,p);
       if (this.startFoundation(p)) {
          return true;
       } else {

@@ -39,7 +39,7 @@ public final class CreativeTabGameTests {
          h.assertTrue(groups.values().stream().filter(tab -> tab.contains(stack)).count()==1,"duplicate " + entry.getId());
       }
       h.assertTrue(Xiuxian.HERB_TAB.get().getDisplayItems().size()==15,"15 herbs");
-      h.assertTrue(Xiuxian.INNER_TAB.get().getDisplayItems().size()==3,"3 inner manuals");
+      h.assertTrue(Xiuxian.INNER_TAB.get().getDisplayItems().size()==5,"5 inner manuals");
       for (var manual : ManualDefinition.ALL)
          h.assertTrue((manual.sword()?Xiuxian.BOOK_TAB:Xiuxian.SPELL_TAB).get().contains(
             new ItemStack(FoundationItems.MANUALS.get(manual.id()).get())),manual.id());

@@ -37,7 +37,7 @@ public class AlchemyMenu extends AbstractContainerMenu {
                   case 3 -> s.is(CultivationResources.STONE_2.get()) || s.is(CultivationResources.STONE.get());
                   case 4 -> s.is(Items.COAL) || s.is(Items.CHARCOAL);
                   default -> false;
-                  case 6, 7 -> s.getItem() instanceof QiHerbItem;
+                  case 6, 7 -> s.getItem() instanceof QiHerbItem || RealmPills.secondary(s);
                };
             }
          });

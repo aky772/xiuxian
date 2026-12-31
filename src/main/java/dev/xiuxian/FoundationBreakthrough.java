@@ -198,10 +198,10 @@ public final class FoundationBreakthrough {
       QI_HOURS = b.comment("Target active hours, all multipliers 1, Qi I through full IX; existing base/difficulty config remains a proportional override.")
          .defineInRange("qiTrainingHours", 2.0, 0.1, 1000.0);
       FOUNDATION_HOURS = b.comment(
-            "Base breathing hours, all multipliers 1, Foundation I through full IX."
+            "Target active hours at 2.5 points/second including resources and skills."
          )
-         .defineInRange("foundationBaseHoursToCompletion", 35.0, 0.1, 1000.0);
-      CORE_HOURS = b.defineInRange("coreBaseHoursToCompletion", 60.0, 0.1, 1000.0);
+         .defineInRange("foundationActiveHours", 7.0, 0.1, 1000.0);
+      CORE_HOURS = b.defineInRange("coreActiveHours", 12.0, 0.1, 1000.0);
       HEALTH_PER_LAYER = b.defineInRange("foundationHealthPerLayer", 4.0, 0.0, 100.0);
       ATTACK_PER_LAYER = b.defineInRange("foundationAttackPerLayer", 1.5, 0.0, 100.0);
       MANA_PER_LAYER = b.defineInRange("foundationManaPerLayer", 30.0, 0.0, 1000.0);

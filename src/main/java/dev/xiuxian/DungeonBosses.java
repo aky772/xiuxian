@@ -101,6 +101,8 @@ public final class DungeonBosses {
             for (UUID id : room.members) {
                ServerPlayer p = l.getServer().getPlayerList().getPlayer(id);
                if (p != null) {
+                  if(!room.expedition && p.serverLevel()==l && p.isAlive() && !p.isSpectator())
+                     RealmRewards.clear(p,room.kind.id,1200);
                   p.sendSystemMessage(Component.translatable("dungeon_boss.xiuxian.defeated", boss.getName()));
                }
             }

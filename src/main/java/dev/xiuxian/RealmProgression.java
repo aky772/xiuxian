@@ -23,7 +23,7 @@ public final class RealmProgression {
    }
 
    public static int foundationBase() {
-      return base(FoundationBreakthrough.FOUNDATION_HOURS.get());
+      return base(FoundationBreakthrough.FOUNDATION_HOURS.get()*2.5);
    }
 
    public static CultivationProgress progress(Player player) {
@@ -52,7 +52,7 @@ public final class RealmProgression {
 
    static void advance(ServerPlayer player, int amount) {
       CultivationProgress before = progress(player);
-      CultivationProgress after = before.advance(amount, foundationBase(), CultivationFoundation.coverage(player));
+      CultivationProgress after = before.advance(amount, foundationBase(), Math.min(RealmPills.ceiling(player,before.level()),CultivationFoundation.coverage(player)));
       if (!after.equals(before)) {
          save(player, after);
       }

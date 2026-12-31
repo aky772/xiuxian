@@ -1,0 +1,22 @@
+{
+  "name": "北斗七星与内功",
+  "icon": "xiuxian:sword_heart",
+  "category": "xiuxian:begin",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "北斗七星与内功",
+      "text": "按 K 进入内功页，放入剑心诀或沧海诀。只能同时运转一本。取出即停止，进度分别保留。原有吐纳诀仍右键学习。$(br2)剑心诀强化剑击暴击和体魄。每点体魄增加 1 点生命。沧海诀增加灵力上限和回复。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "xiuxian:sword_heart",
+      "recipe2": "xiuxian:spirit_ocean"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "满进度后点击发亮的星宿，放入足量灵石，确认点亮后才会继续修炼。前四星依次需灵石 2、4、6、8 枚，后三星需二阶灵石 2、4、6 枚。$(br2)境界越高，参悟越快。筑基九层纯修炼 60 分钟，结丹后固定 15 分钟。"
+    }
+  ]
+}

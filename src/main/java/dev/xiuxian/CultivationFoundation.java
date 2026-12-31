@@ -55,7 +55,7 @@ public final class CultivationFoundation {
 
    public static boolean blocked(Player player) {
       CultivationProgress progress = Cultivation.currentProgress(player);
-      if (SpiritRoots.pending(player) || QiTraining.gate(player)) return true;
+      if (SpiritRoots.pending(player) || QiTraining.gate(player) || RealmPills.gate(player)) return true;
       if (GoldenCore.active(player) && coverage(player) < 9) return true;
       return progress.full(Cultivation.currentProgressBase(player)) && (progress.level() == 9 || progress.level() >= coverage(player));
    }
@@ -131,7 +131,7 @@ public final class CultivationFoundation {
 
    public static double maxMana(Player player) {
       return Cultivation.initiated(player)
-         ? (double)(80 + Cultivation.progress(player).level() * 20)
+         ? ((double)(80 + Cultivation.progress(player).level() * 20)
             + ForgingEffects.maxManaBonus(player)
             + (
                FoundationBreakthrough.founded(player)
@@ -139,7 +139,7 @@ public final class CultivationFoundation {
                      + RealmProgression.extra(player, FoundationBreakthrough.MANA_PER_LAYER.get())
                      + FoundationExpedition.manaBonus(player)
                   : 0.0
-            )
+            )) * (1 + InnerArts.POOL[InnerArts.active(player,2)]/100.0)
          : 0.0;
    }
 
@@ -172,7 +172,7 @@ public final class CultivationFoundation {
       if (Cultivation.initiated(player) && !player.isSpectator() && player.isAlive()) {
          boolean combat = player.tickCount - Math.max(player.getLastHurtByMobTimestamp(), player.getLastHurtMobTimestamp()) < 200;
          ManualDefinition manual = active(player);
-         double recovery = (combat ? 0.5 : 2.0) * SpiritRoots.regen(player) * (manual == null || QiTraining.active(player) ? 1.0 : manual.cultivationMultiplier()) * RealmProgression.recovery(player);
+         double recovery = (combat ? 0.5 : 2.0) * SpiritRoots.regen(player) * (manual == null || QiTraining.active(player) ? 1.0 : manual.cultivationMultiplier()) * RealmProgression.recovery(player) * (1 + InnerArts.REGEN[InnerArts.active(player,2)]/100.0);
          CompoundTag tag = data(player);
          tag.putDouble("Mana", Math.min(maxMana(player), mana(player) + recovery));
          save(player, tag);

@@ -1,5 +1,5 @@
 gradle.projectsEvaluated {
  def p=gradle.rootProject
- p.minecraft.runs.gameTestServer.property('forge.enabledGameTestNamespaces','qi_test')
+ p.minecraft.runs.gameTestServer.property('forge.enabledGameTestNamespaces','qi_test,xiuxian_core')
  p.minecraft.runs.gameTestServer.workingDirectory(p.file('build/qi-test'))
 }

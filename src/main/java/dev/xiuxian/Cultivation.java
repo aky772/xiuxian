@@ -74,7 +74,7 @@ public class Cultivation {
    public static final BooleanValue GIVE_GUIDE_ON_FIRST_JOIN;
    public static final BooleanValue AUTO_CULTIVATION;
    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-      new ResourceLocation("xiuxian", "state"), () -> "37", "37"::equals, "37"::equals
+      new ResourceLocation("xiuxian", "state"), () -> "38", "38"::equals, "38"::equals
    );
 
    private static CompoundTag data(Player player) {
@@ -125,7 +125,7 @@ public class Cultivation {
    }
 
    public static double cultivationRate(Player player) {
-      return CultivationFoundation.blocked(player) ? 0.0 : breathingPotential(player);
+      return GoldenCore.active(player) || CultivationFoundation.blocked(player) ? 0.0 : breathingPotential(player);
    }
 
    public static double breathingPotential(Player player) {
@@ -151,7 +151,7 @@ public class Cultivation {
          }
 
          multiplier *= player.hasEffect(Alchemy.QI.get()) ? 1.35 : (player.hasEffect(Alchemy.WARM.get()) ? 1.15 : 1.0);
-         return PROGRESS_PER_SECOND.get() * multiplier * (QiTraining.active(player) ? 267.0/640.0 : 1.0);
+         return PROGRESS_PER_SECOND.get() * multiplier * (QiTraining.active(player) ? 267.0/640.0 : 0.375);
       } else {
          return 0.0;
       }
@@ -246,7 +246,7 @@ public class Cultivation {
          player.getAttribute(Attributes.MAX_HEALTH),
          HEALTH_MODIFIER,
          "xiuxian.realm_health",
-         state.bonus(HEALTH_PER_LEVEL.get())
+         state.bonus(HEALTH_PER_LEVEL.get()) + InnerArts.BODY[InnerArts.active(player,1)]
             + (
                FoundationBreakthrough.founded(player)
                   ? FoundationBreakthrough.HEALTH.get()
@@ -346,6 +346,7 @@ public class Cultivation {
    public static void tick(PlayerTickEvent event) {
       if (event.phase == Phase.END && event.player instanceof ServerPlayer player && player.tickCount % 20 == 0 && player.isAlive()) {
          CultivationFoundation.ensure(player);
+         InnerArts.tick(player);
          CultivationFoundation.regenerate(player);
          if (player.tickCount % 100 == 0) QiTraining.discover(player);
          ManualPractice.train(player, breathingPotential(player));
