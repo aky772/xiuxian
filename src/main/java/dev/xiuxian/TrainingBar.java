@@ -55,6 +55,8 @@ final class TrainingBar {
     static void sync(ServerPlayer p){
         var t=CultivationFoundation.data(p);
         var out=new CompoundTag();
+        out.putLong("MetalFull",t.getLong("MetalFull"));
+        out.putLong("SpearFull",t.getLong("SpearFull"));
         if(SpiritRoots.pending(p))for(int i=0;i<3;i++)out.putString("Option"+i,t.getString("Option"+i));
         for(int i=0;i<slots(p);i++)out.putString(slot(i),t.getString(slot(i)));
         for(var s:CombatSkills.ALL)if(allowed(p,s)){
@@ -67,6 +69,7 @@ final class TrainingBar {
     record Snapshot(CompoundTag state){}
     record Request(int action,int index,String id){}
     static void network(){
+        FireArts.network();
         Cultivation.CHANNEL.messageBuilder(Snapshot.class,201,NetworkDirection.PLAY_TO_CLIENT)
             .encoder((m,b)->b.writeNbt(m.state)).decoder(b->new Snapshot(b.readNbt()))
             .consumerMainThread((m,c)->{client=m.state;c.get().setPacketHandled(true);}).add();
@@ -78,6 +81,12 @@ final class TrainingBar {
                 if(p!=null&&p.isAlive()&&!p.isSpectator()){
                     switch(m.action){
                         case 4 -> GateMenu.open(p);
+                        case 5,6 -> {
+                            if(m.id.equals("manual:dark_water:0")||m.id.equals("manual:dark_water:1"))
+                                WaterArts.release(p,m.id.endsWith(":0")?0:1,m.action==6);
+                            else if(m.id.equals("manual:greenwood:1"))NatureArts.release(p,m.action==6);
+                            else FireArts.release(p,m.action==6);
+                        }
                         case 0 -> SpiritRoots.choose(p,m.index);
                         case 1 -> equip(p,m.index,m.id);
                         case 2 -> update(p,true);
@@ -138,7 +147,7 @@ final class TrainingBar {
         var eye=p.getEyePosition();
         var enemies=level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,p.getBoundingBox().inflate(reach),
             e->SwordCombat.validTarget(p,e)&&p.hasLineOfSight(e)&&p.distanceTo(e)<=reach);
-        enemies.sort(Comparator.comparingDouble(e->p.distanceToSqr(e)));
+        enemies.sort(WaterArts.order(p.position()));
         for(var e:enemies){
             var delta=e.getBoundingBox().getCenter().subtract(eye);
             if(sweep?delta.normalize().dot(dir)<.259:!e.getBoundingBox().inflate(.45).clip(eye,eye.add(dir.scale(reach))).isPresent()&&!e.getBoundingBox().inflate(.45).contains(eye))continue;

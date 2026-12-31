@@ -35,6 +35,11 @@ public final class SpellManuals {
          if(m.family().equals("piercing_sword"))return "突刺";
          return SwordArt.find(SwordPages.art(m, page)).name();
       } else {
+         if (m.family().equals("scarlet_fire") && page < 2) return page == 0 ? "小火球" : "烈焰束";
+         if (page<2 && m.family().equals("greenwood"))return page==0?"木刺术":"蓝花种子";
+         if (page<2 && m.family().equals("thick_earth"))return page==0?"地动":"岩枪";
+         if(page<2 && m.family().equals("dark_water"))return page==0?"水流弹":"漩涡";
+         if(page<2 && m.family().equals("metal_origin"))return page==0?"金刺术":"金芒护体";
          String def = element(m, page);
 
          return switch (def) {
@@ -232,9 +237,15 @@ public final class SpellManuals {
                String element = element(m, page);
                String cooldown = "SpellUntil_" + element + "_" + page;
                if (now >= tag.getLong(cooldown) && now >= tag.getLong("SpellGlobalUntil")) {
-                  LivingEntity target = SwordCombat.target(p);
+                  if(m.family().equals("metal_origin"))return MetalArts.cast(p,m,page);
+                  if(m.family().equals("dark_water"))return WaterArts.start(p,m,page);
+                  if(m.family().equals("greenwood")||m.family().equals("thick_earth"))
+                     return NatureArts.start(p,m,page);
+                  boolean scarlet = m.family().equals("scarlet_fire");
+                  if (scarlet && page == 1) return FireArts.charge(p,m);
+                  LivingEntity target = scarlet ? null : SwordCombat.target(p);
                   boolean defense = page == 1 && (element.equals("土") || element.equals("风"));
-                  if (!defense && target == null && !QiTraining.active(p)) {
+                  if (!scarlet && !defense && target == null && !QiTraining.active(p)) {
                      p.displayClientMessage(Component.translatable("message.xiuxian.no_sword_target"), true);
                      return false;
                   } else if (!CultivationFoundation.spendMana(p, page == 0 ? 8.0 : 22.0)) {
@@ -246,6 +257,7 @@ public final class SpellManuals {
                      tag.putLong("SpellGlobalUntil", now + 10L);
                      tag.putLong("Untilmanual:"+m.family()+":"+page,tag.getLong(cooldown));
                      CultivationFoundation.save(p, tag);
+                     if (scarlet) return FireArts.launch(p,m);
                      double power = ManualPractice.power(p);
                      boolean effective=false;
                      if (defense) {
@@ -268,7 +280,7 @@ public final class SpellManuals {
                               LivingEntity.class,
                               target.getBoundingBox().inflate(4.0),
                               ex -> SwordCombat.validTarget(p, ex) && p.hasLineOfSight(ex) && p.distanceToSqr(ex) <= 900.0
-                           )) {
+                           ).stream().sorted(WaterArts.order(target.position())).toList()) {
                            if (count++ == 5) {
                               break;
                            }

@@ -90,9 +90,12 @@ public final class CombatSkillKeys {
    static void send(int action,int i,String id){
       Cultivation.CHANNEL.sendToServer(new TrainingBar.Request(action,i,id));
    }
+   private static int charging=-1;
+   private static String held="";
    static void tick(){
       var mc=Minecraft.getInstance();
       if(mc.player==null){
+         charging=-1;
          enabled=false;
          TrainingBar.client=new net.minecraft.nbt.CompoundTag();
          return;
@@ -107,7 +110,21 @@ public final class CombatSkillKeys {
                if(key.getKey().equals(SLOT_KEYS[i].getKey()))while(key.consumeClick()){}
          }
          while(SLOT_KEYS[i].consumeClick()){
-            if(enabled&&ready&&i<count()&&!skillAt(i).isEmpty())send(3,i,skillAt(i));
+            if(enabled&&ready&&i<count()&&!skillAt(i).isEmpty()){
+               if(skillAt(i).matches("manual:dark_water:[01]")||skillAt(i).equals("manual:scarlet_fire:1")||skillAt(i).equals("manual:greenwood:1")){
+                  if(charging>=0)continue;
+                  charging=i;
+                  held=skillAt(i);
+               }
+               send(3,i,skillAt(i));
+            }
+         }
+      }
+      if(charging>=0){
+         boolean cancel=!ready||!enabled||charging>=count()||!held.equals(skillAt(charging));
+         if(cancel||!SLOT_KEYS[charging].isDown()){
+            send(cancel?6:5,charging,held);
+            charging=-1;
          }
       }
    }

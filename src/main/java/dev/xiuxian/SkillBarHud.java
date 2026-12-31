@@ -38,10 +38,23 @@ public final class SkillBarHud {
             if(a<1)g.fill(x+4,y+1,x+22,y+19,color(0x102421,1-a));
             String name=ClientSkillState.name(s);
             if(!name.isEmpty())g.drawString(mc.font,name.substring(0,1),x+2,y+2,color(0xf6eace,a));
+            boolean spike=id.equals("manual:metal_origin:0");
+            if(spike||id.equals("manual:thick_earth:1")){
+               int capacity=spike?2:3,interval=spike?MetalArts.RECHARGE:100;
+               long full=TrainingBar.client.getLong(spike?"MetalFull":"SpearFull"),gameTick=mc.player.level().getGameTime();
+               int stacks=spike?MetalArts.charges(full,gameTick):NatureArts.charges(full,gameTick);
+               for(int k=0;k<capacity;k++){
+                  int pipLeft=x+(spike?6:3)+k*7;
+                  g.fill(pipLeft,y+20,pipLeft+6,y+22,color(0x403a31,a));
+                  int fill=k<stacks?6:k==stacks?(int)(6*(1-((full-gameTick-1)%interval+1)/(double)interval)):0;
+                  if(fill>0)g.fill(pipLeft,y+20,pipLeft+fill,y+22,color(0xffda83,a));
+               }
+               g.drawString(mc.font,""+stacks,x+19,y+2,color(0xffda83,a));
+            }
             long end=TrainingBar.client.getLong("until"+id);
             double remaining=end-mc.player.level().getGameTime()-mc.getFrameTime();
             if(remaining>0){
-               double ticks=Math.max(1,ClientSkillState.cooldownSeconds(s)*20);
+               double ticks=spike?MetalArts.RECHARGE:Math.max(1,ClientSkillState.cooldownSeconds(s)*20);
                float charge=(float)Math.max(0,1-remaining/ticks);
                int edge=y+25-Math.round(24*charge);
                g.fill(x+1,y+1,x+25,edge,color(0x020912,a*(.96f-.32f*charge)));

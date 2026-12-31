@@ -372,7 +372,7 @@ public final class FormationEntity extends BlockEntity implements WorldlyContain
          }
 
          List<LivingEntity> targets = server.getEntitiesOfClass(LivingEntity.class, this.bounds(), e -> this.contains(e.blockPosition()) && this.hostile(e));
-         targets.sort(Comparator.<LivingEntity>comparingDouble(e -> e.distanceToSqr(this.worldPosition.getCenter())).thenComparingInt(Entity::getId));
+         targets.sort(WaterArts.order(this.worldPosition.getCenter()).thenComparingInt(Entity::getId));
          int attacked = 0;
          DamageSource source = new DamageSource(
             server.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(Formations.DAMAGE), null, player

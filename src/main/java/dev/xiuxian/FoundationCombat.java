@@ -186,7 +186,7 @@ public final class FoundationCombat {
             e -> SwordCombat.validTarget(p, e) && e.position().distanceToSqr(center) <= radius * radius && p.distanceToSqr(e) <= 1024.0 && p.hasLineOfSight(e)
          )
          .stream()
-         .sorted(Comparator.comparingDouble(e -> e.position().distanceToSqr(center)))
+         .sorted(WaterArts.order(center))
          .limit((long)max)
          .toList();
    }

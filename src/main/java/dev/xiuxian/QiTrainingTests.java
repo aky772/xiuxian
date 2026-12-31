@@ -10,6 +10,255 @@ import net.minecraftforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public class QiTrainingTests {
     @GameTest(template="empty")
+    public static void spike(GameTestHelper h){
+        var p=caster(h,"metal_origin");
+        var e=foe(h,4);
+        String key="manual:metal_origin:0";
+        h.assertTrue(CombatSkills.cast(p,key)&&!CombatSkills.cast(p,key),"first and lockout");
+        MetalArts.advance(p);
+        float hp=e.getHealth();
+        h.assertTrue(hp<20,"spike hit");
+        h.runAfterDelay(4,()->{
+            h.assertTrue(CombatSkills.cast(p,key),"second");
+            MetalArts.advance(p);
+            h.assertTrue(e.getHealth()<hp,"second damage");
+        });
+        h.runAfterDelay(9,()->h.assertTrue(!CombatSkills.cast(p,key),"spent"));
+        h.runAfterDelay(15,()->{
+            h.assertTrue(CombatSkills.cast(p,key),"refill");
+            MetalArts.clear(p);
+            h.succeed();
+        });
+    }
+    @GameTest(template="empty")
+    public static void metalGuard(GameTestHelper h){
+        var p=caster(h,"metal_origin");
+        var e=foe(h,2);
+        h.assertTrue(CombatSkills.cast(p,"manual:metal_origin:1"),"guard");
+        var effect=p.getEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE);
+        h.assertTrue(effect!=null&&effect.getAmplifier()==0&&effect.getDuration()==60,"resistance");
+        var event=new net.minecraftforge.event.entity.living.LivingDamageEvent(p,p.damageSources().mobAttack(e),1);
+        for(int i=0;i<100&&e.getHealth()==20;i++)MetalArts.reflect(event);
+        h.assertTrue(e.getHealth()>=16&&e.getHealth()<20,"thorns");
+        h.runAfterDelay(60,()->{
+            float hp=e.getHealth();
+            for(int i=0;i<100;i++)MetalArts.reflect(event);
+            h.assertTrue(e.getHealth()==hp,"expiry");
+            MetalArts.clear(p);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="empty")
+    public static void water(GameTestHelper h){
+        var p=caster(h,"dark_water");
+        var animal=h.spawn(net.minecraft.world.entity.EntityType.COW,ORIGIN.south(2));
+        animal.setNoAi(true);animal.setNoGravity(true);
+        var monster=foe(h,4);
+        h.assertTrue(WaterArts.find(p,WaterArts.hand(p,1))==monster,"hostile first");
+        h.assertTrue(WaterArts.priority(animal)<WaterArts.priority(p),"animal before player");
+        h.assertTrue(CombatSkills.cast(p,"manual:dark_water:0"),"orb");
+        h.runAfterDelay(19,()->{
+            WaterArts.advance(p);
+            h.assertTrue(monster.getHealth()==20,"wait one second");
+        });
+        h.runAfterDelay(20,()->{
+            WaterArts.advance(p);WaterArts.advance(p);
+            h.assertTrue(monster.getHealth()<20&&animal.getHealth()==10,"bolt");
+            WaterArts.release(p,0,false);
+            h.succeed();
+        });
+    }
+    @GameTest(template="empty")
+    public static void vortex(GameTestHelper h){
+        var p=caster(h,"dark_water");
+        var target=foe(h,4);
+        h.setBlock(ORIGIN.south(3).below(),net.minecraft.world.level.block.Blocks.STONE);
+        p.setXRot(28);
+        h.assertTrue(CombatSkills.cast(p,"manual:dark_water:1"),"pool start");
+        h.runAfterDelay(10,()->{
+            WaterArts.advance(p);
+            h.assertTrue(target.getHealth()<20&&target.getDeltaMovement().z<0,"pull");
+            WaterArts.clear(p);
+            h.succeed();
+        });
+    }
+    @GameTest(template="empty")
+    public static void stacks(GameTestHelper h){
+        var p=caster(h,"thick_earth");
+        h.setBlock(ORIGIN.south(4).above(),net.minecraft.world.level.block.Blocks.STONE);
+        h.assertTrue(NatureArts.height(4,21)==4&&NatureArts.height(5,40)==3,"combo timeout");
+        h.assertTrue(NatureArts.charges(300,99)==0&&NatureArts.charges(300,100)==1
+            &&NatureArts.charges(300,200)==2&&NatureArts.charges(300,300)==3,"recharge");
+        for(int i=0;i<3;i++){
+            int index=i;
+            h.runAfterDelay(1+i*11,()->{
+                h.assertTrue(CombatSkills.cast(p,"manual:thick_earth:1"),"cast "+index);
+                var tag=CultivationFoundation.data(p);
+                h.assertTrue(tag.getInt("SpearHeight")==3+index&&NatureArts.charges(tag.getLong("SpearFull"),p.level().getGameTime())==2-index,"combo");
+            });
+        }
+        h.runAfterDelay(35,()->{
+            h.assertTrue(!CombatSkills.cast(p,"manual:thick_earth:1"),"spent");
+            h.succeed();
+        });
+    }
+
+    private static final net.minecraft.core.BlockPos ORIGIN=new net.minecraft.core.BlockPos(2,2,1);
+    private static net.minecraft.server.level.ServerPlayer caster(GameTestHelper h,String book){
+        var p=FakePlayerFactory.get(h.getLevel(),new GameProfile(UUID.randomUUID(),book));
+        Cultivation.initiate(p);
+        SpiritRoots.choose(p,0);
+        CultivationFoundation.learn(p,book);
+        CultivationFoundation.restoreMana(p,100);
+        p.setPos(h.absolutePos(ORIGIN).getCenter().add(0,-.5,0));
+        p.setYRot(0);p.setXRot(0);
+        return p;
+    }
+    private static net.minecraft.world.entity.monster.Zombie foe(GameTestHelper h,int range){
+        var e=h.spawn(net.minecraft.world.entity.EntityType.ZOMBIE,ORIGIN.south(range));
+        e.setNoAi(true);e.setNoGravity(true);
+        e.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,new ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
+        return e;
+    }
+    @GameTest(template="empty")
+    public static void twig(GameTestHelper h){
+        var p=caster(h,"greenwood");
+        var e=foe(h,5);
+        h.assertTrue(CombatSkills.cast(p,"manual:greenwood:0"),"twig");
+        NatureArts.advance(p);NatureArts.advance(p);
+        h.assertTrue(e.getHealth()==20,"twig flight");
+        NatureArts.advance(p);
+        var slow=e.getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
+        h.assertTrue(e.getHealth()<20&&slow!=null&&slow.getDuration()==16,"slow");
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void seed(GameTestHelper h){
+        var p=caster(h,"greenwood");
+        var e=foe(h,7);
+        h.assertTrue(CombatSkills.cast(p,"manual:greenwood:1"),"tap");
+        NatureArts.release(p,false);
+        NatureArts.advance(p);
+        h.assertTrue(e.getHealth()==20,"seed range");
+        NatureArts.advance(p);
+        h.assertTrue(e.getHealth()<20,"seed bloom");
+        NatureArts.clear(p);
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void plant(GameTestHelper h){
+        var p=caster(h,"greenwood");
+        var e=foe(h,5);
+        h.assertTrue(CombatSkills.cast(p,"manual:greenwood:1"),"hold");
+        h.runAfterDelay(10,()->{
+            NatureArts.advance(p);
+            NatureArts.advance(p);
+            h.assertTrue(e.getHealth()==20,"stationary seed");
+            e.setPos(p.position().add(0,0,2));
+            NatureArts.advance(p);
+            h.assertTrue(e.getHealth()<20,"proximity");
+            NatureArts.clear(p);
+            h.succeed();
+        });
+    }
+    @GameTest(template="empty")
+    public static void quake(GameTestHelper h){
+        var p=caster(h,"thick_earth");
+        var e=foe(h,2);
+        h.setBlock(ORIGIN.below(),net.minecraft.world.level.block.Blocks.AIR);
+        h.assertTrue(!CombatSkills.cast(p,"manual:thick_earth:0"),"airborne");
+        h.setBlock(ORIGIN.below(),net.minecraft.world.level.block.Blocks.STONE);
+        h.assertTrue(CombatSkills.cast(p,"manual:thick_earth:0"),"ground");
+        h.runAfterDelay(9,()->{
+            NatureArts.advance(p);
+            h.assertTrue(e.getHealth()==20,"charge");
+        });
+        h.runAfterDelay(10,()->{
+            NatureArts.advance(p);
+            h.assertTrue(e.getHealth()<20&&e.getDeltaMovement().y>.54,"launch");
+            h.succeed();
+        });
+    }
+    @GameTest(template="empty")
+    public static void spear(GameTestHelper h){
+        var p=caster(h,"thick_earth");
+        var near=foe(h,3);
+        var far=foe(h,2);
+        h.setBlock(ORIGIN.south(6).above(),net.minecraft.world.level.block.Blocks.STONE);
+        h.assertTrue(!CombatSkills.cast(p,"manual:thick_earth:1"),"range");
+        h.setBlock(ORIGIN.south(4).above(),net.minecraft.world.level.block.Blocks.STONE);
+        h.assertTrue(CombatSkills.cast(p,"manual:thick_earth:1"),"side");
+        h.assertTrue(near.getHealth()<20&&far.getHealth()==20,"closest only");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void fireball(GameTestHelper h){
+        var p=FakePlayerFactory.get(h.getLevel(),new GameProfile(UUID.randomUUID(),"BallTest"));
+        Cultivation.initiate(p);
+        SpiritRoots.choose(p,0);
+        CultivationFoundation.learn(p,"scarlet_fire");
+        CultivationFoundation.restoreMana(p,100);
+        var start=new net.minecraft.core.BlockPos(1,2,1);
+        p.setPos(h.absolutePos(start).getCenter());
+        p.setYRot(0); p.setXRot(0);
+        var target=h.spawn(net.minecraft.world.entity.EntityType.IRON_GOLEM,start.south(5));
+        double mana=CultivationFoundation.mana(p);
+        h.assertTrue(CombatSkills.cast(p,"manual:scarlet_fire:0"),"slot cast");
+        h.assertTrue(!CombatSkills.cast(p,"manual:scarlet_fire:0"),"cooldown");
+        FireArts.advance(p);
+        h.assertTrue(target.getHealth()==100&&CultivationFoundation.mana(p)==mana-8,"flight time");
+        FireArts.advance(p);
+        h.assertTrue(target.getHealth()<100&&target.isOnFire(),"ball impact");
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void fire(GameTestHelper h){
+        var p=FakePlayerFactory.get(h.getLevel(),new GameProfile(UUID.randomUUID(),"FireTest"));
+        Cultivation.initiate(p);
+        SpiritRoots.choose(p,0);
+        CultivationFoundation.learn(p,"scarlet_fire");
+        CultivationFoundation.restoreMana(p,100);
+        var m=ManualDefinition.find("scarlet_fire");
+        h.assertTrue(FireArts.count(4)==1&&FireArts.count(5)==2&&FireArts.count(40)==9&&FireArts.count(60)==9,"charge levels");
+        var start=new net.minecraft.core.BlockPos(1,2,1);
+        p.setPos(h.absolutePos(start).getCenter());
+        p.setYRot(0); p.setXRot(0);
+        var target=h.spawn(net.minecraft.world.entity.EntityType.IRON_GOLEM,start.south(5));
+        target.setNoAi(true);
+        target.setNoGravity(true);
+        var wall=start.south(2).above(2);
+        h.setBlock(wall,net.minecraft.world.level.block.Blocks.STONE);
+        var a=p.getEyePosition();
+        var c=FireArts.trace(p,a,a.add(0,0,10));
+        h.assertTrue(c.blocked()&&c.entity()==null,"wall stops fire");
+        h.setBlock(wall,net.minecraft.world.level.block.Blocks.AIR);
+        h.assertTrue(FireArts.trace(p,a,a.add(0,0,10)).entity()==target,"target collision");
+        double mana=CultivationFoundation.mana(p);
+        h.assertTrue(SpellManuals.castBook(p,1,m),"start charging");
+        FireArts.release(p,true);
+        h.assertTrue(CultivationFoundation.mana(p)==mana,"cancel");
+        h.assertTrue(SpellManuals.castBook(p,1,m),"restart");
+        h.runAfterDelay(5,()->{
+            FireArts.release(p,false);
+            float hp=target.getHealth();
+            h.assertTrue(hp<100&&CultivationFoundation.mana(p)==mana-22,"first shot");
+            target.clearFire();
+            target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            h.runAfterDelay(4,()->{
+                FireArts.advance(p);
+                h.assertTrue(target.getHealth()==hp,"no early pulse");
+            });
+            h.runAfterDelay(5,()->{
+                FireArts.advance(p);
+                h.assertTrue(target.getHealth()<hp&&CultivationFoundation.mana(p)==mana-22,"second pulse");
+                h.succeed();
+            });
+        });
+    }
+
+    @GameTest(template="empty")
     public static void tabs(GameTestHelper h){CreativeTabGameTests.tabIsVisibleOnFirstPageAndContainsModItems(h);}
     @GameTest(template="empty")
     public static void materials(GameTestHelper h){
@@ -69,17 +318,22 @@ public class QiTrainingTests {
         CultivationFoundation.restoreMana(p,100);
         h.assertTrue(!TrainingBar.cast(p,other),"unlearned cast");
         h.assertTrue(TrainingBar.cast(p,water),"cross book cast");
-        h.assertTrue(CultivationFoundation.mana(p)==92,"cost");
-        h.assertTrue(CultivationFoundation.learn(p,"piercing_sword"),"dash");
-        h.assertTrue(CultivationFoundation.learn(p,"basic_sword"),"return");
-        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
-        h.assertTrue(TrainingBar.cast(p,CombatSkills.byId("manual:basic_sword:0")),"stab");
-        h.assertTrue(!TrainingBar.cast(p,CombatSkills.byId("manual:basic_sword:0")),"cooldown");
-        for(String family:TrainingBar.BOOKS) h.assertTrue(CultivationFoundation.learn(p,family),"all books");
-        h.assertTrue(CombatSkills.ALL.stream().filter(TrainingBar::basic).count()==13,"13 skills");
-        for(int i=0;i<5;i++)h.assertTrue(TrainingBar.size(i)==new int[]{2,4,5,6,7}[i],"slots");
-        h.assertTrue(ManualDefinition.find("wind")==null && ManualDefinition.find("ice_water")==null,"retired");
-        h.succeed();
+        h.assertTrue(CultivationFoundation.mana(p)==100,"free before first bolt");
+        h.runAfterDelay(20,()->{
+            WaterArts.advance(p);
+            h.assertTrue(CultivationFoundation.mana(p)==92,"cost");
+            WaterArts.clear(p);
+            h.assertTrue(CultivationFoundation.learn(p,"piercing_sword"),"dash");
+            h.assertTrue(CultivationFoundation.learn(p,"basic_sword"),"return");
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+            h.assertTrue(TrainingBar.cast(p,CombatSkills.byId("manual:basic_sword:0")),"stab");
+            h.assertTrue(!TrainingBar.cast(p,CombatSkills.byId("manual:basic_sword:0")),"cooldown");
+            for(String family:TrainingBar.BOOKS) h.assertTrue(CultivationFoundation.learn(p,family),"all books");
+            h.assertTrue(CombatSkills.ALL.stream().filter(TrainingBar::basic).count()==13,"13 skills");
+            for(int i=0;i<5;i++)h.assertTrue(TrainingBar.size(i)==new int[]{2,4,5,6,7}[i],"slots");
+            h.assertTrue(ManualDefinition.find("wind")==null && ManualDefinition.find("ice_water")==null,"retired");
+            h.succeed();
+        });
     }
     @GameTest(template="empty")
     public static void qiGates(GameTestHelper h) {
@@ -123,6 +377,3 @@ public class QiTrainingTests {
         h.succeed();
     }
 }
-
-
-
