@@ -1,0 +1,13 @@
+{
+  "name": "地脉黄精",
+  "icon": "xiuxian:earth_seal",
+  "category": "xiuxian:herbs",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "地脉黄精",
+      "text": "$(#276455)三阶灵草 · 土行$()$(br2)生境：沙漠。$(br2)弯垂的黄褐花梗下结着成串的琥珀色小铃。$(br2)采下整株即可移栽。灵田中生长更快，采收有机会额外获得灵草。"
+    }
+  ]
+}

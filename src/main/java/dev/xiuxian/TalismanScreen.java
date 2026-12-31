@@ -21,13 +21,13 @@ public final class TalismanScreen extends AbstractContainerScreen<TalismanMenu> 
    @Override
    protected void init() {
       super.init();
-      this.addRenderableWidget(Button.builder(Component.translatable("talisman.xiuxian.mode." + (this.stone ? "stone" : "mana")), b -> {
+      this.addRenderableWidget(JadeButton.of(Component.translatable("talisman.xiuxian.mode." + (this.stone ? "stone" : "mana")), b -> {
          this.stone = !this.stone;
          b.setMessage(Component.translatable("talisman.xiuxian.mode." + (this.stone ? "stone" : "mana")));
          this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, this.stone ? 2 : 1);
       }).bounds(this.leftPos + 42, this.topPos + 77, 126, 20).build());
       this.addRenderableWidget(
-         Button.builder(Component.translatable("talisman.xiuxian.draw"), b -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, 0))
+         JadeButton.of(Component.translatable("talisman.xiuxian.draw"), b -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, 0))
             .bounds(this.leftPos + 42, this.topPos + 128, 126, 20)
             .build()
       );

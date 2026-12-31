@@ -1,0 +1,13 @@
+{
+  "name": "赤阳草",
+  "icon": "xiuxian:scarlet_sun_herb",
+  "category": "xiuxian:herbs",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(#276455)生境$()$(br)沙漠、各类恶地、热带草原与热带高原。$(br2)$(#276455)辨识$()$(br)赤红色茎叶向上分叉，叶尖呈橙黄火焰状。",
+      "title": "赤阳草"
+    }
+  ]
+}

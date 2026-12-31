@@ -1,0 +1,17 @@
+{
+  "name": "采集与种植",
+  "icon": "xiuxian:greenwood_fungus",
+  "category": "xiuxian:herbs",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "左键破坏药草即可获得整株。$(br2)所有药草均可种在泥土或草方块上，也支持各自产地的砂石、雪块或苔土。$(br2)幽光苔在洞穴暗处也能生长。$(br2)对空长按使用键食用。",
+      "title": "采集与种植"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "左键破坏整株获取。可直接食用，也可种植或与水瓶炼成对应药液。"
+    }
+  ]
+}

@@ -50,23 +50,23 @@ public final class SectRecycleScreen extends Screen {
 
       for (int i = 0; i < 5 && this.page * 5 + i < rows.size(); i++) {
          CompoundTag row = rows.getCompound(this.page * 5 + i);
-         Button button = Button.builder(Component.translatable("sect.xiuxian.recycle.button"), clicked -> this.act("recycle:" + row.getString("Id")))
+         Button button = JadeButton.of(Component.translatable("sect.xiuxian.recycle.button"), clicked -> this.act("recycle:" + row.getString("Id")))
             .bounds(this.left + this.w - 94, this.top + 50 + i * 40, 82, 20)
             .build();
          button.active = row.getInt("Remaining") > 0 && row.getInt("Have") > 0;
          this.addRenderableWidget(button);
       }
 
-      this.addRenderableWidget(Button.builder(Component.literal("<"), clicked -> {
+      this.addRenderableWidget(JadeButton.of(Component.literal("<"), clicked -> {
          this.page--;
          this.rebuildWidgets();
       }).bounds(this.left + 12, this.top + this.h - 28, 34, 20).build());
-      this.addRenderableWidget(Button.builder(Component.literal(">"), clicked -> {
+      this.addRenderableWidget(JadeButton.of(Component.literal(">"), clicked -> {
          this.page++;
          this.rebuildWidgets();
       }).bounds(this.left + 50, this.top + this.h - 28, 34, 20).build());
       this.addRenderableWidget(
-         Button.builder(Component.translatable("sect.xiuxian.back"), clicked -> this.act("recycle_back"))
+         JadeButton.of(Component.translatable("sect.xiuxian.back"), clicked -> this.act("recycle_back"))
             .bounds(this.left + this.w - 98, this.top + this.h - 28, 86, 20)
             .build()
       );

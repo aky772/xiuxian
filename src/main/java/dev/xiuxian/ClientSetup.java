@@ -15,7 +15,6 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Inventory;
@@ -31,7 +30,6 @@ import net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
@@ -137,6 +135,7 @@ public class ClientSetup {
          MenuScreens.register(Talismans.MENU.get(), TalismanScreen::new);
          MenuScreens.register(Formations.MENU.get(), FormationScreen::new);
 
+         for (RareHerbs herb : RareHerbs.values()) ItemBlockRenderTypes.setRenderLayer(herb.block.get(), RenderType.cutout());
          for (RegistryObject<Block> herb : Xiuxian.HERBS.values()) {
             ItemBlockRenderTypes.setRenderLayer(herb.get(), RenderType.cutout());
          }
@@ -152,13 +151,10 @@ public class ClientSetup {
       value = {Dist.CLIENT}
    )
    public static class Events {
-      @SubscribeEvent
-      public static void guide(RightClickItem event) {
-         if (event.getLevel().isClientSide && GuideBook.isGuide(event.getItemStack())) {
-            Minecraft.getInstance().setScreen(new GuideScreen());
-            event.setCanceled(true);
-            event.setCancellationResult(InteractionResult.SUCCESS);
-         }
+      @net.minecraftforge.eventbus.api.SubscribeEvent
+      public static void hearts(net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre event) {
+         if (event.getOverlay().id().equals(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.PLAYER_HEALTH.id())
+             && HealthHud.draw(event.getGuiGraphics())) event.setCanceled(true);
       }
 
       @SubscribeEvent
@@ -218,9 +214,9 @@ public class ClientSetup {
         @Override protected void init() {
             super.init();
             int x=width/2, y=height/2;
-            action(Component.translatable("screen.xiuxian.manuals"),x-139,y+80,92,21,()->leave(new ManualScreen()));
+            action(Component.translatable("screen.xiuxian.manuals"),x-137,y+80,87,21,()->leave(new ManualScreen()));
             action(Component.translatable("screen.xiuxian.skill_bar"),x-44,y+80,88,21,()->leave(new SkillBarScreen()));
-            action(Component.translatable("realm.xiuxian.path"),x+47,y+80,92,21,()->leave(new RealmScreen(this)));
+            action(Component.translatable("realm.xiuxian.path"),x+50,y+80,87,21,()->leave(new RealmScreen(this)));
             Cultivation.CHANNEL.sendToServer(new CultivationFoundation.Refresh());
         }
         private static String decimal(double n) { return String.format(java.util.Locale.ROOT,"%.1f",n); }
@@ -238,36 +234,46 @@ public class ClientSetup {
             ui.diamond(left+4,y-94,4,JadeUi.GOLD);
             ui.diamond(left+4,y-94,2,0x163333);
             ui.label(RealmView.title(),left+15,y-98,110,JadeUi.GOLD,false);
-            ui.label(player.getName(),x+28,y-98,83,JadeUi.IVORY,true);
+            ui.label(player.getName(),x+37,y-98,66,JadeUi.IVORY,true);
             ui.label(ClientState.sectName.isEmpty()?Component.translatable("sect.xiuxian.wanderer"):Component.literal(ClientState.sectName),x+105,y-98,67,JadeUi.JADE,true);
             ui.rect(left,y-82,274,1,0x40665d);
-            stat(ClientState.level==0?"progress_locked":full?"progress_full":"progress",left,y-74,210,JadeUi.JADE,ClientState.points,ClientState.required);
-            ui.label(Component.literal(decimal(100*ratio)+"%"),x+115,y-74,46,JadeUi.IVORY,true);
-            ui.meter(left,y-61,274,ratio,JadeUi.JADE);
-            if(state==null) stat("mana_syncing",left,y-49,274,JadeUi.WATER);
-            else stat("mana",left,y-49,274,JadeUi.WATER,decimal(state.mana()),(int)state.maximum());
-            ui.meter(left,y-36,274,state!=null && state.maximum()>0?state.mana()/state.maximum():0,JadeUi.WATER);
-            stat("health",left,y-23,133,0xffb7a7,decimal(player.getHealth())+" / "+decimal(player.getMaxHealth()));
-            stat("attack",x+6,y-23,130,JadeUi.IVORY,decimal(ClientState.attackDamage));
-            ui.rect(left,y-8,274,1,0x35534f);
+            RootChart.draw(ui,x+87,y-10);
+            ui.cloud(x-7,y-94,-1,0x53766a);
+
+            int w=158;
+            stat(ClientState.level==0?"progress_locked":full?"progress_full":"progress",left,y-73,118,JadeUi.JADE,ClientState.points,ClientState.required);
+            ui.label(Component.literal(decimal(100*ratio)+"%"),left+w-18,y-73,36,JadeUi.IVORY,true);
+            ui.meter(left,y-61,w,ratio,JadeUi.JADE);
+            if(state==null) stat("mana_syncing",left,y-50,w,JadeUi.WATER);
+            else stat("mana",left,y-50,w,JadeUi.WATER,decimal(state.mana()),(int)state.maximum());
+            ui.meter(left,y-38,w,state!=null && state.maximum()>0?state.mana()/state.maximum():0,JadeUi.WATER);
+            stat("health",left,y-26,101,0xffb7a7,decimal(player.getHealth())+" / "+decimal(player.getMaxHealth()));
+            stat("attack",left+105,y-26,55,JadeUi.IVORY,decimal(ClientState.attackDamage));
+            ui.rect(left,y-12,w,1,0x35534f);
+            ui.diamond(left+w/2,y-12,2,JadeUi.GOLD);
             var manual=state==null?null:ManualDefinition.find(state.active());
             Component name=manual==null?Component.translatable("manual.xiuxian.tier_"+ClientState.technique):Component.literal(manual.name());
-            stat("technique",left,y,274,JadeUi.IVORY,name);
+            stat("technique",left,y-6,w,JadeUi.IVORY,name);
             var practice=SpellManuals.client;
-            if(RealmView.realm()==0 && state!=null && ClientState.level>0) ui.label(Component.literal(SpiritRoots.gradeText(state.grade())),left,y+15,274,JadeUi.GOLD,false);
-            else if(manual!=null && practice!=null)
+            if(manual!=null && practice!=null)
                 ui.label(Component.translatable(practice.required()==0?"spell.xiuxian.rank_full":"spell.xiuxian.rank",
-                    practice.rank(),(int)practice.points(),practice.required()),left,y+15,274,JadeUi.GOLD,false);
-            if(ClientState.level>0 && !full) stat(ClientState.rate>0?"breathing":"breathing_paused",left,y+30,274,JadeUi.MUTED,
+                    practice.rank(),(int)practice.points(),practice.required()),left,y+7,w,JadeUi.GOLD,false);
+            if(ClientState.level>0 && !full) stat(ClientState.rate>0?"breathing":"breathing_paused",left,y+20,w,JadeUi.MUTED,
                 String.format(java.util.Locale.ROOT,"%.2f",ClientState.rate));
-            stat("formation",left,y+45,133,JadeUi.WATER,String.format(java.util.Locale.ROOT,"%.3f",ClientState.formation));
+            stat("formation",left,y+33,w,JadeUi.WATER,String.format(java.util.Locale.ROOT,"%.3f",ClientState.formation));
             var food=player.getEffect(CultivationResources.NOURISHMENT.get());
-            if(food!=null) stat("food_time",x+6,y+45,130,JadeUi.JADE,food.getDuration()/20);
+            if(food!=null) stat("food_time",left,y+46,w,JadeUi.JADE,food.getDuration()/20);
+            ui.rect(left,y+58,274,1,0x35534f);
             if(FoundationBreakthrough.client.weakness()>0)
                 ui.label(Component.translatable("foundation.xiuxian.weak_time",(FoundationBreakthrough.client.weakness()+19)/20),left,y+61,274,JadeUi.GOLD,false);
             else if(ClientState.rest>0) ui.label(Component.translatable("realm.xiuxian.rest",ClientState.rest),left,y+61,274,JadeUi.GOLD,false);
             else if(full) ui.label(Component.translatable(RealmView.realm()==2?"realm.xiuxian.cap":RealmView.realm()==1?"foundation.xiuxian.full":"foundation.xiuxian.break"),left,y+61,274,JadeUi.GOLD,false);
             else if(state!=null && state.blocked()) stat("manual_gate",left,y+61,274,JadeUi.GOLD);
+        }
+        @Override void drawHover(GuiGraphics g,int mx,int my) {
+            String roots=RootChart.current();
+            if(!roots.isEmpty() && Math.abs(mx-width/2-87)<=50 && Math.abs(my-height/2+10)<=67)
+                RootLore.show(g,font,width,mx,my,roots,ClientState.foundation.grade());
         }
         @Override public boolean keyPressed(int key,int scan,int mods) {
             if(STATUS.matches(key,scan)){onClose();return true;}

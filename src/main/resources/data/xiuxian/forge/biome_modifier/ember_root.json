@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:badlands",
+    "minecraft:eroded_badlands"
+  ],
+  "features": "xiuxian:ember_root",
+  "step": "vegetal_decoration"
+}

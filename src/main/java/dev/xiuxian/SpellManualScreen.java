@@ -54,7 +54,7 @@ public class SpellManualScreen extends Screen {
       this.left = this.width / 2 - 150;
       this.top = this.height / 2 - 120;
       boolean learned = this.page == 0 ? this.state.active() : (this.state.learned() & 1 << this.page - 1) != 0;
-      Button button = Button.builder(
+      Button button = JadeButton.of(
             Component.translatable(
                learned
                   ? (this.page == 0 ? "spell.xiuxian.active" : "spell.xiuxian.learned")
@@ -71,11 +71,11 @@ public class SpellManualScreen extends Screen {
          && this.state.compatible()
          && (this.page == 0 || this.state.active() && this.meets(ManualSkillPages.find(this.manual(), this.page - 1)));
       this.addRenderableWidget(button);
-      this.addRenderableWidget(Button.builder(Component.literal("‹"), b -> {
+      this.addRenderableWidget(JadeButton.of(Component.literal("‹"), b -> {
          this.page = Math.max(0, this.page - 1);
          this.init();
       }).bounds(this.left + 20, this.top + 205, 35, 20).build());
-      this.addRenderableWidget(Button.builder(Component.literal("›"), b -> {
+      this.addRenderableWidget(JadeButton.of(Component.literal("›"), b -> {
          this.page = Math.min(this.manual().skillPageCount(), this.page + 1);
          this.init();
       }).bounds(this.left + 245, this.top + 205, 35, 20).build());

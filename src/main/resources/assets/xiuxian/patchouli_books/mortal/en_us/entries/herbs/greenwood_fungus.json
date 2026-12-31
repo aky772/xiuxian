@@ -1,0 +1,13 @@
+{
+  "name": "青木芝",
+  "icon": "xiuxian:greenwood_fungus",
+  "category": "xiuxian:herbs",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(#276455)生境$()$(br)普通森林、桦木林、黑森林、樱花树林与未积雪的针叶林。$(br2)$(#276455)辨识$()$(br)木色短柄托起宽大的翠绿伞盖，伞盖有浅色年轮。",
+      "title": "青木芝"
+    }
+  ]
+}

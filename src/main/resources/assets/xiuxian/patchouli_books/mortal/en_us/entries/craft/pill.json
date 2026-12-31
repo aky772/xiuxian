@@ -1,0 +1,17 @@
+{
+  "name": "丹方与炼丹",
+  "icon": "xiuxian:qi_gathering_pill",
+  "category": "xiuxian:craft",
+  "sortnum": 25,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "铜锭与灵石可合成灵铜，用来制作基础炼丹炉。炉子与聚气丹方可制作，配方查JEI；其他丹方可在地牢与矿井寻得。",
+      "title": "丹方与炼丹"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "放好丹方、药材、灵石与煤或木炭，再开始炼制。普通丹药需30秒，成功得丹，失败成丹渣，丹方不会消耗。$(br2)境界提高后，炼丹也会更有把握。"
+    }
+  ]
+}

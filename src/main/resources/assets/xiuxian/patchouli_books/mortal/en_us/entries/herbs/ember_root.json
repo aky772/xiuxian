@@ -1,0 +1,13 @@
+{
+  "name": "赤焰参",
+  "icon": "xiuxian:ember_root",
+  "category": "xiuxian:herbs",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "赤焰参",
+      "text": "$(#276455)三阶灵草 · 火行$()$(br2)生境：恶地、风蚀恶地。$(br2)参花分成三簇，橘红花尖形似跳动的火苗。$(br2)采下整株即可移栽。灵田中生长更快，采收有机会额外获得灵草。"
+    }
+  ]
+}

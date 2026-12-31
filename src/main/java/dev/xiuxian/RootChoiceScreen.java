@@ -14,9 +14,9 @@ final class RootChoiceScreen extends Screen {
         int x=width/2,y=height/2;
         for(int i=0;i<3;i++){
             int index=i;
-            addRenderableWidget(Button.builder(Component.literal("选择"),b->selected=index).bounds(x+90,y-65+i*52,52,20).build());
+            addRenderableWidget(JadeButton.of(Component.literal("选择"),b->selected=index).bounds(x+90,y-65+i*52,52,20).build());
         }
-        addRenderableWidget(Button.builder(Component.literal("确认灵根 · 永久绑定"),b->{
+        addRenderableWidget(JadeButton.of(Component.literal("确认灵根 · 永久绑定"),b->{
             if(selected>=0)CombatSkillKeys.send(0,selected,"");
         }).bounds(x-78,y+80,156,20).build());
     }

@@ -1,0 +1,18 @@
+{
+  "name": "赤火诀",
+  "icon": "xiuxian:scarlet_fire",
+  "category": "xiuxian:arts",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "小火球",
+      "text": "向准星投出略微下坠的火球。遇墙爆开，命中点燃目标 2 秒。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "烈焰束",
+      "text": "点按一束，蓄力每满 0.25 秒多一束。松开连射，满两秒自动释放九束，转动视角可调整方向。"
+    }
+  ]
+}

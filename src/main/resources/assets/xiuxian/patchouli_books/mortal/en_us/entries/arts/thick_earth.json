@@ -1,0 +1,18 @@
+{
+  "name": "厚土诀",
+  "icon": "xiuxian:thick_earth",
+  "category": "xiuxian:arts",
+  "sortnum": 21,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "地动",
+      "text": "脚踏实地蓄力半秒，震飞 3 格内的敌人。中途离地会中断。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "岩枪",
+      "text": "瞄准 5 格以内的方块表面，最多储存三层。每秒内连续使用，长度依次为 3、4、5 格。两秒未施放则重置。"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ public final class ForgingScreen extends AbstractContainerScreen<ForgingMenu> {
    protected void init() {
       super.init();
       this.startButton = this.addRenderableWidget(
-         Button.builder(
+         JadeButton.of(
                Component.translatable("screen.xiuxian.forging_start"), button -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, 0)
             )
             .bounds(this.leftPos + 48, this.topPos + 96, 80, 20)

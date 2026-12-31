@@ -47,7 +47,7 @@ public final class SectQuestScreen extends Screen {
          String state = row.getString("State");
          if (state.equals("available") || state.equals("ready")) {
             String verb = state.equals("available") ? "accept" : "claim";
-            Button button = Button.builder(
+            Button button = JadeButton.of(
                   Component.translatable("sect.xiuxian.quest." + verb),
                   clicked -> Cultivation.CHANNEL.sendToServer(new SectNetwork.Action(this.data.getInt("Npc"), "quest:" + verb + ":" + row.getString("Id")))
                )
@@ -58,7 +58,7 @@ public final class SectQuestScreen extends Screen {
       }
 
       this.addRenderableWidget(
-         Button.builder(
+         JadeButton.of(
                Component.translatable("sect.xiuxian.back"),
                clicked -> Cultivation.CHANNEL.sendToServer(new SectNetwork.Action(this.data.getInt("Npc"), "quest:back"))
             )

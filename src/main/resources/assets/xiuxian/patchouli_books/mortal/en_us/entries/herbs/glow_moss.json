@@ -1,0 +1,13 @@
+{
+  "name": "幽光苔",
+  "icon": "xiuxian:glow_moss",
+  "category": "xiuxian:herbs",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(#276455)生境$()$(br)繁茂洞穴、溶洞与深暗之域。可在岩石上生长，无需日光。$(br2)$(#276455)辨识$()$(br)贴地生长的深色苔簇，点缀淡紫色微光。",
+      "title": "幽光苔"
+    }
+  ]
+}

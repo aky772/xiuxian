@@ -1,0 +1,13 @@
+{
+  "name": "金纹兰",
+  "icon": "xiuxian:gold_orchid",
+  "category": "xiuxian:herbs",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "金纹兰",
+      "text": "$(#276455)二阶灵草 · 金行$()$(br2)生境：风袭丘陵、裸岩山峰。$(br2)细长兰叶间伸出金色花穗，花瓣上有细密的铜纹。$(br2)采下整株即可移栽。灵田中生长更快，采收有机会额外获得灵草。"
+    }
+  ]
+}

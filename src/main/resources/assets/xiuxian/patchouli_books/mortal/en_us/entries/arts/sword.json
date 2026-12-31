@@ -1,0 +1,33 @@
+{
+  "name": "剑法入门",
+  "icon": "minecraft:iron_sword",
+  "category": "xiuxian:arts",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "《基础养剑诀》可用空白功法、灵石、墨囊和铁锭合成。手持剑施展刺剑、扫斩。《破锋剑诀》提供突刺，可从怪物、宗门市场或任务获取。",
+      "title": "剑法入门"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "右键技能书激活。按 K 配置技能，V 切换技能栏，数字键 1 至 7 施放。可在控制设置更换按键。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "刺剑向准星方向攻击单体，扫斩攻击前方扇形区域。两招都需要主手持剑。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "破锋剑诀提供突刺，向前快速近身。墙壁和生物会阻止继续突进。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "炼气时使用基础养剑诀和破锋剑诀。筑基后可继续探索其他剑法。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "破锋剑诀可通过宗门市场、宗门任务、怪物掉落获取。突刺会在墙壁或敌人前停下。"
+    }
+  ]
+}

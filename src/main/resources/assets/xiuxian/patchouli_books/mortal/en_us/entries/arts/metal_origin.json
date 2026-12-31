@@ -1,0 +1,18 @@
+{
+  "name": "金元诀",
+  "icon": "xiuxian:metal_origin",
+  "category": "xiuxian:arts",
+  "sortnum": 17,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "金刺术",
+      "text": "两层充能，每 0.75 秒回复一层。两发至少间隔 0.2 秒，射程 20 格。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "金芒护体",
+      "text": "获得 3 秒抗性提升 I 和荆棘 II 反伤。无需穿护甲。"
+    }
+  ]
+}

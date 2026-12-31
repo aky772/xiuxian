@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:river",
+    "minecraft:beach"
+  ],
+  "features": "xiuxian:dew_lotus",
+  "step": "vegetal_decoration"
+}

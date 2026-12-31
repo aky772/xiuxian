@@ -1,0 +1,13 @@
+{
+  "name": "泽兰草",
+  "icon": "xiuxian:marsh_orchid",
+  "category": "xiuxian:herbs",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(#276455)生境$()$(br)丛林、稀疏丛林、竹林、沼泽、红树林沼泽与蘑菇岛。$(br2)$(#276455)辨识$()$(br)深绿色宽叶，细高花穗上交错排列紫色小花。",
+      "title": "泽兰草"
+    }
+  ]
+}

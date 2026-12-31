@@ -1,0 +1,18 @@
+{
+  "name": "青木诀",
+  "icon": "xiuxian:greenwood",
+  "category": "xiuxian:arts",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "木刺术",
+      "text": "向前掷出树枝，最远 10 格。命中附加 0.8 秒缓速。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "蓝花种子",
+      "text": "轻按投掷，按满半秒留在脚下。敌人接近 3 格便开花爆炸，每次有 30% 概率再次绽放。"
+    }
+  ]
+}

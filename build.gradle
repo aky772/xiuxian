@@ -61,6 +61,8 @@ minecraft {
         // applies to all the run configs below
         configureEach {
             workingDirectory project.file('run')
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', project.file('build/createSrgToMcp/output.srg').absolutePath
 
             // Recommended logging data for a userdev environment
             // The markers can be added/remove as needed separated by commas.
@@ -112,10 +114,13 @@ minecraft {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
+    if (file('../releases/Patchouli-1.20.1-85-FORGE.jar').exists()) {
+        flatDir { dirs '../releases'; content { includeGroup 'vazkii.patchouli' } }
+    }
     maven {
         name = 'JEI'
         url = 'https://maven.blamejared.com'
-        content { includeGroup 'mezz.jei' }
+        content { includeGroup 'mezz.jei'; includeGroup 'vazkii.patchouli' }
     }
     // Put repositories for dependencies here
     // ForgeGradle automatically adds the Forge maven and Maven Central for you
@@ -128,6 +133,7 @@ repositories {
 }
 
 dependencies {
+    implementation fg.deobf('vazkii.patchouli:Patchouli:1.20.1-85-FORGE')
     // Optional integration: JEI supplies these APIs only when the user installs JEI.
     compileOnly fg.deobf('mezz.jei:jei-1.20.1-common-api:15.74.0.233')
     // Specify the version of Minecraft to use.

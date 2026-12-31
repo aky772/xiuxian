@@ -1,0 +1,25 @@
+{
+  "name": "引气入门",
+  "icon": "xiuxian:qi_herb",
+  "category": "xiuxian:begin",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "先寻灵草，引气入体，再择功法修行。采药、炼器与远行时，吐纳也会继续。$(br2)按K查看境界和灵力。本书遗失后，可输入 /xiuxian guide 补领。",
+      "title": "引气入门"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "八方灵草$(br2)八类入门草药分布于不同水土，外形各异，都能助凡人引气。$(br2)左键采下整株，可以食用、移栽，或与水瓶炼成药液。先留些种在住处，日后取用更方便。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l:xiuxian:herbs/qi_herb)引气草$()可以直接服用。先做$(l:xiuxian:craft/furnace)药炉$()，将灵草炼成药液，成功的把握更大。$(br2)默认服草成功率 25%，服药液为 75%，具体以服务器配置为准。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "引气成功后进入炼气一层，自动吐纳。从三组灵根中选定一组，随后用技能书修习招式。按 K 查看修为与灵力。"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "黑神话:凡人修仙",
+  "landing_text": "$(#276455)一卷入道，万法归心。$()$(br2)初入山门，请先读$(l:xiuxian:begin/start)引气入门$()。已踏仙途，可查$(l:xiuxian:arts/equip)配招与熟练度$()，或翻阅$(l:xiuxian:forge/forge)炼器指南$()。$(br2)按 K 也可从修行面板打开本卷。",
+  "version": "1",
+  "subtitle": "五行初卷",
+  "use_resource_pack": true,
+  "book_texture": "patchouli:textures/gui/book_cyan.png",
+  "model": "patchouli:book_cyan",
+  "text_color": "263931",
+  "header_color": "704421",
+  "link_color": "11665E",
+  "link_hover_color": "99421E",
+  "nameplate_color": "FFE5A2",
+  "show_progress": false
+}

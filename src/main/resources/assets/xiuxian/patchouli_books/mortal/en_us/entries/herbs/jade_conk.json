@@ -1,0 +1,13 @@
+{
+  "name": "青髓芝",
+  "icon": "xiuxian:jade_conk",
+  "category": "xiuxian:herbs",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "青髓芝",
+      "text": "$(#276455)二阶灵草 · 木行$()$(br2)生境：森林、黑森林。$(br2)层叠的芝盖如一柄柄小扇，边缘透出翡翠色。$(br2)采下整株即可移栽。灵田中生长更快，采收有机会额外获得灵草。"
+    }
+  ]
+}

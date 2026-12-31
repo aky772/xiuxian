@@ -1,0 +1,21 @@
+{
+  "name": "药炉与药液",
+  "icon": "xiuxian:herbal_furnace",
+  "category": "xiuxian:craft",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "三、制作药炉$(br2)圆石　灵石　圆石$(br)圆石　空位　圆石$(br)圆石　营火　圆石$(br2)6圆石＋1营火＋1灵石。$(br2)药炉可由凡人制作和使用。",
+      "title": "药炉与药液"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "炼制药液$(br2)将草药与水瓶放入药炉，稍候取出对应药液。$(br2)加入辅药还可炼制：青木芝与小麦配回春药液；凝霜草与泽兰草配清宁药液；引气草与青木芝配温养药液。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "喝完药液会留下空瓶。更多配方可查 JEI。$(br2)$(l:xiuxian:begin/start)返回引气入门$()"
+    }
+  ]
+}

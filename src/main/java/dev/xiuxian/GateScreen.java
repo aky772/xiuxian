@@ -14,7 +14,7 @@ final class GateScreen extends AbstractContainerScreen<GateMenu>{
     }
     protected void init(){
         super.init();
-        confirm=addRenderableWidget(Button.builder(Component.literal("确认突破"),b->{
+        confirm=addRenderableWidget(JadeButton.of(Component.literal("确认突破"),b->{
             if(menu.ready()&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0);
         }).bounds(leftPos+52,topPos+70,90,19).build());
     }

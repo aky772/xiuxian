@@ -1,0 +1,13 @@
+{
+  "name": "寒魄莲",
+  "icon": "xiuxian:soul_lotus",
+  "category": "xiuxian:herbs",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "寒魄莲",
+      "text": "$(#276455)三阶灵草 · 水行$()$(br2)生境：积雪山坡、冰封山峰、雪原。$(br2)银蓝的花瓣高低错落，如雪地里生出的冰晶。$(br2)采下整株即可移栽。灵田中生长更快，采收有机会额外获得灵草。"
+    }
+  ]
+}

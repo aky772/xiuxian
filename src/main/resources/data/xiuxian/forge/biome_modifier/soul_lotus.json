@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:snowy_slopes",
+    "minecraft:frozen_peaks",
+    "minecraft:snowy_plains"
+  ],
+  "features": "xiuxian:soul_lotus",
+  "step": "vegetal_decoration"
+}

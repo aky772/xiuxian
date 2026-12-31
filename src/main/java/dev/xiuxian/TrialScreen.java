@@ -31,7 +31,7 @@ public final class TrialScreen extends Screen {
    protected void init() {
       this.x = (this.width - 280) / 2;
       this.y = (this.height - 190) / 2;
-      Button b = Button.builder(
+      Button b = JadeButton.of(
             Component.translatable(this.data.getBoolean("Running") ? "trial.xiuxian.next" : "trial.xiuxian.enter"),
             v -> this.action(this.data.getBoolean("Running") ? "next" : "enter")
          )
@@ -41,7 +41,7 @@ public final class TrialScreen extends Screen {
          ? !this.data.getBoolean("Fighting") && this.data.getInt("Passed") < this.data.getInt("Limit")
          : this.data.getBoolean("Allowed");
       this.addRenderableWidget(b);
-      this.addRenderableWidget(Button.builder(Component.translatable(this.data.getBoolean("Running") ? "trial.xiuxian.exit" : "gui.cancel"), v -> {
+      this.addRenderableWidget(JadeButton.of(Component.translatable(this.data.getBoolean("Running") ? "trial.xiuxian.exit" : "gui.cancel"), v -> {
          if (this.data.getBoolean("Running")) {
             this.action("exit");
          } else {

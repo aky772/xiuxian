@@ -1,0 +1,13 @@
+{
+  "name": "凝露莲",
+  "icon": "xiuxian:dew_lotus",
+  "category": "xiuxian:herbs",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "凝露莲",
+      "text": "$(#276455)二阶灵草 · 水行$()$(br2)生境：河岸、沙滩。$(br2)蓝白花瓣托着一滴凝露。沿着沙岸寻找低矮的莲叶。$(br2)采下整株即可移栽。灵田中生长更快，采收有机会额外获得灵草。"
+    }
+  ]
+}

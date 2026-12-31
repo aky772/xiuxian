@@ -3,6 +3,7 @@ package dev.xiuxian;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.MenuType;
@@ -53,10 +54,10 @@ public class Xiuxian {
       "xiuxian",
       () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.xiuxian"))
-            .withTabsAfter(CreativeModeTabs.BUILDING_BLOCKS)
+            .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
             .icon(() -> new ItemStack(CultivationResources.STONE.get()))
             .displayItems((parameters, output) -> {
-               ITEMS.getEntries().stream().filter(e->group(e.get())==0).sorted(Comparator.comparing(entry -> entry.getId().getPath())).forEach(entry -> output.accept(entry.get()));
+               ITEMS.getEntries().stream().filter(e->group(e.get())==Group.GENERAL).sorted(Comparator.comparing(entry -> entry.getId().getPath())).forEach(entry -> output.accept(entry.get()));
 
                for (TalismanKind kindx : TalismanKind.values()) {
                   output.accept(kindx.output(true));
@@ -76,25 +77,48 @@ public class Xiuxian {
    public static final RegistryObject<MenuType<FurnaceMenu>> FURNACE_MENU;
 
    static final RegistryObject<MenuType<GateMenu>> GATE_MENU=MENUS.register("qi_gate",()->IForgeMenuType.create(GateMenu::new));
-   static final RegistryObject<CreativeModeTab> DROP_TAB=TABS.register("drops",()->CreativeModeTab.builder()
-      .title(Component.literal("修仙 · 掉落物")).icon(()->new ItemStack(Beasts.material("jade_scale")))
-      .displayItems((a,o)->ITEMS.getEntries().stream().filter(e->group(e.get())==3).forEach(e->o.accept(e.get()))).build());
-   static int group(Item item){
-      if(item instanceof SpawnEggItem)return 4;
-      if(item==FoundationContent.MARROW.get() || Beasts.MATERIALS.values().stream().anyMatch(v->v.get()==item))return 3;
-      if(item instanceof FoundationItems.ManualItem || item instanceof SwordItems.ArtBook || item instanceof TechniqueItem || item==FoundationItems.BLANK.get())return 1;
-      if(item instanceof net.minecraft.world.item.ArmorItem||item instanceof net.minecraft.world.item.SwordItem||item instanceof net.minecraft.world.item.DiggerItem||item instanceof net.minecraft.world.item.BowItem||item instanceof net.minecraft.world.item.ShieldItem)return 2;
-      return 0;
+   enum Group { GENERAL, SWORD, GEAR, DROPS, EGGS, SPELL, INNER, HERBS, DUNGEON }
+
+   static Group group(Item item) {
+      if (item instanceof SpawnEggItem) return Group.EGGS;
+      if (item instanceof FoundationItems.ManualItem book) return book.manual.sword() ? Group.SWORD : Group.SPELL;
+      if (item instanceof SwordItems.ArtBook) return Group.SWORD;
+      if (item instanceof TechniqueItem) return Group.INNER;
+      if (item instanceof BlockItem placed) {
+         Block block = placed.getBlock();
+         if (block instanceof QiHerb) return Group.HERBS;
+         if (block instanceof XuanYueContent.GlyphBlock || block == SwordTrials.GATE.get()
+            || block == SwordTrials.LINTEL.get() || block == RuinBosses.ALTAR.get()
+            || block == SwordImmortalEncounter.SEAL.get() || block == QinglanEncounters.SEAL.get()
+            || block == XuanYueContent.GATE.get()) return Group.DUNGEON;
+      }
+      if (item == FoundationContent.MARROW.get() || Beasts.MATERIALS.values().stream().anyMatch(v -> v.get() == item))
+         return Group.DROPS;
+      if (item instanceof net.minecraft.world.item.ArmorItem || item instanceof net.minecraft.world.item.SwordItem
+         || item instanceof net.minecraft.world.item.DiggerItem || item instanceof net.minecraft.world.item.BowItem
+         || item instanceof net.minecraft.world.item.ShieldItem) return Group.GEAR;
+      return Group.GENERAL;
    }
-   static final RegistryObject<CreativeModeTab> BOOK_TAB=TABS.register("manuals",()->CreativeModeTab.builder()
-      .title(Component.literal("修仙 · 功法")).icon(()->new ItemStack(FoundationItems.MANUALS.get("basic_sword").get()))
-      .displayItems((a,o)->ITEMS.getEntries().stream().filter(e->group(e.get())==1).forEach(e->o.accept(e.get()))).build());
-   static final RegistryObject<CreativeModeTab> GEAR_TAB=TABS.register("equipment",()->CreativeModeTab.builder()
-      .title(Component.literal("修仙 · 装备")).icon(()->new ItemStack(ForgingContent.SWORDS.values().iterator().next().get()))
-      .displayItems((a,o)->ITEMS.getEntries().stream().filter(e->group(e.get())==2).forEach(e->o.accept(e.get()))).build());
+
+   private static RegistryObject<CreativeModeTab> category(String id, Group group, String title, Supplier<Item> icon) {
+      return TABS.register(id, () -> CreativeModeTab.builder()
+         .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
+         .title(Component.literal("修仙 · " + title)).icon(() -> new ItemStack(icon.get()))
+         .displayItems((params, output) -> ITEMS.getEntries().stream().map(RegistryObject::get)
+            .filter(item -> group(item) == group).forEach(item -> output.accept(item))).build());
+   }
+
+   static final RegistryObject<CreativeModeTab> BOOK_TAB = category("manuals", Group.SWORD, "剑法", () -> FoundationItems.MANUALS.get("basic_sword").get());
+   static final RegistryObject<CreativeModeTab> SPELL_TAB = category("spells", Group.SPELL, "术法", () -> FoundationItems.MANUALS.get("metal_origin").get());
+   static final RegistryObject<CreativeModeTab> INNER_TAB = category("inner", Group.INNER, "内功", () -> CultivationResources.MANUAL_1.get());
+   static final RegistryObject<CreativeModeTab> HERB_TAB = category("herbs", Group.HERBS, "药草", () -> RareHerbs.GOLD.block.get().asItem());
+   static final RegistryObject<CreativeModeTab> DUNGEON_TAB = category("dungeons", Group.DUNGEON, "副本方块", () -> RuinBosses.ALTAR_ITEM.get());
+   static final RegistryObject<CreativeModeTab> DROP_TAB = category("drops", Group.DROPS, "掉落物", () -> Beasts.material("jade_scale"));
+   static final RegistryObject<CreativeModeTab> GEAR_TAB = category("equipment", Group.GEAR, "装备", () -> ForgingContent.SWORDS.values().iterator().next().get());
 
    public Xiuxian() {
       IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+      bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) -> event.enqueueWork(HealthBands::enableTopTier));
       FxParticles.TYPES.register(bus);
       ChineseArchitecture.register(bus);
       QinglanWorldgen.register(bus);
@@ -129,6 +153,7 @@ public class Xiuxian {
    }
 
    static {
+      RareHerbs.register();
       for (HerbKind kind : HerbKind.values()) {
          RegistryObject<Block> block = BLOCKS.register(kind.id, () -> new QiHerb(kind));
          HERBS.put(kind, block);

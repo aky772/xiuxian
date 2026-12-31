@@ -44,9 +44,10 @@ final class CultivationHud {
         int y=9-Math.round(4*(1-alpha));
         var ui=new JadeUi(g,mc.font,alpha*.94f);
         ui.frame(9,y,148,50);
-        ui.diamond(20,y+11,3,JadeUi.GOLD);
+        ui.cloud(94,y+12,1,0x41736a);
+        ui.diamond(20,y+11,4,JadeUi.GOLD);
         ui.diamond(20,y+11,1,0x15302d);
-        ui.label(RealmView.title(),28,y+7,82,JadeUi.IVORY,false);
+        ui.label(RealmView.title(),28,y+7,62,JadeUi.IVORY,false);
         ui.label(Component.literal((int)Math.min(100,ratio*100)+"%"),132,y+7,34,JadeUi.JADE,true);
         ui.meter(17,y+19,132,displayedProgress,JadeUi.JADE);
         ui.label(Component.translatable("screen.xiuxian.mana",(int)mana,(int)state.maximum()),17,y+28,132,JadeUi.WATER,false);

@@ -34,7 +34,7 @@ final class XuanYueScreen extends Screen {
    protected void init() {
       this.left = (this.width - 300) / 2;
       this.top = (this.height - 220) / 2;
-      Button expedition = Button.builder(
+      Button expedition = JadeButton.of(
             Component.translatable(this.state.getBoolean("Preparing") ? "xuanyue.xiuxian.preparing" : "xuanyue.xiuxian.expedition"), b -> {
                b.active = false;
                Cultivation.CHANNEL.sendToServer(new XuanYueContent.Action(2));
@@ -44,14 +44,14 @@ final class XuanYueScreen extends Screen {
          .build();
       expedition.active = this.state.getBoolean("Eligible") && !this.state.getBoolean("Preparing");
       this.addRenderableWidget(expedition);
-      Button legacy = Button.builder(Component.translatable("xuanyue.xiuxian.legacy"), b -> {
+      Button legacy = JadeButton.of(Component.translatable("xuanyue.xiuxian.legacy"), b -> {
          b.active = false;
          Cultivation.CHANNEL.sendToServer(new XuanYueContent.Action(0));
       }).bounds(this.left + 140, this.top + 177, 70, 20).build();
       legacy.active = this.state.getBoolean("Eligible") && !this.state.getBoolean("Preparing");
       this.addRenderableWidget(legacy);
       this.addRenderableWidget(
-         Button.builder(Component.translatable("gui.cancel"), b -> this.onClose()).bounds(this.left + 215, this.top + 177, 70, 20).build()
+         JadeButton.of(Component.translatable("gui.cancel"), b -> this.onClose()).bounds(this.left + 215, this.top + 177, 70, 20).build()
       );
    }
 

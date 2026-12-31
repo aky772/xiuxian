@@ -1,0 +1,18 @@
+{
+  "name": "玄水诀",
+  "icon": "xiuxian:dark_water",
+  "category": "xiuxian:arts",
+  "sortnum": 19,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "水流弹",
+      "text": "按住凝聚，右手每秒发射一枚水弹，最多五发。自动寻敌时优先敌对生物，其次其他生物，最后玩家。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "漩涡",
+      "text": "瞄准 16 格以内的方块，按满半秒形成 3×3 漩涡，持续 3 秒，将受击目标拖向中央。"
+    }
+  ]
+}

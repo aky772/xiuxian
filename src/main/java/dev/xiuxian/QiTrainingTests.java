@@ -10,6 +10,48 @@ import net.minecraftforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public class QiTrainingTests {
     @GameTest(template="empty")
+    public static void bands(GameTestHelper h) {
+        var p=new net.minecraftforge.common.util.FakePlayer(h.getLevel(),new GameProfile(UUID.randomUUID(),"HeartTest")) {
+            @Override public boolean isInvulnerableTo(net.minecraft.world.damagesource.DamageSource source) {return false;}
+        };
+        p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(2000);
+        p.setHealth(2000);
+        h.assertTrue(p.getHealth()==2000 && HealthBands.tier(p.getHealth())==7,"purple health");
+        p.hurt(p.damageSources().genericKill(),1000);
+        h.assertTrue(p.getHealth()==1000 && HealthBands.tier(p.getHealth())==6,"blue health "+p.getHealth());
+        int i=0;
+        for(int limit : new int[]{20,50,100,200,500,1000,2000}) {
+            i++;
+            h.assertTrue(HealthBands.tier(limit)==i && HealthBands.hearts(limit)==10,"full tier "+i);
+            if(i<7) h.assertTrue(HealthBands.tier(limit+.1f)==i+1,"threshold "+i);
+        }
+        p.setHealth(20);
+        p.setAbsorptionAmount(4);
+        h.assertTrue(HealthBands.tier(p.getHealth())==1 && HealthBands.hearts(p.getAbsorptionAmount())==2,"absorption");
+        for(var herb : RareHerbs.values()) {
+            var block=herb.block.get();
+            h.assertTrue(block.asItem() instanceof net.minecraft.world.item.BlockItem &&
+                block.defaultBlockState().getValue(QiHerb.AGE)==0,herb.id);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void handbook(GameTestHelper h){
+        var p=FakePlayerFactory.get(h.getLevel(),new GameProfile(UUID.randomUUID(),"BookTest"));
+        var login=new net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent(p);
+        GuideBook.firstJoin(login);
+        GuideBook.firstJoin(login);
+        h.assertTrue(vazkii.patchouli.common.book.BookRegistry.INSTANCE.books.containsKey(GuideBook.ID),"Patchouli registry");
+        var stack=GuideBook.create();
+        h.assertTrue(!stack.isEmpty()&&stack.getCount()==1&&stack.hasTag()&&
+            "xiuxian:mortal".equals(stack.getTag().getString("patchouli:book")),"patchouli book");
+        h.assertTrue(p.getInventory().countItem(stack.getItem())==1&&!GuideBook.needsBook(p),"only once");
+        h.assertTrue(p.getInventory().countItem(net.minecraft.world.item.Items.WRITTEN_BOOK)==0,"no vanilla guides");
+        h.succeed();
+    }
+
+    @GameTest(template="empty")
     public static void spike(GameTestHelper h){
         var p=caster(h,"metal_origin");
         var e=foe(h,4);
@@ -259,7 +301,7 @@ public class QiTrainingTests {
     }
 
     @GameTest(template="empty")
-    public static void tabs(GameTestHelper h){CreativeTabGameTests.tabIsVisibleOnFirstPageAndContainsModItems(h);}
+    public static void tabs(GameTestHelper h){CreativeTabGameTests.tabOrderAndContents(h);}
     @GameTest(template="empty")
     public static void materials(GameTestHelper h){
         for(int n=1;n<=5;n++){

@@ -19,7 +19,7 @@ public class AlchemyScreen extends AbstractContainerScreen<AlchemyMenu> {
    protected void init() {
       super.init();
       this.addRenderableWidget(
-         Button.builder(
+         JadeButton.of(
                Component.translatable("screen.xiuxian.start_alchemy"), b -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, 0)
             )
             .bounds(this.leftPos + 45, this.topPos + 94, 90, 20)

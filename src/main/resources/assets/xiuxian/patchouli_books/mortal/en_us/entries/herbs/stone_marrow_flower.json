@@ -1,0 +1,13 @@
+{
+  "name": "石髓花",
+  "icon": "xiuxian:stone_marrow_flower",
+  "category": "xiuxian:herbs",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(#276455)生境$()$(br)冰封、尖峭、裸岩山峰，以及风袭丘陵、沙砾丘陵和风袭森林。$(br2)$(#276455)辨识$()$(br)灰绿色厚叶围成莲座，上方开金黄色小花。",
+      "title": "石髓花"
+    }
+  ]
+}

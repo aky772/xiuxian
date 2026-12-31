@@ -45,7 +45,7 @@ public final class SectScreen extends Screen {
    }
 
    private void button(Component text, int x, int y, int width, Runnable run) {
-      this.addRenderableWidget(Button.builder(text, b -> run.run()).bounds(this.left + x, this.top + y, width, 20).build());
+      this.addRenderableWidget(JadeButton.of(text, b -> run.run()).bounds(this.left + x, this.top + y, width, 20).build());
    }
 
    @Override
@@ -63,7 +63,7 @@ public final class SectScreen extends Screen {
             CompoundTag row = rows.getCompound(this.page * count + i);
             int y = 45 + i * 32;
             MutableComponent label = Component.translatable("sect.xiuxian.buy", row.getInt("Price"));
-            Button b = Button.builder(label, clicked -> this.action("trade:" + row.getString("Id")))
+            Button b = JadeButton.of(label, clicked -> this.action("trade:" + row.getString("Id")))
                .bounds(this.left + this.w - 110, this.top + y, 98, 20)
                .build();
             b.active = row.getInt("Remaining") > 0;

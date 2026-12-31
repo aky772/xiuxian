@@ -28,9 +28,9 @@ public class ManualScreen extends JadeScreen {
             action(Component.literal(manual.name()+" · "+(manual.sword()?"剑修":"术修")+(manual.foundation()?"":" · 1—"+manual.coverage())),
                 x-138,y-43+(i%5)*23,276,20,()->Cultivation.CHANNEL.sendToServer(new CultivationFoundation.Select(id)));
         }
-        action(Component.literal("‹"),x-138,y+80,34,20,()->{page--;populate();}).active=page>0;
+        action(Component.literal("上一页"),x-138,y+80,34,20,()->{page--;populate();}).active=page>0;
         action(Component.translatable("gui.back"),x-95,y+80,190,20,this::onClose);
-        action(Component.literal("›"),x+104,y+80,34,20,()->{page++;populate();}).active=(page+1)*5<ids.size();
+        action(Component.literal("下一页"),x+104,y+80,34,20,()->{page++;populate();}).active=(page+1)*5<ids.size();
     }
     @Override public void onClose() { leave(new ClientSetup.StatusScreen()); }
     @Override void drawHover(GuiGraphics g,int mx,int my){
@@ -41,7 +41,8 @@ public class ManualScreen extends JadeScreen {
     @Override void drawPanel(GuiGraphics g) {
         int x=width/2,y=height/2;
         ui.frame(x-151,y-112,302,224);
-        ui.label(title,x,y-100,276,JadeUi.GOLD,true);
+        ui.label(title,x,y-100,184,JadeUi.GOLD,true);
+        ui.label(Component.literal((page+1)+" / "+Math.max(1,(learned().size()+4)/5)),x+108,y-100,50,JadeUi.MUTED,true);
         var state=ClientState.foundation;
         if(state!=null) {
             ui.label(Component.translatable("message.xiuxian.roots",state.roots(),Component.translatable("roots.xiuxian.grade_"+state.grade())),x,y-88,276,JadeUi.JADE,true);

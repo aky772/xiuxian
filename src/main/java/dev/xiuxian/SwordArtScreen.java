@@ -35,7 +35,7 @@ public class SwordArtScreen extends Screen {
    protected void init() {
       this.left = this.width / 2 - 150;
       this.top = this.height / 2 - 120;
-      Button button = Button.builder(Component.translatable(this.state.known() ? "screen.xiuxian.art_known" : "screen.xiuxian.learn_art"), b -> {
+      Button button = JadeButton.of(Component.translatable(this.state.known() ? "screen.xiuxian.art_known" : "screen.xiuxian.learn_art"), b -> {
          b.active = false;
          Cultivation.CHANNEL.sendToServer(new SwordBookNetwork.Learn(this.state.id(), this.state.hand()));
       }).bounds(this.left + 78, this.top + 208, 144, 20).build();

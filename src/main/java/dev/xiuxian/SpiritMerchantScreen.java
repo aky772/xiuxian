@@ -51,7 +51,7 @@ public final class SpiritMerchantScreen extends Screen {
       for (int i = 0; i < per && this.page * per + i < rows.size(); i++) {
          CompoundTag row = rows.getCompound(this.page * per + i);
          this.addRenderableWidget(
-            Button.builder(
+            JadeButton.of(
                   Component.translatable("merchant.xiuxian.buy", row.getInt("Price")),
                   clicked -> Cultivation.CHANNEL.sendToServer(new SectNetwork.Action(this.data.getInt("Npc"), "merchant:buy:" + row.getInt("Index")))
                )
@@ -60,16 +60,16 @@ public final class SpiritMerchantScreen extends Screen {
          );
       }
 
-      this.addRenderableWidget(Button.builder(Component.literal("<"), clicked -> {
+      this.addRenderableWidget(JadeButton.of(Component.literal("<"), clicked -> {
          this.page--;
          this.rebuildWidgets();
       }).bounds(this.left + 12, this.top + this.h - 28, 34, 20).build());
-      this.addRenderableWidget(Button.builder(Component.literal(">"), clicked -> {
+      this.addRenderableWidget(JadeButton.of(Component.literal(">"), clicked -> {
          this.page++;
          this.rebuildWidgets();
       }).bounds(this.left + 50, this.top + this.h - 28, 34, 20).build());
       this.addRenderableWidget(
-         Button.builder(Component.translatable("gui.done"), clicked -> this.onClose()).bounds(this.left + this.w - 98, this.top + this.h - 28, 86, 20).build()
+         JadeButton.of(Component.translatable("gui.done"), clicked -> this.onClose()).bounds(this.left + this.w - 98, this.top + this.h - 28, 86, 20).build()
       );
    }
 

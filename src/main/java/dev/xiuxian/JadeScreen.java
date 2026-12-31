@@ -46,14 +46,7 @@ abstract class JadeScreen extends Screen {
             if(acceptsInput()) click.run();
         },supplier -> supplier.get()) {
             @Override protected void renderWidget(GuiGraphics g,int mx,int my,float partial) {
-                boolean focus=active && isHoveredOrFocused();
-                int edge=!active?0x354849:focus?JadeUi.GOLD:0x589688;
-                int left=getX(),top=getY();
-                ui.rect(left,top,w,h,edge);
-                ui.rect(left+1,top+1,w-2,h-2,!active?0x182627:focus?0x275447:0x163b37);
-                if(focus) ui.diamond(left+6,top+h/2,2,JadeUi.GOLD);
-                ui.label(getMessage(),left+w/2,top+(h-8)/2,w-20,
-                    !active?0x869895:focus?JadeUi.GOLD:JadeUi.IVORY,true);
+                JadeButton.draw(ui,this);
             }
         });
     }

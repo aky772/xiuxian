@@ -1,0 +1,13 @@
+{
+  "name": "结丹与后续境界",
+  "icon": "xiuxian:qi_herb",
+  "category": "xiuxian:begin",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "筑基之后，按 K 打开境界路线查看结丹进度。结丹后可用五个技能槽。元婴与化神目前只展示后续路线。",
+      "title": "结丹与后续境界"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "碧潮草",
+  "icon": "xiuxian:tide_herb",
+  "category": "xiuxian:herbs",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(#276455)生境$()$(br)河岸、海滩、石岸及海岛陆地。生长在岸上，不生长在水下。$(br2)$(#276455)辨识$()$(br)蓝绿色带状长叶向一侧弯曲，轮廓像起伏的波浪。",
+      "title": "碧潮草"
+    }
+  ]
+}

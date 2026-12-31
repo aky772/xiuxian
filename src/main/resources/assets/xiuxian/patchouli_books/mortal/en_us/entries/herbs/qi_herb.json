@@ -1,0 +1,13 @@
+{
+  "name": "引气草",
+  "icon": "xiuxian:qi_herb",
+  "category": "xiuxian:herbs",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(#276455)生境$()$(br)平原、向日葵平原与草甸。$(br2)$(#276455)辨识$()$(br)青绿色茎叶，顶端为浅蓝白色星形花。",
+      "title": "引气草"
+    }
+  ]
+}

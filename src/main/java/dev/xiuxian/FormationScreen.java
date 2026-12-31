@@ -22,7 +22,7 @@ public final class FormationScreen extends AbstractContainerScreen<FormationMenu
    protected void init() {
       super.init();
       this.toggle = this.addRenderableWidget(
-         Button.builder(Component.translatable("formation.xiuxian.enable"), b -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, 0))
+         JadeButton.of(Component.translatable("formation.xiuxian.enable"), b -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, 0))
             .bounds(this.leftPos + 43, this.topPos + 140, 100, 20)
             .build()
       );

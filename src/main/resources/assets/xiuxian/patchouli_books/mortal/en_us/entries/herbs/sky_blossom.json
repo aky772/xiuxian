@@ -1,0 +1,13 @@
+{
+  "name": "建木心花",
+  "icon": "xiuxian:sky_blossom",
+  "category": "xiuxian:herbs",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "建木心花",
+      "text": "$(#276455)三阶灵草 · 木行$()$(br2)生境：丛林、竹林。$(br2)翠绿的星形花冠包住一颗明亮的浅金花心。$(br2)采下整株即可移栽。灵田中生长更快，采收有机会额外获得灵草。"
+    }
+  ]
+}

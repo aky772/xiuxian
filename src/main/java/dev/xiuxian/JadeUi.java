@@ -28,11 +28,24 @@ record JadeUi(GuiGraphics g, Font font, float opacity) {
             diamond(a==x?a+3:a-3,b==y?b+3:b-3,1,0xb79b66);
         }
     }
+    void cloud(int x,int y,int direction,int color){
+        for(int i=0;i<3;i++){
+            int dx=x+direction*(i*6);
+            rect(dx-3,y-i,7,1,color);
+            rect(dx-1,y-i-1,4,1,color);
+        }
+        rect(x+direction*5-8,y+2,17,1,color);
+    }
     void meter(int x,int y,int width,double fraction,int color) {
+        diamond(x-1,y+2,2,0xb29363);
+        diamond(x+width,y+2,2,0xb29363);
         rect(x,y,width,5,0x30494a);
         int fill=(int)Math.round(width*Math.max(0,Math.min(1,fraction)));
         rect(x,y,fill,5,color);
-        if(fill>1) rect(x+fill-2,y,2,5,IVORY);
+        if(fill>1){
+            rect(x,y+3,fill,2,0x326666);
+            rect(x+fill-2,y,2,5,IVORY);
+        }
         for(int i=1;i<4;i++) rect(x+width*i/4,y,1,2,0x24403c);
     }
     void label(Component msg,int x,int y,int limit,int color,boolean centered) {

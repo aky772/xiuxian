@@ -1,0 +1,13 @@
+{
+  "name": "凝霜草",
+  "icon": "xiuxian:frost_herb",
+  "category": "xiuxian:herbs",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(#276455)生境$()$(br)雪原、冰刺之地、积雪针叶林、雪林与积雪山坡。$(br2)$(#276455)辨识$()$(br)银白色细长尖叶，中央有冰蓝色晶状花苞。",
+      "title": "凝霜草"
+    }
+  ]
+}

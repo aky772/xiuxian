@@ -27,6 +27,14 @@ public final class SkillBarHud {
       float a=alpha(now);
       if(a<.04)return;
       int count=CombatSkillKeys.count(),left=(width-count*28)/2,y=height-68+Math.round(6*(1-a));
+      var jade=new JadeUi(g,mc.font,a);
+      jade.rect(left-5,y+12,count*28+8,1,0xb99b67);
+      for(int side:new int[]{-1,1}){
+         int anchor=side<0?left-6:left+count*28+4;
+         jade.diamond(anchor,y+12,3,JadeUi.GOLD);
+         jade.diamond(anchor,y+12,1,0x143334);
+         jade.cloud(anchor+side*7,y+12,side,0x69998a);
+      }
       for(int i=0;i<count;i++){
          int x=left+28*i;
          String id=CombatSkillKeys.skillAt(i);
@@ -34,6 +42,16 @@ public final class SkillBarHud {
          g.fill(x,y,x+26,y+26,color(s==null?0x49655f:0xbf985a,a));
          g.fill(x+1,y+1,x+25,y+25,color(0x102421,a*.96f));
          if(s!=null){
+            int tone=switch(s.family()){
+                case "metal_origin" -> 0xffdf9f;
+                case "greenwood" -> 0x83e4ad;
+                case "dark_water" -> 0x78d6ff;
+                case "scarlet_fire" -> 0xff8657;
+                case "thick_earth" -> 0xe4ac6d;
+                default -> JadeUi.IVORY;
+            };
+            jade.rect(x+5,y,16,1,tone);
+            jade.diamond(x+13,y,2,tone);
             g.renderItem(ClientSkillState.icon(s),x+5,y+2);
             if(a<1)g.fill(x+4,y+1,x+22,y+19,color(0x102421,1-a));
             String name=ClientSkillState.name(s);
