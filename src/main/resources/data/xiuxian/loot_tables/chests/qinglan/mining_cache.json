@@ -25,7 +25,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "xiuxian:earth_vein_marrow",
+          "name": "xiuxian:spirit_stone_tier_2",
           "weight": 2,
           "functions": [
             {

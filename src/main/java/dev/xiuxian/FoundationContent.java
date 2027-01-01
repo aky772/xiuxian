@@ -33,9 +33,8 @@ public final class FoundationContent {
    public static final RegistryObject<Block> PLANT = Xiuxian.BLOCKS.register("condensing_fruit_plant", FoundationContent.FruitPlant::new);
    public static final RegistryObject<Item> SEED = Xiuxian.ITEMS.register("condensing_fruit_seed", () -> new BlockItem(PLANT.get(), new Properties()));
    public static final RegistryObject<Item> FRUIT = Xiuxian.ITEMS.register("condensing_fruit", () -> new Item(new Properties()));
-   public static final RegistryObject<Item> MARROW = Xiuxian.ITEMS.register("earth_vein_marrow", () -> new Item(new Properties()));
    public static final RegistryObject<Item> PILL = Xiuxian.ITEMS.register("foundation_pill", FoundationContent.Pill::new);
-   public static final RegistryObject<Item> FORMULA = Xiuxian.ITEMS.register("foundation_formula", () -> new Item(new Properties().stacksTo(1)));
+   public static final RegistryObject<Item> FORMULA = Xiuxian.ITEMS.register("foundation_formula", () -> new FormulaPage(4));
    public static final RegistryObject<Item> TEST_PILL = Xiuxian.ITEMS.register("foundation_completion_test_pill", FoundationTestPill::new);
 
    public static void register() {
@@ -110,32 +109,8 @@ public final class FoundationContent {
 
       @Override
       public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand h) {
-         if (!l.isClientSide && (!FoundationBreakthrough.eligible(p) || FoundationBreakthrough.medicine(p))) {
-            p.displayClientMessage(Component.translatable("foundation.xiuxian.cannot_eat"), true);
-            return InteractionResultHolder.fail(p.getItemInHand(h));
-         } else {
-            p.startUsingItem(h);
-            return InteractionResultHolder.consume(p.getItemInHand(h));
-         }
-      }
-
-      @Override
-      public int getUseDuration(ItemStack s) {
-         return 32;
-      }
-
-      @Override
-      public UseAnim getUseAnimation(ItemStack s) {
-         return UseAnim.EAT;
-      }
-
-      @Override
-      public ItemStack finishUsingItem(ItemStack s, Level l, LivingEntity e) {
-         if (e instanceof ServerPlayer p && FoundationBreakthrough.takeMedicine(p) && !p.getAbilities().instabuild) {
-            s.shrink(1);
-         }
-
-         return s;
+         if(p instanceof ServerPlayer server)GateMenu.open(server);
+         return InteractionResultHolder.sidedSuccess(p.getItemInHand(h),l.isClientSide);
       }
    }
 }

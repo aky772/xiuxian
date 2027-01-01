@@ -47,7 +47,7 @@ public class BeastRenderer extends MobRenderer<SpiritBeast, BeastRenderer.Model>
                .texOffs(
                   name.startsWith("fang") ? 0 : (name.equals("horn") ? 8 : (name.startsWith("tusk") ? 16 : 0)),
                   !name.startsWith("fang") && !name.equals("horn") && !name.startsWith("tusk")
-                     ? (name.equals("armor") ? 40 : (name.equals("head") ? 24 : 0))
+                     ? (name.startsWith("petal") ? 50 : name.equals("armor") ? 40 : (name.equals("head") ? 24 : 0))
                      : 44
                )
                .addBox((float)(-w) / 2.0F, (float)(-h) / 2.0F, (float)(-d) / 2.0F, (float)w, (float)h, (float)d),
@@ -58,6 +58,18 @@ public class BeastRenderer extends MobRenderer<SpiritBeast, BeastRenderer.Model>
       static LayerDefinition layer(BeastKind kind) {
          MeshDefinition mesh = new MeshDefinition();
          PartDefinition root = mesh.getRoot();
+         if(kind==BeastKind.PEACH){
+            box(root,"head",0,7,0,9,8,8);
+            box(root,"body",0,15,0,6,9,5);
+            box(root,"armor",0,19,0,10,4,8);
+            for(int side:new int[]{-1,1}){
+               box(root,"branch"+side,side*6,4,0,4,3,3);
+               box(root,"petal"+side,side*6,2,0,5,4,5);
+               box(root,"leg_"+side+"_0",side*4,14,0,3,7,3);
+               box(root,"leg_"+side+"_1",side*2,22,0,3,4,3);
+            }
+            return LayerDefinition.create(mesh,64,64);
+         }
          boolean snake = kind == BeastKind.VIPER || kind == BeastKind.PYTHON || kind == BeastKind.BONE_SERPENT;
          int bodyW = kind == BeastKind.KING ? 14 : (kind == BeastKind.PYTHON ? 12 : (kind == BeastKind.VIPER ? 5 : (kind == BeastKind.RABBIT ? 6 : 10)));
          int bodyH = snake ? 4 : (kind == BeastKind.SPIDER ? 5 : 8);

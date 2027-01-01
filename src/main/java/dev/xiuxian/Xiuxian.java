@@ -76,11 +76,14 @@ public class Xiuxian {
    public static final RegistryObject<BlockEntityType<FurnaceEntity>> FURNACE_ENTITY;
    public static final RegistryObject<MenuType<FurnaceMenu>> FURNACE_MENU;
 
+   static final RegistryObject<MenuType<MeridianMenu>> MERIDIANS=MENUS.register("meridians",()->IForgeMenuType.create(MeridianMenu::new));
+   static final RegistryObject<Item> PIAOMIAO=ITEMS.register("piaomiao_lu",()->new Item(new Item.Properties().stacksTo(1)));
    static final RegistryObject<MenuType<StarMenu>> STAR_MENU=MENUS.register("inner_stars",()->IForgeMenuType.create(StarMenu::new));
    static final RegistryObject<MenuType<GateMenu>> GATE_MENU=MENUS.register("qi_gate",()->IForgeMenuType.create(GateMenu::new));
    enum Group { GENERAL, SWORD, GEAR, DROPS, EGGS, SPELL, INNER, HERBS, DUNGEON }
 
    static Group group(Item item) {
+      if(item==PIAOMIAO.get())return Group.DROPS;
       if (item instanceof SpawnEggItem) return Group.EGGS;
       if (item instanceof FoundationItems.ManualItem book) return book.manual.sword() ? Group.SWORD : Group.SPELL;
       if (item instanceof SwordItems.ArtBook) return Group.SWORD;
@@ -93,7 +96,7 @@ public class Xiuxian {
             || block == SwordImmortalEncounter.SEAL.get() || block == QinglanEncounters.SEAL.get()
             || block == XuanYueContent.GATE.get()) return Group.DUNGEON;
       }
-      if (item == FoundationContent.MARROW.get() || Beasts.MATERIALS.values().stream().anyMatch(v -> v.get() == item))
+      if (item instanceof Souls.Orb || Beasts.MATERIALS.values().stream().anyMatch(v -> v.get() == item))
          return Group.DROPS;
       if (item instanceof net.minecraft.world.item.ArmorItem || item instanceof net.minecraft.world.item.SwordItem
          || item instanceof net.minecraft.world.item.DiggerItem || item instanceof net.minecraft.world.item.BowItem
@@ -155,6 +158,11 @@ public class Xiuxian {
 
    static {
       RareHerbs.register();
+      for (String id : java.util.List.of("jade_roof","ember_masonry","cloud_lattice")) {
+         var material=BLOCKS.register(id,()->new Block(net.minecraft.world.level.block.state.BlockBehaviour.Properties
+            .copy(net.minecraft.world.level.block.Blocks.STONE_BRICKS).lightLevel(s->id.equals("cloud_lattice")?12:0)));
+         ITEMS.register(id,()->new net.minecraft.world.item.BlockItem(material.get(),new Item.Properties()));
+      }
       InnerArts.register();
       RealmPills.register();
       for (HerbKind kind : HerbKind.values()) {

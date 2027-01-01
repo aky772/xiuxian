@@ -135,7 +135,9 @@ public final class SectVillageProcessor extends StructureProcessor {
          } else if (crop && plot(context.seed(), current.pos().below())) {
             int pick = Math.floorMod(mix(context.seed() ^ current.pos().asLong() ^ 14461L), 16);
             BlockState next;
-            if (pick < 8) {
+            if(pick==0 && Math.floorMod(mix(current.pos().asLong()),2)==0){
+               next=FoundationContent.PLANT.get().defaultBlockState().setValue(FoundationContent.FruitPlant.AGE,3);
+            } else if (pick < 8) {
                next = Xiuxian.HERBS
                   .get(HerbKind.values()[pick])
                   .get()

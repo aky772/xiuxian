@@ -591,7 +591,7 @@ public final class FormationEntity extends BlockEntity implements WorldlyContain
    @Override
    public void setItem(int slot, ItemStack stack) {
       this.items.set(slot, stack);
-      stack.setCount(Math.min(stack.getMaxStackSize(), this.getMaxStackSize()));
+      if(!stack.isEmpty())stack.setCount(Math.min(stack.getCount(),Math.min(stack.getMaxStackSize(),this.getMaxStackSize())));
       this.invalidate();
       this.setChanged();
    }

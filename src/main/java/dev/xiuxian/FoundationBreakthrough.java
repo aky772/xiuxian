@@ -175,7 +175,7 @@ public final class FoundationBreakthrough {
       }).decoder(b -> new FoundationBreakthrough.Attempt()).consumerMainThread((m, c) -> {
          ServerPlayer p = c.get().getSender();
          if (p != null) {
-            attempt(p, p.getRandom().nextDouble());
+            GateMenu.open(p);
          }
 
          c.get().setPacketHandled(true);

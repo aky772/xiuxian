@@ -378,6 +378,117 @@ public class QiTrainingTests {
         });
     }
     @GameTest(template="empty")
+    public static void formulaLearning(GameTestHelper h){
+        var p=caster(h,"basic_sword");
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        for(int i=0;i<5;i++){
+            var page=i==4?FoundationContent.FORMULA.get():Alchemy.item(FormulaPage.IDS.get(i)+"_formula");
+            p.setItemInHand(hand,new ItemStack(page));
+            page.use(p.level(),p,hand);
+            h.assertTrue(FormulaPage.knows(p,i)&&p.getMainHandItem().isEmpty(),"learn "+i);
+            p.setItemInHand(hand,new ItemStack(page));
+            page.use(p.level(),p,hand);
+            h.assertTrue(p.getMainHandItem().getCount()==1,"duplicate");
+        }
+        var copy=caster(h,"basic_sword");
+        CultivationFoundation.clone(p,copy);
+        h.assertTrue(FormulaPage.mask(copy)==31,"persistent formulas");
+        for(var kind:BeastKind.values())h.assertTrue((Souls.forKind(kind)==net.minecraft.world.item.Items.AIR)==(kind.health<28),kind.id);
+        h.assertTrue(Souls.ALL.size()==11,"eleven souls");
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void meridians(GameTestHelper h){
+        var p=caster(h,"basic_sword");
+        h.assertTrue(MeridianMenu.earned(9,0)==15&&MeridianMenu.earned(9,1)==20&&MeridianMenu.earned(9,9)==40,"points");
+        var menu=new MeridianMenu(1,p.getInventory(),null);
+        h.assertTrue(menu.clickMenuButton(p,0)&&!menu.clickMenuButton(p,0)&&ArtDamage.bonus(p,false)==1,"spending");
+        h.assertTrue(!menu.clickMenuButton(p,5),"sect only");
+        var tag=InnerArts.data(p);tag.putUUID("SectId",UUID.randomUUID());CultivationFoundation.save(p,tag);
+        h.assertTrue(!menu.clickMenuButton(p,5),"status cannot claim");
+        var first=new MeridianMenu(2,p.getInventory(),true);
+        first.removed(p);
+        h.assertTrue(!first.clickMenuButton(p,5)&&!new MeridianMenu(3,p.getInventory(),null).clickMenuButton(p,6),"missed");
+        var other=caster(h,"basic_sword");
+        var t=InnerArts.data(other);t.putUUID("SectId",UUID.randomUUID());CultivationFoundation.save(other,t);
+        var gift=new MeridianMenu(4,other.getInventory(),true);
+        h.assertTrue(gift.clickMenuButton(other,5)&&!gift.clickMenuButton(other,6)&&other.getInventory().countItem(InnerArts.SWORD.get())==1,"only one");
+        h.assertTrue(ArtDamage.factor(false,100,0,0,0)==1&&Math.abs(ArtDamage.factor(true,100,10,0,.69)-1.07)<.00001&&ArtDamage.factor(true,100,10,0,.71)==1,"critical");
+        h.assertTrue(Math.abs(ArtDamage.factor(false,100,10,5,0)-1.155)<.00001,"elemental");
+        var z=foe(h,2);
+        for(var slot:net.minecraft.world.entity.EquipmentSlot.values())z.setItemSlot(slot,ItemStack.EMPTY);
+        z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(20);
+        float hp=z.getHealth();
+        ArtDamage.spell(p,z,10,"火");
+        h.assertTrue(Math.abs(hp-z.getHealth()-8)<.001,"half armor "+(hp-z.getHealth()));
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void stoneConservation(GameTestHelper h){
+        var p=caster(h,"basic_sword");
+        var pos=p.blockPosition().east();
+        h.getLevel().setBlockAndUpdate(pos,Formations.PLATE.get().defaultBlockState());
+        var plate=(FormationEntity)h.getLevel().getBlockEntity(pos);
+        plate.assignOwner(p.getUUID());
+        for(var stone:java.util.List.of(CultivationResources.STONE.get(),CultivationResources.STONE_2.get())){
+            for(int amount:new int[]{1,7,63,64}){
+                p.getInventory().clearContent();
+                p.getInventory().setItem(9,new ItemStack(stone,amount));
+                var menu=new FormationMenu(1,p.getInventory(),plate,new net.minecraft.world.inventory.SimpleContainerData(5));
+                menu.quickMoveStack(p,2);
+                h.assertTrue(plate.getItem(1).getCount()==amount&&p.getInventory().countItem(stone)==0,"deposit "+amount);
+                menu.removed(p);
+                var second=new FormationMenu(2,p.getInventory(),plate,new net.minecraft.world.inventory.SimpleContainerData(5));
+                second.quickMoveStack(p,1);
+                h.assertTrue(plate.getItem(1).isEmpty()&&p.getInventory().countItem(stone)==amount,"withdraw");
+                p.getInventory().clearContent();
+                second.setCarried(new ItemStack(stone,amount));
+                second.clicked(1,0,net.minecraft.world.inventory.ClickType.PICKUP,p);
+                second.clicked(1,0,net.minecraft.world.inventory.ClickType.PICKUP,p);
+                h.assertTrue(second.getCarried().getCount()==amount&&plate.getItem(1).isEmpty(),"click");
+            }
+        }
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void records(GameTestHelper h){
+        for(var k:DungeonKind.values()){
+            var level=h.getLevel();
+            var boss=DungeonBosses.TYPES.get(k).get().create(level);
+            var table=level.getServer().getLootData().getLootTable(boss.getLootTable());
+            var params=new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY,boss)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,boss.position())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.DAMAGE_SOURCE,level.damageSources().genericKill())
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.ENTITY);
+            h.assertTrue(table.getRandomItems(params).stream().filter(s->s.is(Xiuxian.PIAOMIAO.get())).mapToInt(ItemStack::getCount).sum()==1,k.id);
+        }
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void foundationFurnace(GameTestHelper h){
+        var p=caster(h,"basic_sword");
+        Cultivation.save(p,new CultivationProgress(9,Cultivation.progressBase()*9));
+        var pos=p.blockPosition().east();
+        h.getLevel().setBlockAndUpdate(pos,Alchemy.FURNACE.get().defaultBlockState());
+        var e=(AlchemyEntity)h.getLevel().getBlockEntity(pos);
+        e.setItem(1,new ItemStack(FoundationContent.FRUIT.get(),2));
+        e.setItem(3,new ItemStack(CultivationResources.STONE_2.get(),2));
+        e.setItem(4,new ItemStack(net.minecraft.world.item.Items.COAL));
+        e.setItem(6,new ItemStack(Xiuxian.HERB_ITEMS.get(HerbKind.WOOD).get(),4));
+        e.setItem(7,new ItemStack(Xiuxian.HERB_ITEMS.get(HerbKind.STONE).get(),4));
+        h.assertTrue(!e.start(p,4),"unlearned formula");
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        p.setItemInHand(hand,new ItemStack(FoundationContent.FORMULA.get()));
+        FoundationContent.FORMULA.get().use(p.level(),p,hand);
+        h.assertTrue(e.start(p,4)&&e.chance==.70&&e.totalTicks==300,"foundation brew");
+        for(int i=0;i<299;i++)AlchemyEntity.tick(h.getLevel(),pos,e.getBlockState(),e);
+        h.assertTrue(e.pending.is(FoundationContent.PILL.get())&&e.getItem(5).isEmpty(),"early output");
+        AlchemyEntity.tick(h.getLevel(),pos,e.getBlockState(),e);
+        h.assertTrue(e.pending.isEmpty()&&!e.getItem(5).isEmpty(),"output at tick 300");
+        h.succeed();
+    }
+    @GameTest(template="empty")
     public static void qiGates(GameTestHelper h) {
         var p=FakePlayerFactory.get(h.getLevel(),new GameProfile(UUID.randomUUID(),"QiCheck"));
         CultivationFoundation.ensure(p);
@@ -415,7 +526,11 @@ public class QiTrainingTests {
         }
         Cultivation.addProgress(p,Integer.MAX_VALUE);
         h.assertTrue(!FoundationBreakthrough.attempt(p,0),"pill required");
-        h.assertTrue(FoundationBreakthrough.takeMedicine(p)&&FoundationBreakthrough.attempt(p,.99)&&FoundationBreakthrough.founded(p),"foundation");
+        var last=new GateMenu(3,p.getInventory(),9,saved);
+        last.materials.setItem(0,new ItemStack(FoundationContent.PILL.get()));
+        h.assertTrue(!last.clickMenuButton(p,0),"missing souls");
+        for(int i=1;i<=last.herbs;i++)last.materials.setItem(i,new ItemStack(last.expected(i),last.count));
+        h.assertTrue(last.clickMenuButton(p,0)&&FoundationBreakthrough.founded(p)&&last.materials.isEmpty()&&!last.clickMenuButton(p,0),"foundation");
         h.succeed();
     }
 }

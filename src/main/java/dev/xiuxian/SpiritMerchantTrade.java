@@ -32,8 +32,7 @@ public final class SpiritMerchantTrade {
       new SpiritMerchantTrade.Catalog(Talismans.CINNABAR.get(), 2, 3),
       new SpiritMerchantTrade.Catalog(CultivationResources.PILL.get(), 1, 6),
       new SpiritMerchantTrade.Catalog(FoundationContent.FRUIT.get(), 1, 12),
-      new SpiritMerchantTrade.Catalog(FoundationContent.SEED.get(), 1, 38),
-      new SpiritMerchantTrade.Catalog(FoundationContent.MARROW.get(), 1, 30)
+      new SpiritMerchantTrade.Catalog(FoundationContent.SEED.get(), 1, 38)
    );
 
    static List<SpiritMerchantTrade.Offer> offers(ServerPlayer player, SpiritMerchant merchant) {

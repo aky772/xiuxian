@@ -40,6 +40,7 @@ import net.minecraft.world.phys.Vec3;
 public class SpiritBeast extends Monster {
    private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(SpiritBeast.class, EntityDataSerializers.INT);
    public final BeastKind kind;
+   private final PeachSeeds petals;
    private int cooldown = 40;
    private int windup;
    private int recovery;
@@ -54,6 +55,7 @@ public class SpiritBeast extends Monster {
    public SpiritBeast(EntityType<? extends Monster> type, Level level, BeastKind kind) {
       super(type, level);
       this.kind = kind;
+      petals=kind==BeastKind.PEACH?new PeachSeeds():null;
       if (kind == BeastKind.SPIDER) {
          this.navigation = new WallClimberNavigation(this, level);
       }
@@ -129,6 +131,7 @@ public class SpiritBeast extends Monster {
    @Override
    public void tick() {
       super.tick();
+      if(kind==BeastKind.PEACH && level() instanceof net.minecraft.server.level.ServerLevel server)petals.tick(this,server);
       if (!this.level().isClientSide) {
          if (this.venomCooldown > 0) {
             this.venomCooldown--;
@@ -416,6 +419,12 @@ public class SpiritBeast extends Monster {
    @Override
    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
       super.dropCustomDeathLoot(source, looting, recentlyHit);
+      if(kind.health>=28 && random.nextFloat()<(kind.health<40?.3f:.4f))
+         spawnAtLocation(Souls.forKind(kind));
+      if(kind==BeastKind.PEACH){
+         drop("peach_branch",1+random.nextInt(2));
+         chance("peach_blossom",.15f);
+      }
       switch (this.kind) {
          case SPIDER:
             this.drop("frost_silk", 1 + this.random.nextInt(2));
@@ -452,7 +461,6 @@ public class SpiritBeast extends Monster {
             break;
          case PYTHON:
             this.drop("jade_scale", 2 + this.random.nextInt(2));
-            this.drop("python_sinew", 1);
             this.drop("beast_marrow", 1);
             break;
          case BONE_SERPENT:
@@ -473,11 +481,9 @@ public class SpiritBeast extends Monster {
          case WOLF:
             this.drop("wolf_pelt", 1);
             this.drop("wolf_brush_hair", 1 + this.random.nextInt(2));
-            this.chance("azure_fang", 0.5F);
             break;
          case VIPER:
             this.drop("viper_fang", 1);
-            this.chance("venom_sac", 0.4F);
             break;
          case ASH_HOUND:
             this.spawnAtLocation(new ItemStack(Items.ROTTEN_FLESH, 1 + this.random.nextInt(2)));

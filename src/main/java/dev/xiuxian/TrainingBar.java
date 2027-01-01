@@ -80,6 +80,7 @@ final class TrainingBar {
                 var p=c.get().getSender();
                 if(p!=null&&p.isAlive()&&!p.isSpectator()){
                     switch(m.action){
+                        case 9 -> MeridianMenu.open(p);
                         case 7 -> StarMenu.open(p);
                         case 8 -> RealmPills.cross(p);
                         case 4 -> GateMenu.open(p);
@@ -120,7 +121,10 @@ final class TrainingBar {
         int cost=dash?18:sweep?10:5;
         long now=p.level().getGameTime();
         var data=CultivationFoundation.data(p);
-        if(data.getLong("Until"+s.id())>now||data.getLong("SwordGlobalUntil")>now)return false;
+        if(data.getLong("Until"+s.id())>now||data.getLong("SwordGlobalUntil")>now){
+            p.displayClientMessage(Component.translatable("message.xiuxian.art_cooldown"),true);
+            return false;
+        }
         if(!CultivationFoundation.spendMana(p,cost)){
             p.displayClientMessage(Component.translatable("message.xiuxian.not_enough_mana"),true);return false;
         }
@@ -154,7 +158,7 @@ final class TrainingBar {
             var delta=e.getBoundingBox().getCenter().subtract(eye);
             if(sweep?delta.normalize().dot(dir)<.259:!e.getBoundingBox().inflate(.45).clip(eye,eye.add(dir.scale(reach))).isPresent()&&!e.getBoundingBox().inflate(.45).contains(eye))continue;
             float dmg=(float)(SwordCombat.attackBase(p,e)*(dash?1.8:sweep?1.2:1.5)*QiTraining.multiplier(p,art)*FoundationBreakthrough.power(p)*ForgingEffects.swordDamageMultiplier(p.getMainHandItem(),e));
-            if(e.hurt(p.damageSources().playerAttack(p),dmg)){
+            if(e.hurt(p.damageSources().playerAttack(p),ArtDamage.resolve(p,dmg,false,""))){
                 hit=true;
                 p.setLastHurtMob(e);
                 ForgingEffects.onSwordHit(p,e);

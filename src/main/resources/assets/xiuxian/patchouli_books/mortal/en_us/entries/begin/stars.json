@@ -10,9 +10,9 @@
       "text": "按 K 进入内功页，放入剑心诀或沧海诀。只能同时运转一本。取出即停止，进度分别保留。原有吐纳诀仍右键学习。$(br2)剑心诀强化剑击暴击和体魄。每点体魄增加 1 点生命。沧海诀增加灵力上限和回复。"
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "xiuxian:sword_heart",
-      "recipe2": "xiuxian:spirit_ocean"
+      "type": "patchouli:text",
+      "title": "初入宗门",
+      "text": "加入宗门后，从剑心诀和沧海诀中选取一本。仅首次入宗出现选择窗口，关闭即放弃，退宗或转宗均不再提供。$(br2)宗门藏书阁每日轮换出售两种心法。四个副本首领各掉落一本飘渺录。"
     },
     {
       "type": "patchouli:text",

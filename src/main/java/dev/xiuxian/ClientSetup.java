@@ -131,6 +131,7 @@ public class ClientSetup {
          MenuScreens.register(Alchemy.MENU.get(), AlchemyScreen::new);
          MenuScreens.register(ForgingContent.MENU.get(), ForgingScreen::new);
          MenuScreens.register(SpiritualFarming.MENU.get(), SpiritKitchenScreen::new);
+         MenuScreens.register(Xiuxian.MERIDIANS.get(),MeridianScreen::new);
          MenuScreens.register(Xiuxian.STAR_MENU.get(),StarScreen::new);
          MenuScreens.register(Xiuxian.GATE_MENU.get(),GateScreen::new);
          MenuScreens.register(Talismans.MENU.get(), TalismanScreen::new);
@@ -215,10 +216,11 @@ public class ClientSetup {
         @Override protected void init() {
             super.init();
             int x=width/2, y=height/2;
-            action(Component.translatable("screen.xiuxian.manuals"),x-137,y+80,65,21,()->leave(new ManualScreen()));
-            action(Component.literal("内功"),x-67,y+80,65,21,()->CombatSkillKeys.send(7,0,""));
-            action(Component.translatable("screen.xiuxian.skill_bar"),x+3,y+80,65,21,()->leave(new SkillBarScreen()));
-            action(Component.translatable("realm.xiuxian.path"),x+73,y+80,65,21,()->leave(new RealmScreen(this)));
+            action(Component.translatable("screen.xiuxian.manuals"),x-137,y+80,52,21,()->leave(new ManualScreen()));
+            action(Component.literal("内功"),x-81,y+80,52,21,()->CombatSkillKeys.send(7,0,""));
+            action(Component.translatable("screen.xiuxian.skill_bar"),x-25,y+80,52,21,()->leave(new SkillBarScreen()));
+            action(Component.translatable("realm.xiuxian.path"),x+31,y+80,52,21,()->leave(new RealmScreen(this)));
+            action(Component.literal("属性"),x+87,y+80,52,21,()->CombatSkillKeys.send(9,0,""));
             Cultivation.CHANNEL.sendToServer(new CultivationFoundation.Refresh());
         }
         private static String decimal(double n) { return String.format(java.util.Locale.ROOT,"%.1f",n); }

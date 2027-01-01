@@ -38,7 +38,7 @@ enum RealmPills {
         var first=a.block.get().asItem();var second=b.block.get().asItem();
         if(x.getCount()<count||y.getCount()<count||!(x.is(first)&&y.is(second)||x.is(second)&&y.is(first)))return false;
         x.shrink(count);y.shrink(count);c.getItem(1).shrink(main);c.getItem(4).shrink(1);
-        c.elapsed=0;c.totalTicks=1200;c.chance=1;c.pending=new ItemStack(item.get());c.setChanged();
+        c.elapsed=0;c.totalTicks=300;c.chance=FormulaPage.rate(p);c.pending=new ItemStack(item.get());c.setChanged();
         return true;
     }
     static int ceiling(Player p,int level){

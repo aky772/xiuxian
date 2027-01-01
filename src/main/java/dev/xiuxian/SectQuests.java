@@ -36,7 +36,6 @@ public final class SectQuests {
       new SectQuests.Definition("deliver_qi_pill", SectQuests.Type.DELIVER, "xiuxian:qi_gathering_pill", 2, 16, 2, false, 0),
       new SectQuests.Definition("deliver_spirit_copper", SectQuests.Type.DELIVER, "xiuxian:spirit_copper_ingot", 4, 15, 2, false, 0),
       new SectQuests.Definition("hunt_ash_hound", SectQuests.Type.KILL, "xiuxian:ash_hound", 4, 14, 2, false, 0),
-      new SectQuests.Definition("foundation_marrow", SectQuests.Type.DELIVER, "xiuxian:earth_vein_marrow", 2, 30, 5, true, 1),
       new SectQuests.Definition("foundation_guardian", SectQuests.Type.KILL, "xiuxian:xuanyue_talisman", 3, 36, 6, true, 1)
    );
 

@@ -179,7 +179,7 @@ public final class FoundationCombat {
    static float magicDamage(ServerPlayer p, FoundationSkills.Definition def) {
       ManualDefinition m = CultivationFoundation.active(p);
       return (float)(
-         ((double)def.value() + (double)RealmProgression.layer(p) * 0.8) * SpiritRoots.damage(p,element(def))
+         (ArtDamage.bonus(p,true)+(double)def.value() + (double)RealmProgression.layer(p) * 0.8) * SpiritRoots.damage(p,element(def))
             * ManualPractice.power(p)
             * (m == null ? 1.0 : 1.0 + (double)m.qualityTier() * 0.1)
             * FoundationBreakthrough.power(p)
@@ -267,7 +267,7 @@ public final class FoundationCombat {
             power *= 1.25;
          }
 
-         SwordCombat.strike(p, target, sword.art, power);
+         SwordCombat.strike(p, target, sword.art, power,element(def));
          if (target.getHealth() + target.getAbsorptionAmount() < before) {
             rewardSword(p,sword,def);
             debuff(p, target, def, target.position());
@@ -293,7 +293,7 @@ public final class FoundationCombat {
       boolean hit=false;
       for (LivingEntity target : enemies(p, p.position(), (double)def.radius(), 6)) {
          float before = target.getHealth() + target.getAbsorptionAmount();
-         SwordCombat.strike(p, target, "sweep", (double)def.value());
+         SwordCombat.strike(p, target, "sweep", (double)def.value(),element(def));
          if (target.getHealth() + target.getAbsorptionAmount() < before) {
             hit=true;
             debuff(p, target, def, p.position());
@@ -309,7 +309,7 @@ public final class FoundationCombat {
    private static boolean magicHit(ServerPlayer p, LivingEntity target, FoundationSkills.Definition def, Vec3 center) {
       if (!SwordCombat.validTarget(p, target) || !p.hasLineOfSight(target) || p.distanceToSqr(target) > 1024.0) {
          return false;
-      } else if (!target.hurt(p.damageSources().indirectMagic(p, p), magicDamage(p, def))) {
+      } else if (!ArtDamage.spell(p,target,magicDamage(p, def),element(def))) {
          return false;
       } else {
          p.setLastHurtMob(target);

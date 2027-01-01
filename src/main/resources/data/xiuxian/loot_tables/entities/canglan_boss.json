@@ -82,6 +82,16 @@
           ]
         }
       ]
+    },
+    {
+      "name": "xiuxian_piaomiao",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiuxian:piaomiao_lu"
+        }
+      ]
     }
   ]
 }

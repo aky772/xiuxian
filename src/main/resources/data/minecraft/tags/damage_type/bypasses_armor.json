@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "xiuxian:formation_assault"
+    "xiuxian:formation_assault",
+    "xiuxian:art_magic",
+    "xiuxian:metal_spike",
+    "xiuxian:flame_pulse"
   ]
 }

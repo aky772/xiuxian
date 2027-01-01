@@ -101,7 +101,7 @@ final class SpiritRoots {
         String a=pair(r);
         return switch(r.length()){
             case 1->"天灵根 · "+r+"系熟练度 +50%，同系法伤随境界 +10% 至 +50%，"+next(r,2)+"系 ×0.7";
-            case 2->feeds(a)?a.charAt(0)+"生"+a.charAt(1)+" · 回复 ×1.2，"+a.charAt(1)+"系 ×1.05":a.charAt(0)+"克"+a.charAt(1)+" · 回复与"+a.charAt(1)+"系伤害 ×0.9，另有机缘";
+            case 2->feeds(a)?a.charAt(0)+"生"+a.charAt(1)+" · 回复 ×1.2，"+a.charAt(1)+"系 ×1.05":a.charAt(0)+"克"+a.charAt(1)+" · 回复与"+a.charAt(1)+"系伤害 ×0.9";
             case 3->"三灵根 · 三气平衡，无额外增减";
             case 4->"四灵根 · 灵力杂糅，五行法术伤害 ×0.8";
             case 5->"五灵根 · 五气同修，修炼速度 ×0.5";

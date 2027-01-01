@@ -121,7 +121,7 @@ final class NatureArts {
             &&clip(p,center,e.getBoundingBox().getCenter()).getType()==HitResult.Type.MISS);
     }
     private static boolean hit(ServerPlayer p,LivingEntity e,float damage){
-        if(!e.hurt(p.damageSources().indirectMagic(p,p),damage))return false;
+        if(!ArtDamage.spell(p,e,damage,"五行"))return false;
         p.setLastHurtMob(e);
         return true;
     }

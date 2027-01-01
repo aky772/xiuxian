@@ -356,10 +356,13 @@ public final class SwordCombat {
 
       double weapon = player.getMainHandItem().getItem() instanceof SwordItem sword ? (double)sword.getDamage() : 0.0;
       double enchantment = (double)EnchantmentHelper.getDamageBonus(player.getMainHandItem(), target.getMobType());
-      return Math.max(0.0, attribute.getValue() - equipped) + (weapon + enchantment) * Cultivation.SWORD_WEAPON_SCALE.get();
+      return ArtDamage.bonus(player,false)+Math.max(0.0, attribute.getValue() - equipped) + (weapon + enchantment) * Cultivation.SWORD_WEAPON_SCALE.get();
    }
 
    static boolean strike(ServerPlayer p, LivingEntity victim, String art, double power) {
+      return strike(p,victim,art,power,"");
+   }
+   static boolean strike(ServerPlayer p,LivingEntity victim,String art,double power,String element){
       if (validTarget(p, victim) && p.hasLineOfSight(victim) && !(p.distanceToSqr(victim) > 900.0)) {
          double multiplier = switch (art) {
             case "pierce" -> 1.4;
@@ -398,7 +401,7 @@ public final class SwordCombat {
                * ForgingEffects.swordDamageMultiplier(p.getMainHandItem(), victim)
          );
          p.getPersistentData().putBoolean("xiuxian_forging_projectile_hit", true);
-         boolean hit = victim.hurt(p.damageSources().playerAttack(p), damage);
+         boolean hit = victim.hurt(p.damageSources().playerAttack(p), ArtDamage.resolve(p,damage,false,element));
          p.getPersistentData().remove("xiuxian_forging_projectile_hit");
          if (hit) {
             p.setLastHurtMob(victim);

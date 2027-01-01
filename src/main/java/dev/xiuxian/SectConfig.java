@@ -50,7 +50,6 @@ public final class SectConfig {
       add(b, "iron_pick", 6, 4);
       add(b, "foundation_fruit", 18, 8);
       add(b, "foundation_seed", 72, 1);
-      add(b, "foundation_marrow", 54, 4);
       add(b, "foundation_formula", 90, 1);
       add(b, "foundation_pill", 252, 1);
       add(b, "contribution_stone_5", 8, 12);

@@ -13,18 +13,11 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid="xiuxian")
 public final class RealmRewards {
-    @SubscribeEvent
-    public static void attack(LivingHurtEvent e){
-        if(e.getSource().is(DamageTypes.PLAYER_ATTACK) && e.getSource().getEntity() instanceof ServerPlayer p
-            && (p.getMainHandItem().getItem() instanceof SwordItem || p.getPersistentData().getBoolean("xiuxian_forging_projectile_hit")))
-            e.setAmount(InnerArts.swordDamage(p,e.getAmount()));
-    }
-
     static int boss(LivingEntity e){
         if(e instanceof AncientSoul soul)return soul.tier()==7?300:900;
         if(e instanceof SwordImmortalBoss || e instanceof EnderDragon || e instanceof WitherBoss)return 900;
         if(e instanceof DungeonBoss b)return b.roomId()<0?900:0; // real rooms settle once for all members
-        return e.getType()==Beasts.TYPES.get(BeastKind.KING).get()?300:0;
+        return 0;
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void death(LivingDeathEvent e){

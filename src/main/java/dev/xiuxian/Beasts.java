@@ -59,10 +59,28 @@ public final class Beasts {
                )
                .add(Attributes.FOLLOW_RANGE, 24.0)
                .add(Attributes.FLYING_SPEED, 0.5)
-               .add(Attributes.ARMOR, kind != BeastKind.BOAR && kind != BeastKind.CINDER_BOAR ? (kind == BeastKind.KING ? 7.0 : 0.0) : 4.0)
+               .add(Attributes.ARMOR, kind==BeastKind.EAGLE?3.0:kind==BeastKind.PEACH?2.0:kind != BeastKind.BOAR && kind != BeastKind.CINDER_BOAR ? (kind == BeastKind.KING ? 7.0 : 0.0) : 4.0)
                .build()
          );
       }
+   }
+
+   // V3.1 places the ice cavern at Y=142. Keep legacy limits in vanilla worlds.
+   static boolean habitat(BeastKind kind, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.core.BlockPos pos) {
+      var key = level.getBiome(pos).unwrapKey().orElse(null);
+      if (key != null && key.location().getNamespace().equals("xiuxian")) {
+         if (WuxingCourts.protectedAt(level.getLevel(), pos)) return false;
+         var zone = key.location().getPath();
+         if (kind == BeastKind.KING)
+            return zone.equals("frostmarrow_cavern") || zone.equals("blade_stone_forest") || zone.equals("eye_of_earth");
+         if (kind == BeastKind.SPIDER)
+            return zone.equals("taibai_peak") || zone.equals("frostmarrow_cavern") || zone.equals("guixu_island");
+         if (zone.equals("cangming_sea") && !SpiritBeast.nearWater(level,pos)) return false;
+         if (kind == BeastKind.WOLF && (zone.equals("lingxi_valley") || zone.equals("sakura_fields")))
+            return Monster.isDarkEnoughToSpawn(level,pos,level.getRandom());
+         return true;
+      }
+      return (kind != BeastKind.KING || pos.getY()<40) && (kind != BeastKind.SPIDER || pos.getY()<90);
    }
 
    static void placements(SpawnPlacementRegisterEvent event) {
@@ -73,8 +91,7 @@ public final class Beasts {
             Types.MOTION_BLOCKING_NO_LEAVES,
             (t, l, r, p, random) -> l.getDifficulty() != Difficulty.PEACEFUL
                   && Mob.checkMobSpawnRules(t, l, r, p, random)
-                  && (kind != BeastKind.KING || p.getY() < 40)
-                  && (kind != BeastKind.SPIDER || p.getY() < 90)
+                  && habitat(kind,l,p)
                   && (kind != BeastKind.EAGLE || p.getY() >= 75 && l.canSeeSky(p))
                   && (kind != BeastKind.KING || random.nextInt(16) == 0)
                   && (kind != BeastKind.PYTHON || random.nextInt(24) == 0 && SpiritBeast.nearWater(l, p))
@@ -88,6 +105,7 @@ public final class Beasts {
    }
 
    static {
+      Souls.register();
       for (BeastKind kind : BeastKind.values()) {
          RegistryObject<EntityType<SpiritBeast>> type = ENTITIES.register(
             kind.id,
@@ -101,14 +119,12 @@ public final class Beasts {
       }
 
       for (String id : List.of(
-         "spirit_horn",
+         "peach_branch","peach_blossom","spirit_horn",
          "wolf_pelt",
          "wolf_brush_hair",
-         "azure_fang",
          "rockhide_plate",
          "curved_tusk",
          "viper_fang",
-         "venom_sac",
          "frost_silk",
          "frost_gland",
          "wind_feather",
@@ -118,14 +134,13 @@ public final class Beasts {
          "thick_rock_plate",
          "king_tusk",
          "jade_scale",
-         "python_sinew",
          "beast_marrow",
          "ashen_hide",
          "bone_scale",
          "cinder_tusk",
          "toad_gall"
       )) {
-         MATERIALS.put(id, Xiuxian.ITEMS.register(id, () -> new Item(new Properties())));
+         MATERIALS.put(id, Xiuxian.ITEMS.register(id, () -> Souls.material(id)));
       }
    }
 }

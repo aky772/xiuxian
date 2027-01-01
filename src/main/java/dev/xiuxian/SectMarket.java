@@ -20,7 +20,6 @@ public final class SectMarket {
          ArrayList<SectMarket.Offer> all = new ArrayList<>();
          add(all, "foundation_fruit", SectRole.PLANT, FoundationContent.FRUIT.get(), 1, "foundation_fruit", true);
          add(all, "foundation_seed", SectRole.PLANT, FoundationContent.SEED.get(), 1, "foundation_seed", true);
-         add(all, "foundation_marrow", SectRole.ALCHEMY, FoundationContent.MARROW.get(), 1, "foundation_marrow", true);
          add(all, "foundation_formula", SectRole.ALCHEMY, FoundationContent.FORMULA.get(), 1, "foundation_formula", true);
          add(all, "foundation_pill", SectRole.ALCHEMY, FoundationContent.PILL.get(), 1, "foundation_pill", true);
 
@@ -85,6 +84,8 @@ public final class SectMarket {
       }
 
       ArrayList<SectMarket.Offer> all = new ArrayList<>(common);
+      boolean heart=((sect.day()+sect.context.id().hashCode())&1)==0;
+      add(all,heart?"inner_heart":"inner_ocean",SectRole.LIBRARY,heart?InnerArts.SWORD.get():InnerArts.MANA.get(),1,"skill_book",true);
       add(all,"sect_skill_book",SectRole.LIBRARY,FoundationItems.MANUALS.get(TrainingBar.BOOKS.contains(sect.manual)?sect.manual:"basic_sword").get(),1,"skill_book",true);
       add(all,"dash_book",SectRole.LIBRARY,FoundationItems.MANUALS.get("piercing_sword").get(),1,"skill_book",true);
       ManualDefinition higher = ManualDefinition.find(ManualDefinition.find(sect.manual).family() + "_foundation");

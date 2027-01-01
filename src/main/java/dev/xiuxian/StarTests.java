@@ -96,7 +96,7 @@ public class StarTests {
             h.assertTrue(!c.start(p),"no fuel");
             c.setItem(4,new ItemStack(Items.COAL));
             h.assertTrue(c.start(p) && !c.start(p) && c.pending.is(f.item.get()) && c.isEmpty(),"recipe "+f.title);
-            c.elapsed=1199;
+            h.assertTrue(c.chance==.85 && c.totalTicks==300,"brew rate");c.chance=1;c.elapsed=299;
             AlchemyEntity.tick(h.getLevel(),c.getBlockPos(),c.getBlockState(),c);
             h.assertTrue(c.getItem(5).is(f.item.get()),"output");
         }

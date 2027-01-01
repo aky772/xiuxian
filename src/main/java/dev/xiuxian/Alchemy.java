@@ -65,7 +65,7 @@ public final class Alchemy {
       }
 
       for (String id : List.of("qi_gathering", "healing", "cleansing", "nourishing")) {
-         ITEMS.put(id + "_formula", Xiuxian.ITEMS.register(id + "_formula", () -> new Item(new Properties().stacksTo(1))));
+         ITEMS.put(id + "_formula", Xiuxian.ITEMS.register(id + "_formula", () -> new FormulaPage(FormulaPage.IDS.indexOf(id))));
       }
 
       ITEMS.put("pill_residue", Xiuxian.ITEMS.register("pill_residue", () -> new Item(new Properties())));

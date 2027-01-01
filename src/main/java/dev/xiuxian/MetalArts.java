@@ -74,7 +74,7 @@ public final class MetalArts {
         boolean hit=false;
         if(c.entity()!=null){
             var type=p.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(NEEDLE);
-            hit=c.entity().hurt(new DamageSource(type,p,p),s.damage);
+            hit=ArtDamage.spell(p,c.entity(),s.damage,"金",new DamageSource(type,p,p));
             if(hit)p.setLastHurtMob(c.entity());
         }
         QiTraining.gain(p,"金0",8,hit?4:1);

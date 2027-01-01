@@ -73,7 +73,7 @@ final class StarScreen extends AbstractContainerScreen<StarMenu> {
             String bonus=menu.kind()==1?"暴击 "+InnerArts.BODY[n]+"% · 暴伤 +"+InnerArts.CRIT[n]+"% · 体魄 +"+InnerArts.BODY[n]:
                 menu.kind()==2?"灵力 +"+InnerArts.POOL[n]+"% · 回复 +"+InnerArts.REGEN[n]+"%":"请先装备心法";
             g.renderComponentTooltip(font,java.util.List.of(Component.literal(InnerArts.STARS[i]+" · "+InnerArts.LIMIT[n]+" 熟练度"),
-                Component.literal(bonus),Component.literal((i<4?"灵石":"二阶灵石")+" ×"+InnerArts.COST[i])),x,y);
+                Component.literal(bonus)),x,y);
         }
     }
 }

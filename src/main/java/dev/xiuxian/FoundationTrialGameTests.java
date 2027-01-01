@@ -113,20 +113,19 @@ public final class FoundationTrialGameTests {
       p.setPos(pos.getCenter());
       h.getLevel().setBlockAndUpdate(pos, Alchemy.FURNACE.get().defaultBlockState());
       AlchemyEntity e = (AlchemyEntity)h.getLevel().getBlockEntity(pos);
-      e.setItem(0, new ItemStack(FoundationContent.FORMULA.get()));
+      CultivationFoundation.data(p).putInt("KnownPills",16);
       e.setItem(1, new ItemStack(FoundationContent.FRUIT.get(), 2));
-      e.setItem(2, new ItemStack(FoundationContent.MARROW.get()));
       e.setItem(3, new ItemStack(CultivationResources.STONE_2.get(), 2));
       e.setItem(4, new ItemStack(Items.COAL));
       e.setItem(6, new ItemStack(Xiuxian.HERB_ITEMS.get(HerbKind.WOOD).get(), 4));
-      h.assertTrue(!e.start(p) && e.getItem(1).getCount() == 2, "Missing fifth ingredient consumes nothing");
+      h.assertTrue(!e.start(p,4) && e.getItem(1).getCount() == 2, "Missing fifth ingredient consumes nothing");
       e.setItem(7, new ItemStack(Xiuxian.HERB_ITEMS.get(HerbKind.STONE).get(), 4));
-      h.assertTrue(e.start(p) && Math.abs(e.chance - 0.7) < 0.001 && e.totalTicks == 1200, "Foundation recipe starts at configured baseline");
-      h.assertTrue(e.getItem(0).getCount() == 1 && e.getItem(7).isEmpty() && !e.start(p), "Preserve formula, consume full counts, reject repeated start");
+      h.assertTrue(e.start(p,4) && Math.abs(e.chance - 0.7) < 0.001 && e.totalTicks == 300, "Foundation recipe starts at configured baseline");
+      h.assertTrue(e.getItem(0).isEmpty() && e.getItem(7).isEmpty() && !e.start(p,4), "Preserve formula, consume full counts, reject repeated start");
       CompoundTag saved = e.saveWithoutMetadata();
       AlchemyEntity restored = new AlchemyEntity(pos, e.getBlockState());
       restored.load(saved);
-      h.assertTrue(restored.totalTicks == 1200 && restored.getContainerSize() == 8, "Extended inventory and duration persisted");
+      h.assertTrue(restored.totalTicks == 300 && restored.getContainerSize() == 8, "Extended inventory and duration persisted");
       e.chance = 1.0;
 
       for (int i = 0; i < 1200; i++) {

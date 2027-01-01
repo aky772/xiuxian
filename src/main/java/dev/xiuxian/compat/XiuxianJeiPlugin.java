@@ -112,7 +112,6 @@ public class XiuxianJeiPlugin implements IModPlugin {
                pills.add(
                   new XiuxianJeiPlugin.Entry(
                      List.of(
-                        new ItemStack(Alchemy.item(f.id() + "_formula")),
                         new ItemStack((ItemLike)(f.id().equals("qi_gathering") ? Xiuxian.HERB_ITEMS.get(kind).get() : f.main()), f.mainCount()),
                         new ItemStack(f.auxiliary(), f.auxiliaryCount()),
                         new ItemStack(CultivationResources.STONE.get(), f.stones()),
@@ -128,9 +127,7 @@ public class XiuxianJeiPlugin implements IModPlugin {
       pills.add(
          new XiuxianJeiPlugin.Entry(
             List.of(
-               new ItemStack(FoundationContent.FORMULA.get()),
                new ItemStack(FoundationContent.FRUIT.get(), 2),
-               new ItemStack(FoundationContent.MARROW.get()),
                new ItemStack(CultivationResources.STONE_2.get(), 2),
                new ItemStack(Xiuxian.HERB_ITEMS.get(HerbKind.WOOD).get(), 4),
                new ItemStack(Xiuxian.HERB_ITEMS.get(HerbKind.STONE).get(), 4),

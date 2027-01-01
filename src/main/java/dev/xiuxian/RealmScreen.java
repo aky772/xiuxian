@@ -25,7 +25,7 @@ final class RealmScreen extends JadeScreen {
     private void send() {
         if (lock > 0) return;
         lock = 20;
-        if(RealmView.realm()==0 && (ClientState.level==3||ClientState.level==6)) CombatSkillKeys.send(4,0,"");
+        if(RealmView.realm()==0 && (ClientState.level==3||ClientState.level==6||ClientState.level==9)) CombatSkillKeys.send(4,0,"");
         else if (RealmView.realm()==0) Cultivation.CHANNEL.sendToServer(new FoundationBreakthrough.Attempt());
         else if (RealmView.realm()==1) {
             if(RealmView.layer()==9)Cultivation.CHANNEL.sendToServer(new GoldenCore.Attempt(true));
@@ -71,17 +71,17 @@ final class RealmScreen extends JadeScreen {
         normal.active=false;
         Component hint;
         if(realm==0) {
-            line(g,Component.translatable("foundation.xiuxian.chance",(int)Math.round(foundation.chance()*100)),-5,gold);
+            line(g,Component.translatable("foundation.xiuxian.chance",100),-5,gold);
             line(g,text("foundation_risk"),11,dim);
             hint=current<0?text("init"):foundation.weakness()>0?
                 Component.translatable("foundation.xiuxian.weak_time",(foundation.weakness()+19)/20):
                 !foundation.full()?text("train"):text(foundation.medicine()?"protected":"medicine");
             normal.active=free && foundation.full() && foundation.medicine();
-            boolean gate=(ClientState.level==3 || ClientState.level==6) && fraction>=1;
+            boolean gate=(ClientState.level==3 || ClientState.level==6 || ClientState.level==9) && fraction>=1;
             normal.setMessage(gate?Component.literal("放入突破材料"):text("try"));
             if(gate){
                 normal.active=free;
-                hint=Component.literal(ClientState.level==3?"聚气丹 ×1":"聚气丹 ×1 · 每种灵根对应草药 ×"+GateMenu.amount(state==null?0:state.roots().replace("、","").length()));
+                hint=Component.literal(ClientState.level==3?"聚气丹 ×1":(ClientState.level==9?(foundation.medicine()?"已服丹":"筑基丹 ×1")+" · 每种对应炼气元魄 ×":"聚气丹 ×1 · 每种灵根对应草药 ×")+GateMenu.amount(state==null?0:state.roots().replace("、","").length()));
             }
         } else if (!capped) {
             int layer=RealmView.layer();

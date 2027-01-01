@@ -142,7 +142,7 @@ final class WaterArts {
             Vec3 impact=box.contains(a)?a:box.clip(a,end).orElse(null);
             if(impact!=null){
                 end=impact;
-                if(target.hurt(p.damageSources().indirectMagic(p,p),b.source.damage)){
+                if(ArtDamage.spell(p,target,b.source.damage,"水")){
                     b.source.hit=true;p.setLastHurtMob(target);
                 }
             }else target=null;
@@ -178,7 +178,7 @@ final class WaterArts {
             e->valid(p,e)&&Math.abs(e.getX()-center.x)<=1.5&&Math.abs(e.getZ()-center.z)<=1.5
                 &&clip(p,center,e.getBoundingBox().getCenter()).getType()==HitResult.Type.MISS)){
             if(!pool.struck.contains(e.getUUID())){
-                if(!e.hurt(p.damageSources().indirectMagic(p,p),pool.source.damage))continue;
+                if(!ArtDamage.spell(p,e,pool.source.damage,"水"))continue;
                 pool.struck.add(e.getUUID());
                 pool.source.hit=true;
             }

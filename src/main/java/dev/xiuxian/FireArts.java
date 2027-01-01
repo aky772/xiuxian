@@ -66,7 +66,7 @@ public final class FireArts {
         if(target==null)return false;
         var source=pulse?new DamageSource(p.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(PULSE),p,p)
             :p.damageSources().indirectMagic(p,p);
-        if(!target.hurt(source,damage))return false;
+        if(!(pulse?ArtDamage.spell(p,target,damage,"火",source):ArtDamage.spell(p,target,damage,"火")))return false;
         p.setLastHurtMob(target);
         target.setSecondsOnFire(2);
         return true;

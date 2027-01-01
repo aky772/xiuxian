@@ -239,6 +239,7 @@ public final class SectNetwork {
                   } else if (deacon) {
                      String var7 = action.action;
 
+                     boolean firstVisit=SectMembership.current(player)==null&&SectMembership.last(player)==null;
                      SectMembership.Result result = switch (var7) {
                         case "join" -> SectMembership.join(player, sect);
                         case "leave" -> SectMembership.member(player, sect.context.id()) ? SectMembership.leave(player) : SectMembership.Result.EMPTY;
@@ -257,7 +258,8 @@ public final class SectNetwork {
                               .sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 16, 0.5, 0.5, 0.5, 0.0);
                         }
 
-                        open(player, npc, false);
+                        if(result==SectMembership.Result.JOINED&&firstVisit)MeridianMenu.open(player,true);
+                        else open(player, npc, false);
                      }
                   }
                }

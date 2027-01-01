@@ -93,6 +93,7 @@ public final class FoundationRewardGameTests {
          HashSet<String> allowed = new HashSet<>(chapterIds.keySet());
          allowed.add("xiuxian:spirit_stone_tier_2");
          allowed.add(primaryId);
+         allowed.add("xiuxian:piaomiao_lu");
          allowed.add(bonusId);
          HashSet<String> seenChapters = new HashSet<>();
          boolean bonusSeen = false;
@@ -110,6 +111,7 @@ public final class FoundationRewardGameTests {
                }
             }
 
+            h.assertTrue(counts.getOrDefault("xiuxian:piaomiao_lu",0)==1,"one record");
             h.assertTrue(allowed.containsAll(counts.keySet()), "No unexpected drop in " + kind.id + " table: " + counts);
             h.assertTrue(
                counts.containsKey("xiuxian:spirit_stone_tier_2") && inRange(counts.get("xiuxian:spirit_stone_tier_2"), 2, 4),
@@ -207,7 +209,7 @@ public final class FoundationRewardGameTests {
          "xuanyue",
          new FoundationRewardGameTests.Reward(
             Set.of("metal_origin", "thick_earth", "earth_metal", "metal_wood", "stone_sword"),
-            new FoundationRewardGameTests.Supply("earth_vein_marrow", 1, 2),
+            new FoundationRewardGameTests.Supply("spirit_stone_tier_2", 1, 2),
             new FoundationRewardGameTests.Supply("healing_pill", 1, 2)
          )
       );

@@ -57,8 +57,4 @@ final class InnerArts {
         CultivationFoundation.save(p,t);
         if(next==LIMIT[r+1]*10) p.displayClientMessage(net.minecraft.network.chat.Component.literal("✦ "+STARS[r]+" 已就绪 · K → 内功"),true);
     }
-    static float swordDamage(ServerPlayer p,float amount) {
-        int r=active(p,1);
-        return r>0 && p.getRandom().nextInt(100)<BODY[r] ? amount*(1.5f+CRIT[r]/100f) : amount;
-    }
 }

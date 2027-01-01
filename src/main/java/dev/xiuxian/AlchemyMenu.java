@@ -13,6 +13,7 @@ import net.minecraft.world.item.Items;
 
 public class AlchemyMenu extends AbstractContainerMenu {
    final Container container;
+   final net.minecraft.world.inventory.SimpleContainerData recipes=new net.minecraft.world.inventory.SimpleContainerData(3);
    final ContainerData data;
 
    public AlchemyMenu(int id, Inventory inv, FriendlyByteBuf buf) {
@@ -23,17 +24,18 @@ public class AlchemyMenu extends AbstractContainerMenu {
       super(Alchemy.MENU.get(), id);
       this.container = c;
       this.data = d;
-      int[][] coords = new int[][]{{8, 26}, {44, 52}, {80, 52}, {116, 52}, {8, 78}, {152, 78}, {80, 26}, {116, 26}};
+      int[][] coords = new int[][]{{139, 26}, {44, 52}, {80, 52}, {116, 52}, {8, 78}, {152, 78}, {80, 26}, {116, 26}};
 
       for (int i = 0; i < 8; i++) {
          final int slot = i;
          this.addSlot(new Slot(c, i, coords[i][0], coords[i][1]) {
             @Override
+            public boolean isActive(){return slot!=0 || hasItem();}
             public boolean mayPlace(ItemStack s) {
                return switch (slot) {
-                  case 0 -> s.is(FoundationContent.FORMULA.get()) || Alchemy.formulas().stream().anyMatch(f -> s.is(Alchemy.item(f.id() + "_formula")));
+                  case 0 -> false; // legacy page can only be withdrawn
                   case 1 -> s.is(FoundationContent.FRUIT.get()) || s.getItem() instanceof QiHerbItem;
-                  case 2 -> s.is(FoundationContent.MARROW.get()) || s.getItem() instanceof QiHerbItem || s.is(Items.WHEAT);
+                  case 2 -> s.getItem() instanceof QiHerbItem || s.is(Items.WHEAT);
                   case 3 -> s.is(CultivationResources.STONE_2.get()) || s.is(CultivationResources.STONE.get());
                   case 4 -> s.is(Items.COAL) || s.is(Items.CHARCOAL);
                   default -> false;
@@ -54,11 +56,22 @@ public class AlchemyMenu extends AbstractContainerMenu {
       }
 
       this.addDataSlots(d);
+      if(!inv.player.level().isClientSide){
+         int mask=FormulaPage.mask(inv.player);
+         recipes.set(0,mask);
+         recipes.set(1,mask==0?5:Integer.numberOfTrailingZeros(mask));
+         recipes.set(2,(int)Math.round(100*FormulaPage.rate(inv.player)));
+      }
+      addDataSlots(recipes);
    }
 
    @Override
    public boolean clickMenuButton(Player p, int id) {
-      return this.stillValid(p) && id == 0 && this.container instanceof AlchemyEntity e && e.start(p);
+      if(!stillValid(p)||!(container instanceof AlchemyEntity e)||p.isSpectator())return false;
+      if(id==0)return e.start(p,recipes.get(1));
+      if(id<1||id>6||id!=6&&!FormulaPage.knows(p,id-1))return false;
+      recipes.set(1,id-1);
+      return true;
    }
 
    @Override

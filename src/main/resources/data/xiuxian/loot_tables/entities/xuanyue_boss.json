@@ -58,7 +58,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "xiuxian:earth_vein_marrow",
+          "name": "xiuxian:spirit_stone_tier_2",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -95,6 +95,16 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "xiuxian_piaomiao",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "xiuxian:piaomiao_lu"
         }
       ]
     }

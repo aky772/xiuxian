@@ -56,6 +56,7 @@ public class BeastGameTests {
             case ASH_HOUND -> "ashen_hide";
             case BONE_SERPENT -> "bone_scale";
             case CINDER_BOAR -> "cinder_tusk";
+            case PEACH -> "peach_branch";
             case MIRE_TOAD -> "toad_gall";
          };
          h.assertTrue(items.stream().anyMatch(e -> e.getItem().is(Beasts.material(guaranteed))), "Guaranteed species drop");

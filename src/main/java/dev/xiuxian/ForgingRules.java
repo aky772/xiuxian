@@ -129,14 +129,14 @@ public final class ForgingRules {
       }
 
       layer(1, "spirit_horn");
-      layer(2, "wolf_pelt", "azure_fang");
+      layer(2, "wolf_pelt");
       layer(3, "rockhide_plate", "curved_tusk");
-      layer(4, "viper_fang", "venom_sac");
+      layer(4, "viper_fang");
       layer(5, "frost_silk", "frost_gland");
       layer(6, "wind_feather", "eagle_talon");
       layer(7, "thunder_scale", "charged_spine");
       layer(8, "thick_rock_plate", "king_tusk");
-      layer(9, "jade_scale", "python_sinew", "beast_marrow");
+      layer(9, "jade_scale", "beast_marrow");
       effects(
          ForgingRules.Slot.SWORD,
          "spirit_horn",

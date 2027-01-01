@@ -30,9 +30,9 @@ final class GateScreen extends AbstractContainerScreen<GateMenu>{
             g.fill(a-1,b-1,a+17,b+17,0xff41635b);
             g.fill(a,b,a+16,b+16,0xff0a1519);
         }
-        for(int i=0;i<=menu.herbs;i++){
+        for(int i=menu.prepaid?1:0;i<=menu.herbs;i++){
             int a=l+menu.slotX(i);
-            g.drawCenteredString(font,i==0?"聚气丹":""+menu.roots.charAt(i-1),a+8,t+29,0xffffd98b);
+            g.drawCenteredString(font,i==0?(menu.layer==9?"筑基丹":"聚气丹"):""+menu.roots.charAt(i-1)+(menu.layer==9?"魄":""),a+8,t+29,0xffffd98b);
             if(menu.materials.getItem(i).isEmpty()){
                 g.renderItem(new ItemStack(menu.expected(i)),a,t+40);
                 g.fill(a,t+40,a+16,t+56,0xad0a1519);
@@ -46,7 +46,7 @@ final class GateScreen extends AbstractContainerScreen<GateMenu>{
         confirm.active=menu.ready();
         super.render(g,x,y,dt);
         renderTooltip(g,x,y);
-        for(int i=0;i<=menu.herbs;i++)if(menu.materials.getItem(i).isEmpty()&&isHovering(menu.slotX(i),40,16,16,x,y))
+        for(int i=menu.prepaid?1:0;i<=menu.herbs;i++)if(menu.materials.getItem(i).isEmpty()&&isHovering(menu.slotX(i),40,16,16,x,y))
             g.renderTooltip(font,new ItemStack(menu.expected(i)),x,y);
     }
 }

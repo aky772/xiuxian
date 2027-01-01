@@ -315,11 +315,11 @@ public final class SpellManuals {
       double quality = manual == null ? 1.0 : 1.0 + (double)manual.qualityTier() * 0.1;
       double base = (page == 0 ? Cultivation.SPELL_PRIMARY_DAMAGE.get() : Cultivation.SPELL_SECONDARY_DAMAGE.get())
          + Cultivation.progress(player).level() * (page == 0 ? 0.6 : 0.9);
-      return (float)(base * (manual==null?1:SpiritRoots.damage(player,element(manual,page))) * (manual==null?1:QiTraining.multiplier(player,element(manual,page)+page)) * (QiTraining.active(player)?1:ManualPractice.power(player)) * quality * FoundationBreakthrough.power(player));
+      return (float)((base+ArtDamage.bonus(player,true)) * (manual==null?1:SpiritRoots.damage(player,element(manual,page))) * (manual==null?1:QiTraining.multiplier(player,element(manual,page)+page)) * (QiTraining.active(player)?1:ManualPractice.power(player)) * quality * FoundationBreakthrough.power(player));
    }
 
    static boolean hit(ServerPlayer p, LivingEntity target, String element, float damage) {
-      if (SwordCombat.validTarget(p, target) && p.hasLineOfSight(target) && target.hurt(p.damageSources().indirectMagic(p, p), damage)) {
+      if (SwordCombat.validTarget(p, target) && p.hasLineOfSight(target) && ArtDamage.spell(p,target,damage,element)) {
          p.setLastHurtMob(target);
          if (element.equals("火")) {
             target.setSecondsOnFire(2);

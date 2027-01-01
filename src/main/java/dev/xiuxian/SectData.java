@@ -55,6 +55,10 @@ public final class SectData extends SavedData {
    }
 
    public SectData.Sect touch(SectContext context) {
+      return touch(context, null, null);
+   }
+
+   SectData.Sect touch(SectContext context, String title, String technique) {
       SectData.Sect existing = this.sects.get(context.id());
       if (existing != null) {
          return existing;
@@ -65,7 +69,7 @@ public final class SectData extends SavedData {
          String name = first[random.nextInt(first.length)] + last[random.nextInt(last.length)];
          List<ManualDefinition> manuals = fullManuals();
          String manual = manuals.get(random.nextInt(manuals.size())).id();
-         SectData.Sect sect = new SectData.Sect(context, name, manual);
+         SectData.Sect sect = new SectData.Sect(context, title==null?name:title, technique==null?manual:technique);
          this.sects.put(context.id(), sect);
          this.setDirty();
          return sect;

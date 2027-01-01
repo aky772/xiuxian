@@ -84,18 +84,6 @@ public class ManualLoot {
    public static void load(LootTableLoadEvent event) {
       String path = event.getName().getPath();
       if (event.getName().getNamespace().equals("minecraft")) {
-         if (Set.of("chests/simple_dungeon", "chests/abandoned_mineshaft", "chests/stronghold_corridor", "chests/ancient_city").contains(path)) {
-            event.getTable()
-               .addPool(
-                  LootPool.lootPool()
-                     .name("xiuxian_foundation_marrow")
-                     .setRolls(ConstantValue.exactly(1.0F))
-                     .when(LootItemRandomChanceCondition.randomChance(0.18F))
-                     .add(LootItem.lootTableItem(FoundationContent.MARROW.get()))
-                     .build()
-               );
-         }
-
          if (Set.of("chests/desert_pyramid", "chests/jungle_temple", "chests/woodland_mansion", "chests/ancient_city").contains(path)) {
             event.getTable()
                .addPool(

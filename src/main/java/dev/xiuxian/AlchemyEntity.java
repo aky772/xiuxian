@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class AlchemyEntity extends BlockEntity implements Container, MenuProvider {
    private final NonNullList<ItemStack> items = NonNullList.withSize(8, ItemStack.EMPTY);
    int elapsed;
-   int totalTicks = 600;
+   int totalTicks = 300;
    double chance;
    ItemStack pending = ItemStack.EMPTY;
    final ContainerData data = new ContainerData() {
@@ -51,26 +51,21 @@ public class AlchemyEntity extends BlockEntity implements Container, MenuProvide
       super(Alchemy.ENTITY.get(), p, s);
    }
 
-   public Alchemy.Formula formula() {
-      return Alchemy.formulas().stream().filter(f -> this.items.get(0).is(Alchemy.item(f.id() + "_formula"))).findFirst().orElse(null);
-   }
-
    public static double success(int realm, int furnace, int requiredRealm, int requiredFurnace) {
-      return Math.min(
-         Cultivation.ALCHEMY_CAP.get(),
-         Cultivation.ALCHEMY_BASE.get()
-            + (double)Math.max(0, realm - requiredRealm) * Cultivation.ALCHEMY_REALM.get()
-            + (double)Math.max(0, furnace - requiredFurnace) * Cultivation.ALCHEMY_FURNACE.get()
-      );
+      return realm>=3?.95:realm==2?.85:.70;
    }
 
-   public boolean start(Player p) {
-      var special = RealmPills.recipe(this);
-      if(special!=null)return special.brew(this,p);
-      if (this.startFoundation(p)) {
-         return true;
-      } else {
-         Alchemy.Formula f = this.formula();
+   public boolean start(Player p){return start(p,5);}
+   boolean start(Player p,int selected) {
+      if(!Cultivation.initiated(p)||p.isSpectator()||!p.isAlive())return false;
+      if(selected==5){
+         var special=RealmPills.recipe(this);
+         return special!=null && special.brew(this,p);
+      }
+      if(!FormulaPage.knows(p,selected))return false;
+      if(selected==4)return startFoundation(p);
+      else {
+         Alchemy.Formula f = Alchemy.formulas().get(selected);
          if (this.level != null && !this.level.isClientSide && f != null && Cultivation.initiated(p) && this.pending.isEmpty() && this.items.get(5).isEmpty()) {
             boolean main = f.id().equals("qi_gathering") ? this.items.get(1).getItem() instanceof QiHerbItem : this.items.get(1).is(f.main());
             if (main
@@ -80,7 +75,7 @@ public class AlchemyEntity extends BlockEntity implements Container, MenuProvide
                && this.items.get(3).is(CultivationResources.STONE.get())
                && this.items.get(3).getCount() >= f.stones()
                && (this.items.get(4).is(Items.COAL) || this.items.get(4).is(Items.CHARCOAL))) {
-               this.totalTicks = 600;
+               this.totalTicks = 300;
                this.chance = success(GoldenCore.active(p) ? 3 : FoundationBreakthrough.founded(p) ? 2 : 1, 1, 1, 1);
                this.pending = new ItemStack(f.result());
                this.elapsed = 0;
@@ -103,19 +98,18 @@ public class AlchemyEntity extends BlockEntity implements Container, MenuProvide
       if (this.level != null
          && !this.level.isClientSide
          && this.stillValid(p)
-         && this.items.get(0).is(FoundationContent.FORMULA.get())
+         && FormulaPage.knows(p,4)
          && this.pending.isEmpty()
          && this.items.get(5).isEmpty()
          && Cultivation.progress(p).level() >= 9) {
-         int[] slots = new int[]{1, 2, 3, 6, 7};
+         int[] slots = new int[]{1, 3, 6, 7};
          Item[] inputs = new Item[]{
             FoundationContent.FRUIT.get(),
-            FoundationContent.MARROW.get(),
             CultivationResources.STONE_2.get(),
             Xiuxian.HERB_ITEMS.get(HerbKind.WOOD).get(),
             Xiuxian.HERB_ITEMS.get(HerbKind.STONE).get()
          };
-         int[] counts = new int[]{2, 1, 2, 4, 4};
+         int[] counts = new int[]{2, 2, 4, 4};
 
          for (int i = 0; i < slots.length; i++) {
             if (!this.items.get(slots[i]).is(inputs[i]) || this.items.get(slots[i]).getCount() < counts[i]) {
@@ -126,8 +120,8 @@ public class AlchemyEntity extends BlockEntity implements Container, MenuProvide
          if (!this.items.get(4).is(Items.COAL) && !this.items.get(4).is(Items.CHARCOAL)) {
             return false;
          } else {
-            this.chance = Math.min(Cultivation.ALCHEMY_CAP.get(), 0.7 + (FoundationBreakthrough.founded(p) ? Cultivation.ALCHEMY_REALM.get() : 0.0));
-            this.totalTicks = 1200;
+            this.chance = FormulaPage.rate(p);
+            this.totalTicks = 300;
             this.elapsed = 0;
             this.pending = new ItemStack(FoundationContent.PILL.get());
 
@@ -170,7 +164,7 @@ public class AlchemyEntity extends BlockEntity implements Container, MenuProvide
    public void load(CompoundTag t) {
       super.load(t);
       ContainerHelper.loadAllItems(t, this.items);
-      this.totalTicks = t.contains("TotalTicks") ? Math.max(600, Math.min(1200, t.getInt("TotalTicks"))) : 600;
+      this.totalTicks = t.contains("TotalTicks") ? Math.max(300, Math.min(1200, t.getInt("TotalTicks"))) : 300;
       this.elapsed = Math.max(0, Math.min(this.totalTicks - 1, t.getInt("Elapsed")));
       this.chance = t.getDouble("Chance");
       this.pending = ItemStack.of(t.getCompound("Pending"));
